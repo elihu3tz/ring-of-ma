@@ -11,6 +11,10 @@ var graph: Node3D
 var details: Label
 var picker: OptionButton
 var selected: int = 0
+var lc_links: Array[Dictionary] = []
+var encounters: Array[Dictionary] = []
+var lc_tick: int = 0
+var lc_info: Label
 var camera: Camera3D
 var yaw: float = 0.8
 
@@ -32,6 +36,14 @@ func _ready() -> void:
 		assert(entry is Dictionary)
 		cells.append(entry)
 	assert(cells.size() == 64)
+	var links: Variant = MOUNT_SEAL.read_links(cells)
+	if links == null:
+		push_error("LC mount seal: resource denied or integrity mismatch")
+		get_tree().quit(2)
+		return
+	for link: Variant in links:
+		lc_links.append(link)
+	run_lc_step()
 	graph = Node3D.new()
 	add_child(graph)
 	var torus := MeshInstance3D.new()
@@ -81,6 +93,11 @@ func _ready() -> void:
 	add_child(env)
 	build_ui()
 	select_cell(0)
+	if "--emit-mos-fet" in OS.get_cmdline_user_args():
+		for record: Dictionary in encounters:
+			print("MOSFET " + JSON.stringify(record))
+		get_tree().quit()
+		return
 	if "--self-test" in OS.get_cmdline_user_args():
 		assert(MOUNT_SEAL.allows("res://sources.json"))
 		assert(not MOUNT_SEAL.allows("user://sources.json"))
@@ -89,6 +106,10 @@ func _ready() -> void:
 		assert(not MOUNT_SEAL.allows("res://other.json"))
 		assert(MOUNT_SEAL.read_source("res://other.json") == null)
 		assert(markers.size() == 64)
+		assert(lc_links.size() == 192 and encounters.size() == 192)
+		for record: Dictionary in encounters:
+			assert(record["status"] == "UNOBSERVED" and record["delta"] == null)
+		assert(MOUNT_SEAL.read_links(cells, "res://other.json") == null)
 		var missing: int = 0
 		for item: Dictionary in cells:
 			if is_honey(str(item["source_status"]), item["value"]):
@@ -97,7 +118,7 @@ func _ready() -> void:
 		assert(not is_honey("OBSERVED", 0))
 		assert(cnot(null, null) == null)
 		assert(cnot(1, 0) == 1 and cnot(1, 1) == 0 and cnot(0, 1) == 1)
-		print("HONEY PASS | 64/64 absent sources | CNOT U preserved | measured zero distinct | mount seal PASS")
+		print("HONEY PASS | 64/64 absent sources | CNOT U preserved | measured zero distinct | mount seal PASS | 192 LC → MOS.FET")
 		get_tree().quit()
 
 func material(color: Color) -> StandardMaterial3D:
@@ -138,6 +159,12 @@ func build_ui() -> void:
 	var arc := ARC_VIEW.new()
 	arc.custom_minimum_size = Vector2(300, 140)
 	box.add_child(arc)
+	lc_info = Label.new()
+	box.add_child(lc_info)
+	var step := Button.new()
+	step.text = "LC encounter step"
+	step.pressed.connect(func(): lc_tick += 1; run_lc_step(); select_cell(selected))
+	box.add_child(step)
 	var rotate := Button.new()
 	rotate.text = "Rotate torus"
 	rotate.pressed.connect(func(): yaw += PI / 4.0; update_camera())
@@ -148,4 +175,26 @@ func select_cell(index: int) -> void:
 	selected = index
 	markers[selected].material_override = material(SELECTED)
 	var c: Dictionary = cells[index]
+	var neighbors: PackedStringArray = []
+	for link: Dictionary in lc_links:
+		if int(link["a"]) == index:
+			neighbors.append(str(link["b"]))
+		elif int(link["b"]) == index:
+			neighbors.append(str(link["a"]))
+	lc_info.text = "LC neighbors: " + ", ".join(neighbors) + "\nMOS.FET events: %d · tick %d" % [encounters.size(), lc_tick]
 	details.text = "GODIT: %s\nGODOT: %s\nCNOT(.godot) → U\nπ arc · 16 samples\nWorkers: %d" % [str(c["godit_commit"]).left(12), str(c["godot_commit"]).left(12), int(c["workers"])]
+
+
+func run_lc_step() -> void:
+	encounters.clear()
+	for link: Dictionary in lc_links:
+		var a: Dictionary = cells[int(link["a"])]
+		var b: Dictionary = cells[int(link["b"])]
+		var delta: Variant = null
+		var hold: Variant = null
+		var status := "UNOBSERVED"
+		if a["value"] != null and b["value"] != null and a["source_status"] == "OBSERVED" and b["source_status"] == "OBSERVED":
+			delta = float(b["value"]) - float(a["value"])
+			hold = absf(float(delta)) <= 0.05
+			status = "OBSERVED"
+		encounters.append({"schema":"beeos/lc-mos-fet/1","scope":"synthetic Godot adjacency","event_id":str(link["id"]) + ":" + str(lc_tick),"tick":lc_tick,"lc":link["id"],"godot_a":link["godot_a"],"godot_b":link["godot_b"],"delta":delta,"hold":hold,"status":status})
