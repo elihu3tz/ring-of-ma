@@ -1,0 +1,9 @@
+{
+  "schema": "beeos/godot-mount-seal/1",
+  "scope": "Honey Godot project resource loader only",
+  "external_loads": "DENIED_BY_PROJECT_CONTRACT",
+  "allowed_data_resource": "res://sources.json",
+  "sha256": "05c5aaf799c1bd0c48dafeb82ff3dc8c5fc0505553e1c59c986f0366a2959012",
+  "godot_headless_test": "PASS",
+  "os_or_github_permissions_changed": false
+}
