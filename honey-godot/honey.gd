@@ -15,6 +15,7 @@ var lc_links: Array[Dictionary] = []
 var encounters: Array[Dictionary] = []
 var lc_tick: int = 0
 var electro: Array = []
+var els_frames: Array = []
 var lc_info: Label
 var camera: Camera3D
 var yaw: float = 0.8
@@ -50,6 +51,12 @@ func _ready() -> void:
 		get_tree().quit(2)
 		return
 	electro = energy
+	var els: Variant = MOUNT_SEAL.read_els(cells)
+	if els == null:
+		push_error("ELS resource denied")
+		get_tree().quit(2)
+		return
+	els_frames = els
 	run_lc_step()
 	graph = Node3D.new()
 	add_child(graph)
@@ -112,6 +119,8 @@ func _ready() -> void:
 		assert(not MOUNT_SEAL.allows("/external/sources.json"))
 		assert(not MOUNT_SEAL.allows("res://other.json"))
 		assert(MOUNT_SEAL.read_source("res://other.json") == null)
+		assert(els_frames.size() == 16)
+		assert(MOUNT_SEAL.read_els(cells, "user://honey.els") == null)
 		assert(electro.size() == 192)
 		assert(MOUNT_SEAL.read_electro(lc_links, "res://other.json") == null)
 		for e: Dictionary in electro:
@@ -130,7 +139,7 @@ func _ready() -> void:
 		assert(not is_honey("OBSERVED", 0))
 		assert(cnot(null, null) == null)
 		assert(cnot(1, 0) == 1 and cnot(1, 1) == 0 and cnot(0, 1) == 1)
-		print("HONEY PASS | 64/64 absent sources | CNOT U preserved | measured zero distinct | mount seal PASS | 192 LC → MOS.FET | Go LC energy PASS")
+		print("HONEY PASS | 64/64 absent sources | CNOT U preserved | measured zero distinct | mount seal PASS | 192 LC → MOS.FET | Go LC energy PASS | ELS PASS")
 		get_tree().quit()
 
 func material(color: Color) -> StandardMaterial3D:
@@ -198,13 +207,16 @@ func select_cell(index: int) -> void:
 	if phase_step > 15:
 		phase_step = 30 - phase_step
 	var sample: Dictionary = electro[0]["samples"][phase_step]
-	var glow: float = float(sample["electric_energy_norm"]) * 2.0
-	for marker: MeshInstance3D in markers:
+	var frame: Dictionary = els_frames[phase_step]
+	for i in range(markers.size()):
+		var marker: MeshInstance3D = markers[i]
+		var glow: float = float(frame["shell_projection"][i]["energy"]["electric_norm"]) / 1.5
 		var mat: StandardMaterial3D = marker.material_override
 		mat.emission_enabled = true
 		mat.emission = HONEY
 		mat.emission_energy_multiplier = glow
 	lc_info.text += "\nGo LC (synthetic): Q %.3f · I %.3f\nElectric %.3f · magnetic %.3f" % [sample["charge_norm"], sample["current_norm"], sample["electric_energy_norm"], sample["magnetic_energy_norm"]]
+	lc_info.text += "\nELS core %.3f / shell %.3f" % [frame["core_energy"]["total_norm"], frame["shell_total"]["total_norm"]]
 	details.text = "GODIT: %s\nGODOT: %s\nCNOT(.godot) → U\nπ arc · 16 samples\nWorkers: %d" % [str(c["godit_commit"]).left(12), str(c["godot_commit"]).left(12), int(c["workers"])]
 
 

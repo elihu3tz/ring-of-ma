@@ -11,7 +11,7 @@ Run: godot --path honey-godot
 Headless test: godot --headless --path honey-godot -- --self-test
 
 ## Mount seal
-The project data loader accepts only the three pinned data resources and rejects
+The project data loader accepts only the four pinned data resources and rejects
 all other input paths. SHA-256 and schema are verified before rendering. This
 is a project-level read contract, not an OS-level firewall or permission change.
 
@@ -32,3 +32,6 @@ physics or real telemetry is inferred. Godot reads the pinned output and
 uses a ping-pong traversal of the half arc for simulated emission. All live
 source statuses remain UNOBSERVED. Regeneration requires updating the SHA-256
 in mount_seal.gd and mount-seal.json if the resource bytes change.
+
+## ELS
+Go additionally generates honey.els (project-defined JSON), anchored to the inner and outer commit references in boundaries.json. Each link contributes half its energy to each endpoint; core and shell are equal projections, not two separate energies or physical transfer. Godot uses the shell cell energy for emission.

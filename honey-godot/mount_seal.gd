@@ -8,8 +8,11 @@ const SOURCE_SHA256 := "05c5aaf799c1bd0c48dafeb82ff3dc8c5fc0505553e1c59c986f0366
 const ELECTRO := "res://lc-electrostatic.json"
 const ELECTRO_SHA256 := "c8a9add47c25904f578be5a40c407c8d630cd97dd1e5adf013fbe97f71218763"
 
+const ELS := "res://honey.els"
+const ELS_SHA256 := "707554409ed42123397e95eedcbcbd4db089c0cdce93a14d84de80a1d7e6f185"
+
 static func allows(path: String) -> bool:
-	return path == SOURCE or path == LC or path == ELECTRO
+	return path == SOURCE or path == LC or path == ELECTRO or path == ELS
 
 static func read_source(path: String = SOURCE) -> Variant:
 	if path != SOURCE:
@@ -95,3 +98,21 @@ static func read_electro(links: Array[Dictionary], path: String = ELECTRO) -> Va
 		if e.get("live_status") != "UNOBSERVED" or e["samples"].size() != 16:
 			return null
 	return parsed["edges"]
+
+static func read_els(cells: Array[Dictionary], path: String = ELS) -> Variant:
+	if path != ELS or not FileAccess.file_exists(ELS) or FileAccess.get_sha256(ELS) != ELS_SHA256:
+		return null
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(ELS))
+	if not parsed is Dictionary or parsed.get("schema") != "beeos/els/1" or parsed.get("model_sha256") != ELECTRO_SHA256:
+		return null
+	if parsed.get("live_status") != "UNOBSERVED" or parsed["frames"].size() != 16:
+		return null
+	for frame: Dictionary in parsed["frames"]:
+		if frame["shell_projection"].size() != 64 or absf(float(frame["core_energy"]["total_norm"]) - 96.0) > 0.000001:
+			return null
+		if absf(float(frame["shell_total"]["total_norm"]) - 96.0) > 0.000001:
+			return null
+		for i in range(64):
+			if frame["shell_projection"][i]["godot_commit"] != cells[i]["godot_commit"]:
+				return null
+	return parsed["frames"]

@@ -98,6 +98,8 @@ func model(in Links) (Output, error) {
 func main() {
 	input := flag.String("input", "../honey-godot/lc-links.json", "sealed LC data")
 	output := flag.String("output", "../honey-godot/lc-electrostatic.json", "synthetic model output")
+	boundary := flag.String("boundaries", "../boundaries.json", "core and shell boundary references")
+	els := flag.String("els", "../honey-godot/honey.els", "ELS core/shell projection")
 	flag.Parse()
 	raw, err := os.ReadFile(*input)
 	if err != nil {
@@ -121,6 +123,10 @@ func main() {
 		os.Exit(1)
 	}
 	if err = os.WriteFile(*output, append(data, '\n'), 0600); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	if err = writeELS(*boundary, *els, out, append(data, '\n')); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
