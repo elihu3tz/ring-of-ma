@@ -1,0 +1,647 @@
+format = "BeeOS-COML/1"
+topology = "torus-8x8"
+angle = "pi"
+samples = 16
+intervals = 15
+projection = "CNOT(.godot)"
+live_sources = 0
+
+[[arc]]
+cell = 0
+godit_commit = "ae2ecda333397e303e749b7f0dcc705b4fcca683"
+godot_commit = "093c4e8f03fd05c614b1dc5277837201a6165bea"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 1
+godit_commit = "450690a086f451a110966c09ac512fda3f421227"
+godot_commit = "dccb854d143a2ccc5c74b8884b43029180a8aee2"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 2
+godit_commit = "2cce9c2267b0ae785ff8a165b8060bbb3f4e1136"
+godot_commit = "613d2a6c43c90c0e385910657defd9e52b7b846a"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 3
+godit_commit = "83162d0e25fe47ad756ed845c994092c419127a2"
+godot_commit = "96ad606fb576c57cb1424549cd09ec95b19dbd13"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 4
+godit_commit = "a2930f53c4a0b204bcdd80931eb6f846ab4948c4"
+godot_commit = "a0bd2033a5657cae541f84041930e122b93d2bf6"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 5
+godit_commit = "86e3a8a75e00bccd48e1901b9f876a02ed8786dd"
+godot_commit = "396a0c6f1990f16d88dbebf4869a84dd3d8d9b62"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 6
+godit_commit = "8aacba854d27269f4fdd3b36705b300d98d9f6c6"
+godot_commit = "58a1b8c7dc1530a2ade22fd26e1aa4eaeeca1620"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 7
+godit_commit = "9769e803f1c26034198fcf60a17fb441d013dacc"
+godot_commit = "aaf0985e150e8e739719adcb3c92003544ed9a12"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 8
+godit_commit = "25b984302290f8490c27c0191c5e942e5a5cd7f2"
+godot_commit = "b964702b6d0c6114e72471cd714166c216024919"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 9
+godit_commit = "9d8c6c0603107139e6396d04d850f7c9ed6df220"
+godot_commit = "4eed76eb38fe4dac54c3c1e3b9fab5d90ff8c46b"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 10
+godit_commit = "7c059614222cfbf059387ab7ba16d7f8d4281fd9"
+godot_commit = "e108b7577f7e77850f63190c8edd9fe1569c4d6a"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 11
+godit_commit = "0dd9efd4e1eaca4a98921ab920c320eadcb36fd2"
+godot_commit = "2ca78447f9bd3b0cf22c43268d8795f53ae19b68"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 12
+godit_commit = "800df55fe382578468a6f168408f4e951b1a1920"
+godot_commit = "b17c2cd55c65c559ff25e6f70b3502922d706070"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 13
+godit_commit = "933af3239cfd4a74a69ba1f5d05c21bcd3509ff6"
+godot_commit = "0fa55e12b030b0b867fd0f79ad21717829950ec1"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 14
+godit_commit = "d5dca498968ff6816ae7fec72918c3c036095648"
+godot_commit = "bf10e4241cf51326f95a70e68954d4f5353ae8c6"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 15
+godit_commit = "f618c29ce7be9a0c5faca98b4db5d06e3068fe96"
+godot_commit = "fb5322b907ba8869f08e2cc3c8ec5eecbe5aa5aa"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 16
+godit_commit = "9d17bc9ad16645a3ce78944533f82128699d978d"
+godot_commit = "577275373b4bfa082e859bb78895e1caf02ee363"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 17
+godit_commit = "dfb66e39322f08264cca0b2dd71ff8b2db0d7d85"
+godot_commit = "a26ec12d330c63f9ac176285653f7c7cdb30b90d"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 18
+godit_commit = "9276d8af83544a8ed869c54f90c0231fff250894"
+godot_commit = "4daa6b4372f6069c0162b1de00daf32d6196892a"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 19
+godit_commit = "79f8d1733e251b01a6f2421c531c69e377e21b00"
+godot_commit = "5e829dd0e6a5fa29e2f05273424ea761f07a0206"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 20
+godit_commit = "266786e07d5b2ab24a02e5f5896da70376cb9536"
+godot_commit = "a2c1b2d6d54ee7988cd747f9cdbcd4bed8311c51"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 21
+godit_commit = "d5d357466256e79f9a29a19e02b2a935b4c76754"
+godot_commit = "1bb9d7c52bfc8d4c1a61e399beed6bd87cfd077e"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 22
+godit_commit = "47323fa76ce01435aa23b189031f1f38f70b8056"
+godot_commit = "954660420c6466b64b0b04619093416847f81f90"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 23
+godit_commit = "93139f42e2c3df87d8abf2b1c39da202f98ff524"
+godot_commit = "1582c1c8d746a4d5925a25b20c15a2617062bfd1"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 24
+godit_commit = "26c2e8266f68ec5cb79889ba9ca08ae37f22dc75"
+godot_commit = "2aac6abca6716c803c16197482c5b5413c49e6cc"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 25
+godit_commit = "40c9d76f13524b3685b7897cbe1b7a9eee13d15a"
+godot_commit = "801c882bfbb584037936f9488063450bea265621"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 26
+godit_commit = "a7cc11a3338d515e9965b5d08340b06927cbba4e"
+godot_commit = "69cc2fc2d555a166442e37f73d1d67a616957149"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 27
+godit_commit = "2c18f2737dcbce3617fb4055ad37eb649dfdd826"
+godot_commit = "bdbccd93ee36017090bb19dbcc140affc9dd917d"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 28
+godit_commit = "35a0dc63ea4b845d6ae131b9d32480bdb5ee0f1d"
+godot_commit = "95bd36234f77d6cef437f2e16de6b84e75740580"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 29
+godit_commit = "5fd2037073583ad0dbea4c72fa78ae8395dc3e31"
+godot_commit = "7e6979a5ca49782a6ce0996ae2c0ec33e6a204ad"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 30
+godit_commit = "5a8a8cf90534150a983341b4b036daf04e0cba0f"
+godot_commit = "821615897d555e382679e823b453350b72963e74"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 31
+godit_commit = "23f0dd0684ef9d11844ab9ca4dda556213dffa36"
+godot_commit = "24adb89d2547bf6c4d6cc3a5c7299b414c3da5b7"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 32
+godit_commit = "cd7198eb938b85f8db69e9a874dae5e9e5dab305"
+godot_commit = "d13c0007fd7c1b7d9ec464590f93c511b136a7a6"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 33
+godit_commit = "757d1b6c95ea556f6ac56d42514de6dae7ec6473"
+godot_commit = "530f963b4a8adf8d7ccac8a0676f4952eaf8c96b"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 34
+godit_commit = "8ffa5358a86d6075221563563cf01f9c2e16ec38"
+godot_commit = "f4be773d9ffee75f0d66904bc731534e6192cdc1"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 35
+godit_commit = "8182f03471237f246e1972bafe6b265a0f66034d"
+godot_commit = "670e5f17264afb21d9a0920e7124e84c3e4c7389"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 36
+godit_commit = "ae792be22144e9bfb0c32036358cefe1a979b7d4"
+godot_commit = "242af84aa012562a3181dd8fdb620583b7530f8c"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 37
+godit_commit = "962e524cd6492d5f589b92e470ecb621c19b3261"
+godot_commit = "439b734e51893e73d12a7114c6b8c910e71b2cca"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 38
+godit_commit = "dd0081fb2c6ba7046688686767ad1b38afbda4f5"
+godot_commit = "c1eab433e19859db20656b4272350f0dfc8d1290"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 39
+godit_commit = "435ca1b87f2893dde5cf12c68ced27efa5fbb457"
+godot_commit = "b1aa5dd9c7a9d26f3d5c387ae511313c0ce01022"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 40
+godit_commit = "b17ce76ba62d76e46f5436bfc3049f8bae4ed9b1"
+godot_commit = "32a9cf7900e580591461b3a76da745645865d937"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 41
+godit_commit = "98f55f35eb901d8bca482059b6d96957b6e49cf6"
+godot_commit = "ad0bffc6198d4e5dfdc4cfb8567157b78432d33f"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 42
+godit_commit = "239283ea1b724e776daf0bda2e0839c257d33f9e"
+godot_commit = "7f93ab8390be7e24fa58c839e9aac9f911b38630"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 43
+godit_commit = "c4cce94bb0bc7c0a70f21f3b6a9bde84c09ee95a"
+godot_commit = "845eb104eac9a4bd00b042b0dbc9fc13dbc03162"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 44
+godit_commit = "09db8989c8f147050f6de7ee9b76395394dd0957"
+godot_commit = "f9144d9e595fbc88c954870e1c9d13b2effd88f8"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 45
+godit_commit = "6d6df6f7323fedc5b8bda511ac2a926bb4069bee"
+godot_commit = "4c7c8010de958b3f3cb804051cae7f213a6f6f59"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 46
+godit_commit = "eddf4fb80c4388cbfaa66a64ffe82b667ea6ac5d"
+godot_commit = "19c320d8768ec78e31cfafbbc9dbc938224c9477"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 47
+godit_commit = "2ee86a8e3833fdaa21d9dad3c22b072470973309"
+godot_commit = "b6108fbbf5ab938dcf6a0d3f5ee67b722f8adf1e"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 48
+godit_commit = "1c8589767b8be4a80e52ea6ef4d1d2ec59c8230b"
+godot_commit = "ea951363048c59fa99ae6584cec7adeac6dcf6e4"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 49
+godit_commit = "6c7f5c4809f8217106d68cdb927a7e6ec07555fe"
+godot_commit = "83941836f0604d8fad626caba5d6ae354b58a7f9"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 50
+godit_commit = "ea19ae2fadfa96b02aafe8a138233807d5f9e8f9"
+godot_commit = "d6c5f5455412e3432e737caac1cf9a3b5ff8e8ef"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 51
+godit_commit = "c67a5e5efcecb040aed858daa67ae2742ac9053f"
+godot_commit = "69f2cd91cc8673413d281f4d678d35f5a8132651"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 52
+godit_commit = "2324ac3b36c0bafe3a0c86da748cf29e0843ffa0"
+godot_commit = "21b2a5235c17d5d695594a45cdc09e633e00f4f0"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 53
+godit_commit = "e52fd1d152b600b90dd778e33b4d1390152b8017"
+godot_commit = "238faf5c7d12de0f0a01d1cd09d5212806e64901"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 54
+godit_commit = "30e530a4ec942cff0a3627f9756085dcc77568ca"
+godot_commit = "4d376270c162d26dfff2af317e647a1bd3e9c4d0"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 55
+godit_commit = "0487927989791330092e761509ad98c3c6de6651"
+godot_commit = "65bdf66953a4eb8e07236f0d249c844274b0a0dd"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 56
+godit_commit = "a92d6617d04f2e4f92eb297ec5b274ff73490f6b"
+godot_commit = "21fcee36a8a9d8276df0a345dd249906e0e61441"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 57
+godit_commit = "2c59deb8330f2a8afe0aafe62a73414a35f450a5"
+godot_commit = "0b29b29c378d8a6303e97a8dc6635c15e6fa01b2"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 58
+godit_commit = "84469571dd334de0a03b58714e05715dd461a775"
+godot_commit = "99800bf5222c33d3707b77bc41fa036218c9ad9b"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 59
+godit_commit = "ba9c34fe6459a5962df035e0445fccc5b9f842eb"
+godot_commit = "7faea8cfde03217659a7b3cc8c4a73ab27a642c6"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 60
+godit_commit = "a1d663a17947294a48b4d0e37091bc14aa539c0e"
+godot_commit = "b70a825e25f3182044384165645d003baaceebad"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 61
+godit_commit = "21aa1e9cb1c09697208e044ffe2b23897f3633ba"
+godot_commit = "b91b75993a696bf7607a96d580785199ccbce2c9"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 62
+godit_commit = "6b0a239eabb1e88cdbeba34f9269eca64f53739c"
+godot_commit = "f1559cbceb66e560b1f5f6a1eea24a33a0a215c0"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
+
+[[arc]]
+cell = 63
+godit_commit = "0d9fcc845e643e96b1280b82522643fe696acfd5"
+godot_commit = "aa466603600feb25337b0a6797ef0ccdf1220dc5"
+angle = "pi"
+intervals = 15
+projection = "CNOT(.godot)"
+state = "U"
+representation = "HONEY"
