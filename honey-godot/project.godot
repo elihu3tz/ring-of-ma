@@ -1,0 +1,13 @@
+config_version=5
+
+[application]
+config/name="BeeOS Honey — CNOT"
+run/main_scene="res://main.tscn"
+
+[display]
+window/size/viewport_width=1100
+window/size/viewport_height=700
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.055,0.09,0.10,1)
