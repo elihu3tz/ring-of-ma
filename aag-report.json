@@ -1,0 +1,13 @@
+{
+  "schema": "beeos/aag/1",
+  "scope": "direct local evaluation, combinational circuit",
+  "pairs": 595,
+  "inputs": 2380,
+  "outputs": 2380,
+  "and_gates": 3570,
+  "latches": 0,
+  "pair_cases": 9520,
+  "live_valid_pairs": 0,
+  "live_status": "UNOBSERVED",
+  "sha256": "a0ff217b48e5345d80aeb02a20bfdf8aea70d242537321788ed9584e43d321c8"
+}
