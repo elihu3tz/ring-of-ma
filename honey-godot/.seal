@@ -1,0 +1,15 @@
+{
+  "schema": "beeos/seal/1",
+  "label": "#C",
+  "assigned_by": "MA (user instruction)",
+  "scope": "LC/MOS.FET project artifacts",
+  "source_commit": "3b2c3ea1a42b8d19806f6efc5a647a5f5278e428",
+  "artifact_sha256": {
+    "lc-links.json": "21792c01e9d297e81607e4c9938d78524ec5ae2cbdce4aff016e26d1e744d1f7",
+    "mos.fet": "4c7a0e1951f444a657d121baf7c6a7b18e203cbbed1c3668de531dabf664bdf0",
+    "sources.json": "05c5aaf799c1bd0c48dafeb82ff3dc8c5fc0505553e1c59c986f0366a2959012"
+  },
+  "c_ack": "UNOBSERVED",
+  "cryptographic_signature": null,
+  "access_changed": false
+}

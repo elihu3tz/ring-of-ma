@@ -7,5 +7,7 @@
   "allowed_data_resources": {
     "res://sources.json": "05c5aaf799c1bd0c48dafeb82ff3dc8c5fc0505553e1c59c986f0366a2959012",
     "res://lc-links.json": "21792c01e9d297e81607e4c9938d78524ec5ae2cbdce4aff016e26d1e744d1f7"
-  }
+  },
+  "seal_label": "#C",
+  "seal_record": ".seal"
 }
