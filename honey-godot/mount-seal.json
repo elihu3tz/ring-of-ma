@@ -2,11 +2,12 @@
   "schema": "beeos/godot-mount-seal/1",
   "scope": "Honey Godot project resource loader only",
   "external_loads": "DENIED_BY_PROJECT_CONTRACT",
-  "godot_headless_test": "PASS: 192 LC encounters",
+  "godot_headless_test": "PASS: 192 LC encounters and 3072 synthetic LC samples",
   "os_or_github_permissions_changed": false,
   "allowed_data_resources": {
     "res://sources.json": "05c5aaf799c1bd0c48dafeb82ff3dc8c5fc0505553e1c59c986f0366a2959012",
-    "res://lc-links.json": "21792c01e9d297e81607e4c9938d78524ec5ae2cbdce4aff016e26d1e744d1f7"
+    "res://lc-links.json": "21792c01e9d297e81607e4c9938d78524ec5ae2cbdce4aff016e26d1e744d1f7",
+    "res://lc-electrostatic.json": "c8a9add47c25904f578be5a40c407c8d630cd97dd1e5adf013fbe97f71218763"
   },
   "seal_label": "#C",
   "seal_record": ".seal"

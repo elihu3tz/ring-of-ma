@@ -11,7 +11,7 @@ Run: godot --path honey-godot
 Headless test: godot --headless --path honey-godot -- --self-test
 
 ## Mount seal
-The project data loader accepts only the pinned res://sources.json and rejects
+The project data loader accepts only the three pinned data resources and rejects
 all other input paths. SHA-256 and schema are verified before rendering. This
 is a project-level read contract, not an OS-level firewall or permission change.
 
@@ -22,3 +22,13 @@ adjacency, with both endpoint commit IDs. Unknown source projections remain
 null; this is not a live R/Godot FET measurement. The headless
 `--emit-mos-fet` mode exports current records on stdout. No external mount
 or network loader was introduced.
+
+## Go electrostatic model
+From go-lc, run `go test ./...` and `go run .`. The standard-library model
+produces 16 samples along a pi arc per LC link with normalized L=C=I0=1.
+Each independent ideal oscillator has Q=sin(theta), I=cos(theta),
+E_C=Q²/2, E_L=I²/2 and conserved total energy 0.5. No coupled-network
+physics or real telemetry is inferred. Godot reads the pinned output and
+uses a ping-pong traversal of the half arc for simulated emission. All live
+source statuses remain UNOBSERVED. Regeneration requires updating the SHA-256
+in mount_seal.gd and mount-seal.json if the resource bytes change.

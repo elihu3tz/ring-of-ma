@@ -5,8 +5,11 @@ const LC := "res://lc-links.json"
 const LC_SHA256 := "21792c01e9d297e81607e4c9938d78524ec5ae2cbdce4aff016e26d1e744d1f7"
 const SOURCE_SHA256 := "05c5aaf799c1bd0c48dafeb82ff3dc8c5fc0505553e1c59c986f0366a2959012"
 
+const ELECTRO := "res://lc-electrostatic.json"
+const ELECTRO_SHA256 := "c8a9add47c25904f578be5a40c407c8d630cd97dd1e5adf013fbe97f71218763"
+
 static func allows(path: String) -> bool:
-	return path == SOURCE or path == LC
+	return path == SOURCE or path == LC or path == ELECTRO
 
 static func read_source(path: String = SOURCE) -> Variant:
 	if path != SOURCE:
@@ -73,3 +76,22 @@ static func read_links(cells: Array[Dictionary], path: String = LC) -> Variant:
 		if d != 6:
 			return null
 	return parsed["links"]
+
+static func read_electro(links: Array[Dictionary], path: String = ELECTRO) -> Variant:
+	if path != ELECTRO or not FileAccess.file_exists(ELECTRO):
+		return null
+	if FileAccess.get_sha256(ELECTRO) != ELECTRO_SHA256:
+		return null
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(ELECTRO))
+	if not parsed is Dictionary or parsed.get("schema") != "beeos/lc-electrostatic/1":
+		return null
+	if not parsed.get("edges") is Array or parsed["edges"].size() != links.size():
+		return null
+	for n in range(links.size()):
+		var e: Dictionary = parsed["edges"][n]
+		for key in ["id", "a", "b", "godot_a", "godot_b"]:
+			if e.get(key) != links[n].get(key):
+				return null
+		if e.get("live_status") != "UNOBSERVED" or e["samples"].size() != 16:
+			return null
+	return parsed["edges"]
