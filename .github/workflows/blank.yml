@@ -1,36 +1,45 @@
-# This is a basic workflow to help you get started with Actions
-
 name: CI
-{"id":"MA-DOT-REVIEW-078","source":"B","target":["DOT","API"],"reference":"a351ec88dba601181206bb5a1f0649bf4d545aa2","observed_mask":"78","missing_mask":"80","request":"Independently review evidence and report fuse status directly to Elihu in DOT conversation when active.","fuse":"OPEN","actual_access_changes":false}
-# Controls when the workflow will run
-on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
 
-  # Allows you to run this workflow manually from the Actions tab
+# Review metadata: MA-DOT-REVIEW-078; observed 78, missing 80.
+# The workflow validates evidence, never changes access or declares closure for DOT.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+permissions:
+  contents: read
+
 jobs:
-  # This workflow contains a single job called "build"
-  build:
-    # The type of runner that the job will run on
+  integrity:
     runs-on: ubuntu-latest
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
-
-      # Runs a single command using the runners shell
-      - name: Run a one-line script
-        run: echo Hello, world!
-
-      # Runs a set of commands using the runners shell
-      - name: Run a multi-line script
+        with:
+          persist-credentials: false
+      - name: Verify pinned model and report observation
+        shell: bash
         run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          model_bytes = Path("CURRENT/model.json").read_bytes()
+          model = json.loads(model_bytes)
+          anchor = hashlib.sha256(model_bytes).hexdigest()
+          assert anchor == "8e94def1b39b72562b5ca3b118d9c1fa701ba259993d30d50bbaa0ec1632dad0", "CURRENT anchor mismatch"
+          assert model["version"] == "0.1.0"
+          assert model["root"] == model["owner"] == "elihu3tz"
+          note = json.loads(Path("DELTA/MA-BYTE-078.gitnote").read_text())
+          assert note["anchor_sha256"] == anchor
+          observed = int(note["observed_model_ack"], 16)
+          required = int(note["required"], 16)
+          missing = required & ~observed
+          assert missing == int(note["missing"], 16)
+          assert required == 0xF8
+          report = f"Recorded observation: {observed:02X} / {required:02X}; missing {missing:02X}. DOT decision remains independent."
+          print(report)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("## MA integrity\n\n" + report + "\n\nCI success means integrity checks passed, not fuse closure.\n")
+          PY
