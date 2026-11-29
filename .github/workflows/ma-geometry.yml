@@ -28,6 +28,8 @@ jobs:
           echo "$RUNNER_TEMP/ma-zig" >> "$GITHUB_PATH"
       - name: Build Linux and Windows and test Linux
         run: bash DELTA/MA-THE-THING-GEOMETRY-001/build.sh
+      - name: Close Mars core geometric loop
+        run: python3 DELTA/MA-THE-THING-GEOMETRY-001/core_loop.py > DELTA/MA-THE-THING-GEOMETRY-001/out/core-result.json
       - uses: actions/upload-artifact@v4
         with:
           name: ma-geometry-executables

@@ -1,0 +1,72 @@
+{
+  "schema": "ring-of-ma/mars-core-geometry/1",
+  "status": "LOCAL_MATHEMATICAL_CLOSURE",
+  "origin": "GitHub logical Mars center [0,0,0]",
+  "units": "dimensionless normalized radius, not physical core radius",
+  "frame": "planetocentric east-positive, z north",
+  "source_refs": {
+    "anchors": "b6a252a40450dbbc720e795f3984b6d357dd2412:DELTA/MA-MARS-GEO-001.json",
+    "volume": "f8fbdb1281dcb4dddf78e48076593a68684cc3f0:DELTA/MA-THE-THING-VOLUME-001/result.toml"
+  },
+  "center": {
+    "r": 0,
+    "volume": 0,
+    "angles": null
+  },
+  "shell": {
+    "r": 1,
+    "area": 12.5663706143592,
+    "volume": 4.18879020478639,
+    "cells": 336,
+    "anchor_count": 42,
+    "julia_volume_sum": 4.188790204786386,
+    "volume_residual": 3.552713678800501e-15
+  },
+  "anchors": [
+    {
+      "name": "Ascraeus Mons",
+      "xyz": [
+        -0.238030664729506,
+        -0.9490417594698781,
+        0.20654573689802344
+      ],
+      "r": 1.0,
+      "azimuth_rad": -1.8165386854757,
+      "inclination_rad": 1.36275307995717,
+      "roundtrip_residual": 2.9903976186752847e-15,
+      "surface": 12.5663706143592,
+      "volume": 4.18879020478639
+    },
+    {
+      "name": "Pavonis Mons",
+      "xyz": [
+        -0.38995826681881585,
+        -0.9204702409804265,
+        0.02582800048591857
+      ],
+      "r": 1.0,
+      "azimuth_rad": -1.97152392305279,
+      "inclination_rad": 1.54496545386538,
+      "roundtrip_residual": 4.941121013217215e-15,
+      "surface": 12.5663706143592,
+      "volume": 4.18879020478639
+    },
+    {
+      "name": "Arsia Mons",
+      "xyz": [
+        -0.49615879047779515,
+        -0.8562632322075279,
+        -0.14366534655625407
+      ],
+      "r": 1.0,
+      "azimuth_rad": -2.09596589871999,
+      "inclination_rad": 1.71496052300963,
+      "roundtrip_residual": 1.9929972195927004e-15,
+      "surface": 12.5663706143592,
+      "volume": 4.18879020478639
+    }
+  ],
+  "physical_core_radius": null,
+  "current_changed": false,
+  "fuse_changed": false
+}
