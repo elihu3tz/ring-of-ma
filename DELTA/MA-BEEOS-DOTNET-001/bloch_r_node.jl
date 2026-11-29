@@ -1,0 +1,10 @@
+using RCall
+const ROOT = normpath(joinpath(@__DIR__,"..",".."))
+cd(ROOT)
+core = get(ENV,"MA_CORE_RESULT","")
+isfile(core) || error("verified Mars core input missing")
+rcall(:source, joinpath(ROOT,"scripts","ma_pyc_runtime.R"))
+rcall(:ma_dyn_init, joinpath(ROOT,"scripts","NodeRuntime","libdyn.so"))
+rcall(:ma_dyn_verify_core, 1.0, 4*pi, 4*pi/3)
+rcall(:source, joinpath(@__DIR__,"godot_bloch.R"))
+println("NODE | embedded R ", rcopy(String,reval("as.character(getRversion())")), " | BLOCH NULL PASS")
