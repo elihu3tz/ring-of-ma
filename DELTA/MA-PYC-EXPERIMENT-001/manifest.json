@@ -1,0 +1,122 @@
+{
+  "schema": "ma/pyc-experiment/1",
+  "base_commit": "8b1205f1acc34bcf6954aaea426d7dbd6373a56b",
+  "python": "3.12.14",
+  "magic_hex": "cb0d0d0a",
+  "mode": "checked-hash, adjacent bytecode; source retained for review",
+  "verification": "compiled and header/source hash checked; not executed",
+  "files": [
+    {
+      "source": "DELTA/MA-FAN-CLOCK-001/fan.py",
+      "bytecode": "DELTA/MA-FAN-CLOCK-001/fan.pyc",
+      "source_sha256": "41e68cfc5924a6779459338ec5c398af77b91080c49f2ad4ce307dbb2c245d84",
+      "pyc_sha256": "aa12697b99221be906fe3cb485cedbf050ddb29e0b2fbfb4fe5e15d63c2e9e10",
+      "bytes": 5377
+    },
+    {
+      "source": "DELTA/MA-FAN-CLOCK-001/frames.py",
+      "bytecode": "DELTA/MA-FAN-CLOCK-001/frames.pyc",
+      "source_sha256": "18f6adfad876df7080541f6c4f1000778efa01c1262fd757b73d04413ddc9bf0",
+      "pyc_sha256": "7bddf9462a939df10262fffed47dae8fb58e46745c20996e28960a0296bf880d",
+      "bytes": 7225
+    },
+    {
+      "source": "DELTA/MA-FUJIYAMA-RESIDUAL-001/godots.py",
+      "bytecode": "DELTA/MA-FUJIYAMA-RESIDUAL-001/godots.pyc",
+      "source_sha256": "ae4d477b2a9eeede5f584642721bdddd13af2bd0fc9671e285a6be97d79a0c2e",
+      "pyc_sha256": "3cfc84991e73577c2902490a450e34c0b47b517207372ca8268ff78dc67dfb28",
+      "bytes": 5830
+    },
+    {
+      "source": "DELTA/MA-FUJIYAMA-RESIDUAL-001/model.py",
+      "bytecode": "DELTA/MA-FUJIYAMA-RESIDUAL-001/model.pyc",
+      "source_sha256": "67f1b118b113087511857c92e05d567902a22309f88be98fca58e55e0d72609b",
+      "pyc_sha256": "84f93b03d7ff8b3b2bdf1835b13d5157cab659869a4380cb3f103f01f1450455",
+      "bytes": 10856
+    },
+    {
+      "source": "DELTA/MA-FUJIYAMA-RESIDUAL-001/test_godots.py",
+      "bytecode": "DELTA/MA-FUJIYAMA-RESIDUAL-001/test_godots.pyc",
+      "source_sha256": "82c7d1e676354cda3aa663663cedacc4a08e92a32d37cc4bff393f042dfb8563",
+      "pyc_sha256": "0fa8159dc8663c3451a4a98a6de97dda2e9e49ff69a27268cbfeef341b601ca8",
+      "bytes": 5056
+    },
+    {
+      "source": "DELTA/MA-FUJIYAMA-RESIDUAL-001/test_model.py",
+      "bytecode": "DELTA/MA-FUJIYAMA-RESIDUAL-001/test_model.pyc",
+      "source_sha256": "246e658dc2a8e8dc9346d98e13c73495934e4f007c71e5270721867fe5883447",
+      "pyc_sha256": "3079751d0721d18da12ff5a9f49254cf5a88a65920bfd00881e9582accb50ba2",
+      "bytes": 6901
+    },
+    {
+      "source": "DELTA/MA-GODOTS-NULL-001.verify.py",
+      "bytecode": "DELTA/MA-GODOTS-NULL-001.verify.pyc",
+      "source_sha256": "3fdfb92024f4eeaf631f2a94902c71a58861699e97d02585b2ffa1426f113050",
+      "pyc_sha256": "daf5b397145bc889075f1bccdbfb47fc4ae958bcf5cae5795f4703b604e9cd2c",
+      "bytes": 3511
+    },
+    {
+      "source": "DELTA/MA-OCEAN-NULL-001/edge.py",
+      "bytecode": "DELTA/MA-OCEAN-NULL-001/edge.pyc",
+      "source_sha256": "5b71a1ec431ce45a89f551a6906be5939f956ec696ccbd598bc3056c5afe1de3",
+      "pyc_sha256": "9c2c0e70351fee8b4cc216aee18bc919163a8ab4efc294f5746737bd2e118fb7",
+      "bytes": 2159
+    },
+    {
+      "source": "DELTA/MA-OCEAN-NULL-001/model.py",
+      "bytecode": "DELTA/MA-OCEAN-NULL-001/model.pyc",
+      "source_sha256": "864a68894b1e069fe0d86b7c6c58475d6001c83ebc3a51f3b63fe92b93250b35",
+      "pyc_sha256": "3011c7df69fe4a26d45d14effc0a6009eb3773cd84a7ade215bce43400523297",
+      "bytes": 9817
+    },
+    {
+      "source": "DELTA/MA-SPARSE-CI-GUARD-001/verify.py",
+      "bytecode": "DELTA/MA-SPARSE-CI-GUARD-001/verify.pyc",
+      "source_sha256": "65a2b0a9d653ae111e1e22ef57f24b242be1c63b8c6c990c616aa973d5ed3dbc",
+      "pyc_sha256": "245e87eceff7b6972b53e09631b47c8129bf5f9ebb85b4aa75568bea0fdb2a37",
+      "bytes": 3084
+    },
+    {
+      "source": "DELTA/MA-SPARSE-REBASE-001/temporal.py",
+      "bytecode": "DELTA/MA-SPARSE-REBASE-001/temporal.pyc",
+      "source_sha256": "213e58945f9508c9d4a6eb54e7cdb4725fba7dd040e40f119ad8a5e323ca8951",
+      "pyc_sha256": "cc9f63f23e7a885e5793a1bff98f0480e32fb9d80bf659bd512c0179fe71d1db",
+      "bytes": 3943
+    },
+    {
+      "source": "DELTA/MA-SPARSE-REBASE-001/verify.py",
+      "bytecode": "DELTA/MA-SPARSE-REBASE-001/verify.pyc",
+      "source_sha256": "3c565e00af44b6a83cc066c0e3f9bbcdf2150bfa1b066c0f062bbfee446c2357",
+      "pyc_sha256": "d9612c58d5b4b2b269a186eb423e7977da5b0a551320af33432b9e5ef6655300",
+      "bytes": 4927
+    },
+    {
+      "source": "PY/MA-MARS-CLOCK-001/calibrate.py",
+      "bytecode": "PY/MA-MARS-CLOCK-001/calibrate.pyc",
+      "source_sha256": "20b0626a88c3215be2a67051b4c964bef03c8007e9233f90985201ef01828143",
+      "pyc_sha256": "bc0e159ffc3c62eb2675bdfcfbaeeae1083929f371a8277e1c70e7c5ee5043a4",
+      "bytes": 6743
+    },
+    {
+      "source": "PY/MA-MARS-CLOCK-001/test_calibrate.py",
+      "bytecode": "PY/MA-MARS-CLOCK-001/test_calibrate.pyc",
+      "source_sha256": "5c5c13bffced00de8c1a9a717112dce45a01a621a757d3f2836b971723479d73",
+      "pyc_sha256": "2e516c99974735abca729cc6b16f22c25adb17659e1c2c5aff83c5799f9dba66",
+      "bytes": 5081
+    },
+    {
+      "source": "PY/MA-NYLE-001/model.py",
+      "bytecode": "PY/MA-NYLE-001/model.pyc",
+      "source_sha256": "4ad95118c37222b450391de76566ef0d2fc07bece5429ce63c9d73874f576f6f",
+      "pyc_sha256": "d0f6ab50be297addd559eb5be4df9d12ef75f67a51ab843cd15f217e5055ca26",
+      "bytes": 8532
+    },
+    {
+      "source": "scripts/ma_party.py",
+      "bytecode": "scripts/ma_party.pyc",
+      "source_sha256": "dc8b85fa197f9313e850a945706180b16851dfc8b9228a772e618509c2e97a37",
+      "pyc_sha256": "4e7a29cb7872a0bb6969309c98418d1136fa649b5fb5be6c99ab61a6e0eea945",
+      "bytes": 5257
+    }
+  ]
+}
