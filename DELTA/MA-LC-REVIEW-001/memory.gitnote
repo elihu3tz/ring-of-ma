@@ -1,0 +1,68 @@
+{
+  "schema": "beeos/hash-graph/1",
+  "scope": "API review source metadata edge; not Git ancestry",
+  "records": [
+    {
+      "schema": "beeos/md5-template/1",
+      "md5": "138ae7ce77c5275b4592e194c416f68c",
+      "sha3": {
+        "schema": "beeos/sha3-envelope/1",
+        "sha3_256": "092e565d61d4e906b7ddabd37e0bb538bc00f1e510195c9d4e00b4b97082fe3d",
+        "tag": {
+          "schema": "beeos/sha1-tag/1",
+          "sha1": "9ac1aa0d07de29a0818a9229c947b4d8a19764f4"
+        }
+      },
+      "repositories": [
+        "elihu3tz/ring-of-ma"
+      ],
+      "status": "EXTERNAL_REFERENCE"
+    },
+    {
+      "schema": "beeos/md5-template/1",
+      "md5": "9f1b11bbc8d2d003652964646e0c7e8a",
+      "sha3": {
+        "schema": "beeos/sha3-envelope/1",
+        "sha3_256": "b1582cabc56291b2b89f42f9cb8d1f8530724a168ceada9708ca7b328f4861ed",
+        "tag": {
+          "schema": "beeos/sha1-tag/1",
+          "sha1": "9c2fc96bea71848c0ab6d36e4ad5f0b8416daa85"
+        }
+      },
+      "repositories": [
+        "elihu3tz/ring-of-ma"
+      ],
+      "status": "EXTERNAL_REFERENCE"
+    }
+  ],
+  "links": [
+    {
+      "schema": "beeos/sha2-link/1",
+      "kind": "review-source",
+      "endpoints": [
+        {
+          "md5": "138ae7ce77c5275b4592e194c416f68c",
+          "sha3_256": "092e565d61d4e906b7ddabd37e0bb538bc00f1e510195c9d4e00b4b97082fe3d"
+        },
+        {
+          "md5": "9f1b11bbc8d2d003652964646e0c7e8a",
+          "sha3_256": "b1582cabc56291b2b89f42f9cb8d1f8530724a168ceada9708ca7b328f4861ed"
+        }
+      ],
+      "sha256": "62876f292b309d1bcb342620477de83d0da997509bc6d6099a53df9a718faa53"
+    }
+  ],
+  "paths": {
+    "9ac1aa0d07de29a0818a9229c947b4d8a19764f4": [
+      "honey-godot/lc-links.json",
+      "honey-godot/lc-electrostatic.json"
+    ],
+    "9c2fc96bea71848c0ab6d36e4ad5f0b8416daa85": [
+      "DELTA/MA-LC-REVIEW-001/review.json"
+    ]
+  },
+  "convention_ref": "bf458432ed1fa5e623f4a00cd171f3787ad4b406",
+  "node_color": "emerald",
+  "sha1_rgb": "#9c2fc9",
+  "tag": "memory/API/emerald/sha1-9c2fc9/v1"
+}
