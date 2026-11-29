@@ -1,3 +1,7 @@
-# MA volume rule
+# MA runtime rules
 
-Every GitHub Actions job after checkout must invoke `python3 scripts/ma_godot_volume.py` before its workload. Godot receives exactly one quarter of the supplied model volume; elapsed Earth receives three quarters. If no model volume is supplied, the allocation is normalized to 1, not a physical measurement. Generated state is ignored under `/LOCAL/godot/`. Any new workflow must include this step. This is a model allocation, not runner disk or memory quota.
+- Godot volume: V/4; elapsed Earth: 3V/4. Default V = π when no total is supplied.
+- Build and retain Python source. Prepare its genuine CPython 3.12 PYC manually before publishing an execution revision. GitHub workflows execute the prepared PYC only, without compilation, direct PY fallback, or extension renaming.
+- JS workloads require a manually authored Julia equivalent before execution, with no automatic transpilation or JavaScript fallback.
+- Godot's allocation is a model volume; generated runtime state is ignored under /LOCAL/godot/. It does not claim to physically absorb compiler work.
+- Failures remain visible. Apply to existing and future repository-owned workloads.

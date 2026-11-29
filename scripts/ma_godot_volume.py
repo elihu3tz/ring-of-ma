@@ -9,8 +9,8 @@ def allocate(total):
 
 if __name__ == "__main__":
     raw=os.environ.get("MA_TOTAL_VOLUME")
-    total=float(raw) if raw is not None else 1.0
-    record={"schema":"ma/godot-volume/1","basis":"normalized" if raw is None else "supplied volume",**allocate(total)}
+    total=float(raw) if raw is not None else math.pi
+    record={"schema":"ma/godot-volume/1","basis":"pi default" if raw is None else "supplied volume",**allocate(total)}
     path=Path("LOCAL/godot/volume.json")
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(record,indent=2)+"\n")
