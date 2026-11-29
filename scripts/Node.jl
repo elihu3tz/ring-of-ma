@@ -2,6 +2,12 @@
 using SHA
 using Dates
 
+include(joinpath(@__DIR__, "Node64.jl"))
+if !isempty(ARGS) && ARGS[1] == "node64"
+    Node64.run(ARGS[2:end])
+    exit(0)
+end
+
 const ROOT = normpath(joinpath(@__DIR__, ".."))
 cd(ROOT)
 const PY = something(Sys.which("python3"), Sys.which("python"), "python")
