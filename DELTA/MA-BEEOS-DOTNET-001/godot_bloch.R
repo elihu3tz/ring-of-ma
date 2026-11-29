@@ -40,3 +40,11 @@ stopifnot(abs(a$pressure)<1e-12, abs(b$pressure-.35)<1e-8,
           abs(b$net)<1e-12, b$max_residual<1e-12)
 cat(sprintf("R PASS | GODOT=NULL | envelope=%.15g | pressure=%.15g | vents=%s | residual=%.3g\n",
             envelope_area,b$pressure,paste(format(b$vents,digits=8),collapse=","),b$max_residual))
+
+ma_hive_verify <- function(population, workers, cells, intervals) {
+  stopifnot(population == workers+1, workers == 2*choose(35,2),
+            cells == 64, workers == 38*19+26*18, intervals == 15)
+  cat(sprintf("R HIVE PASS | %d population | %d workers | %d cells | %d intervals\n",
+              population,workers,cells,intervals))
+  invisible(TRUE)
+}
