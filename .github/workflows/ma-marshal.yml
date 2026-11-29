@@ -1,0 +1,25 @@
+name: MA Marshal verification
+on:
+  push:
+    branches: [b/ma-r-core]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  marshal:
+    runs-on: macos-15-intel
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify prepared Marshal workload
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p LOCAL/godot
+          python3 scripts/ma_marshal_verify.pyc | tee LOCAL/godot/marshal-verify.json
+          cat LOCAL/godot/marshal-verify.json >> "$GITHUB_STEP_SUMMARY"
