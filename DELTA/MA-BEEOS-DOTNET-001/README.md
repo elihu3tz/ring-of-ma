@@ -18,3 +18,7 @@ byte-for-byte; SHA256 09561b51c8849274664eeb7cb1401c76c482b673ee202af3a412f1ba81
 from that reference. The .NET runtime was not available in the current
 environment, so C# native compilation/execution remains unverified.
 No live routing, runner operation, FUSE or access change.
+
+## Parallel reverse stream
+
+`dotnet run --project DELTA/MA-BEEOS-DOTNET-001/BeeOS.csproj -- --flow` emits 16 joined positions across the normalized shell. Two tasks model equal signed currents: +1 mA core-to-shell and -1 mA shell-to-core. Join by position, not simultaneous time; actual temporal synchronization and physical current are unobserved. Missing current remains null; measured zero is separate. The independent Python simulation passed 16 position checks; .NET native runtime remains unavailable.
