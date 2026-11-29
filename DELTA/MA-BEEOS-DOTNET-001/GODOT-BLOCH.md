@@ -1,19 +1,19 @@
-# GODOT at the center of the Bloch sphere
+# GODOT NULL at the center of the Bloch sphere
 
-The normalized direction basis maps outgoing flux to |0> (+Z) and incoming
-flux to |1> (-Z). For observed nonnegative flow magnitudes, z=(Qout-Qin)/
-(Qout+Qin). Equal opposed flows give rho=I/2, Bloch vector (0,0,0), purity 1/2.
-GODOT is a logical center with zero payload bytes, not a physical zero-energy
-qubit or a literal empty quantum state. Missing flow is UNOBSERVED; both
-measured zero gives NO_FLOW rather than a defined direction mixture.
+GODOT is an unobserved logical center: payload bytes, density matrix and Bloch
+vector are null. Its plotting location (0,0,0) is only a geometric annotation.
+The envelope remains a unit sphere with surface area 4π, regardless of the
+unobserved center. No physical payload size or field is inferred from geometry.
 
-Pressure is a separate normalized scalar: C dP/dt=Qin-Qreturn-sum(Qvolcano),
-C=1, and each vent opens above a synthetic threshold. The three outlets
-refer to Ascraeus, Pavonis, Arsia. No physical prediction or conversion from
-symbolic mA to fluid flow is asserted. At equilibrium pressure can remain
-positive while the Bloch direction imbalance returns to zero.
+The measured balance reference is a separate valid density matrix I/2 with
+Bloch vector (0,0,0) and purity 1/2; it is not assigned to GODOT. Observed
+nonnegative directional flow magnitudes map to z=(Qout-Qin)/(Qout+Qin).
+Missing flow gives UNOBSERVED; both measured zero gives NO_FLOW.
 
-Run: python godot_bloch.py --plot godot-bloch.png (requires Qiskit, NumPy,
-Matplotlib). Python syntax check passed; independent numerical reference
-passed, but Qiskit is not installed here, so its native run/plot remains
-unverified. See godot-bloch-result.json.
+Pressure remains a separate normalized scalar. C dP/dt=Qin-Qreturn-sum(Qvolcano),
+C=1, with three synthetic threshold outlets (Ascraeus, Pavonis, Arsia).
+A positive equilibrium pressure can coexist with zero measured directional
+imbalance. The null center is not a pressure source or a zero-volume assertion.
+
+Run: python godot_bloch.py --plot godot-bloch.png (Qiskit, NumPy, Matplotlib).
+Independent numerical pressure reference passed; Qiskit native run not observed.
