@@ -1,0 +1,49 @@
+{
+  "schema": "ma/gift/1",
+  "format": "custom JSON manifest with .gift extension; not Moodle GIFT",
+  "name": "蜂巢",
+  "guardian": "GitBee",
+  "environment": {
+    "core": {
+      "commit": "fafffe333b326c9dc9b158e4c4eec58a8bfeab2a",
+      "blob": "53b7712e8e9293cc176eb74045892077c63f60d8"
+    },
+    "envelope": {
+      "commit": "cfc14d7abc35d1893e3e67a972f4581c7c4e7289",
+      "blob": "2ebe5b6beeb8464a4739f407e93130d290a0ce08"
+    },
+    "bees": 1190,
+    "queen": 1,
+    "cell": {
+      "bytes": 2,
+      "payload_bytes": 0,
+      "language": [
+        "exit",
+        "Base85"
+      ],
+      "container": "TAR"
+    },
+    "adjacency": {
+      "commit": "8f45fbae4af5cc137d5c48535f166828e5561f7d",
+      "bundle": "adjacency/esp-adjacency.bundle",
+      "sha256": "d4ee86bd1332cf3edf4a776095e399e629e07e4b3bb75af1630285c4630e1999",
+      "count": 3570,
+      "roles": [
+        "gitkeep",
+        "gitnote",
+        "gitblob",
+        "zlib"
+      ]
+    },
+    "cycle": "HEAD→TAIL→HEAD (logical reference)",
+    "godot_fraction": 0.25,
+    "earth_fraction": 0.75
+  },
+  "management": {
+    "observer": "DOT",
+    "latest_graph_ack": "observed",
+    "adjacency_wrapper_ack": "pending independent verification"
+  },
+  "actual_access_changes": false,
+  "fuse_changed": false
+}
