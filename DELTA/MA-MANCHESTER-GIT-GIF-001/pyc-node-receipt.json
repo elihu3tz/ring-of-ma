@@ -1,0 +1,19 @@
+{
+  "schema": "ring-of-ma/node-pyc-comm/1",
+  "python": "CPython 3.12.14",
+  "pyc_header": "cb0d0d0a03000000400237e0d515b90d",
+  "pyc_sha256": "713a8424b265c7db24e05deb519ece677e4bc0c9543e63fa0a69717179ff1ca5",
+  "local_execution": "PASS",
+  "embedded_node_execution": null,
+  "source_commit": "c84efb957131ffadac7936e45661943ef303db73",
+  "gif_source_commit": "a08fb29d8d402e8a915fd752243c94075fd23d57",
+  "gif_blob": "38ef7d31f36b6f03e76212895316b1fe7f423c98",
+  "result": {
+    "core_bytes": 2380,
+    "cells": 1190,
+    "manchester_half_symbols": 38080,
+    "gif_frames": 24,
+    "live_transport": null,
+    "godot": null
+  }
+}

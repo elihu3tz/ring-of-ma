@@ -33,6 +33,14 @@ function embedded_pyc(path::String)
     rcopy(String, rcall(:ma_pyc_run, path))
 end
 
+function pyc_comm()
+    r_runtime_init()
+    output=embedded_pyc("scripts/ma_comm_probe.pyc")
+    println(output)
+    occursin("\"status\":\"PASS\"", output) || error("communication PYC probe failed")
+    println("NODE PASS | embedded R / CPython communication probe")
+end
+
 function integrity()
     mkpath(LOCAL)
     get!(ENV, "GITHUB_STEP_SUMMARY", joinpath(LOCAL, "summary.md"))
@@ -82,6 +90,6 @@ function party()
     println("NODE PASS | archive")
 end
 
-length(ARGS)==1 || error("usage: julia scripts/Node.jl integrity|party|r-smoke")
+length(ARGS)==1 || error("usage: julia scripts/Node.jl integrity|party|r-smoke|pyc-comm")
 println("NODE | UTC ", Dates.now(Dates.UTC), " | Julia ", VERSION, " | ", Sys.KERNEL)
-ARGS[1]=="r-smoke" ? r_runtime_init() : ARGS[1]=="integrity" ? integrity() : ARGS[1]=="party" ? party() : error("unknown mode")
+ARGS[1]=="pyc-comm" ? pyc_comm() : ARGS[1]=="r-smoke" ? r_runtime_init() : ARGS[1]=="integrity" ? integrity() : ARGS[1]=="party" ? party() : error("unknown mode")

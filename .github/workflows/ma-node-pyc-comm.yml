@@ -1,0 +1,24 @@
+name: MA Node.jl communication PYC
+on:
+  workflow_dispatch:
+  push:
+    branches: [api/pyc-node-comm-001]
+permissions:
+  contents: read
+jobs:
+  embedded-pyc:
+    runs-on: [self-hosted, node-jl]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify Mars Core pack
+        shell: bash
+        run: bash scripts/ma_core_target.sh
+      - name: Resolve embedded R
+        run: julia --project=scripts/NodeRuntime --startup-file=no -e 'using Pkg; Pkg.instantiate()'
+      - name: Build libdyn.so
+        run: cc -std=c11 -O2 -Wall -Wextra -Werror -fPIC -shared scripts/NodeRuntime/libdyn.c -lm -o scripts/NodeRuntime/libdyn.so
+      - name: Execute checked-hash PYC inside Node.jl
+        run: julia --project=scripts/NodeRuntime --startup-file=no scripts/Node.jl pyc-comm

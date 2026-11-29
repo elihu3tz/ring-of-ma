@@ -1,6 +1,6 @@
 # Embedded R runtime entry point; the standalone Rscript host remains unchanged.
 ma_pyc_run <- function(path) {
-  allowed <- c("scripts/ma_godot_volume.pyc", "scripts/ma_integrity.pyc")
+  allowed <- c("scripts/ma_godot_volume.pyc", "scripts/ma_integrity.pyc", "scripts/ma_comm_probe.pyc")
   if (length(path) != 1L || !(path %in% allowed)) stop("expected a known PYC path")
   if (!file.exists(path)) stop("PYC missing")
   cfg <- reticulate::py_config()
