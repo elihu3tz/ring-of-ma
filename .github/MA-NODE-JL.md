@@ -12,3 +12,7 @@ lines. Archive mode verifies SHA256 and replays the existing bundle. The 25%
 Godot allocation and independent DOT decision remain unchanged. No changes to
 CURRENT or access. Automatic jobs are restricted to trusted main pushes;
 pull-request execution on this persistent host is not enabled.
+
+## Embedded R
+
+Node.jl now loads libR via RCall, and calls reticulate inside the same Julia process. R 4.4 shared library and reticulate must exist on the registered host; R is not bundled in Julia. The NodeRuntime project declares RCall. The manual MA Node Julia embedded R workflow checks an embedded R calculation and then compares R-hosted PYC with GHC. The separate existing Zig-only CI remains independent. No runtime success is claimed prior to runner evidence.

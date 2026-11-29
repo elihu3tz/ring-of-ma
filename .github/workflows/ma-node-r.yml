@@ -1,0 +1,19 @@
+name: MA Node Julia embedded R
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  embedded-r:
+    runs-on: [self-hosted, node-jl]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Resolve Julia R runtime
+        run: julia --project=scripts/NodeRuntime --startup-file=no -e 'using Pkg; Pkg.instantiate()'
+      - name: Embedded R smoke
+        run: julia --project=scripts/NodeRuntime --startup-file=no scripts/Node.jl r-smoke
+      - name: Embedded R PYC and independent GHC
+        run: julia --project=scripts/NodeRuntime --startup-file=no scripts/Node.jl integrity

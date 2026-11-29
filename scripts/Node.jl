@@ -5,7 +5,8 @@ using Dates
 const ROOT = normpath(joinpath(@__DIR__, ".."))
 cd(ROOT)
 const PY = something(Sys.which("python3"), Sys.which("python"), "python")
-const R = something(Sys.which("Rscript"), "Rscript")
+ENV["RETICULATE_PYTHON"] = PY
+using RCall
 const GHC = something(Sys.which("ghc"), "ghc")
 const LOCAL = joinpath(ROOT, "LOCAL", "godot")
 
@@ -14,11 +15,21 @@ function invoke(cmd::Cmd)
     run(cmd)
 end
 
+function r_runtime_init()
+    rcall(:source, joinpath(ROOT,"scripts","ma_pyc_runtime.R"))
+    println("NODE | embedded R ", rcopy(String, reval("as.character(getRversion())")))
+    rcopy(Int, reval("as.integer(1 + 1)")) == 2 || error("R runtime smoke failed")
+end
+
+function embedded_pyc(path::String)
+    rcopy(String, rcall(:ma_pyc_run, path))
+end
+
 function integrity()
     mkpath(LOCAL)
     get!(ENV, "GITHUB_STEP_SUMMARY", joinpath(LOCAL, "summary.md"))
-    ENV["RETICULATE_PYTHON"] = PY
-    invoke(`$R scripts/ma_pyc_host.R scripts/ma_godot_volume.pyc`)
+    r_runtime_init()
+    println(embedded_pyc("scripts/ma_godot_volume.pyc"))
     note = "DELTA/MA-BYTE-078.gitnote"
     fields = split(strip(read(`$PY -c "import json,sys; d=json.load(open(sys.argv[1])); print(d['observed_model_ack'],d['required'],d['missing'])" $note`, String)))
     length(fields) == 3 || error("invalid note fields")
@@ -26,13 +37,14 @@ function integrity()
         exe = joinpath(tmp, Sys.iswindows() ? "ma-ghc.exe" : "ma-ghc")
         invoke(`$GHC -outputdir $tmp -o $exe scripts/ma_integrity.hs`)
         ppath, hpath = joinpath(LOCAL,"pyc.log"), joinpath(LOCAL,"ghc.log")
-        open(ppath,"w") do pio
-            open(hpath,"w") do hio
-                p = run(pipeline(`$R scripts/ma_pyc_host.R scripts/ma_integrity.pyc`, stdout=pio, stderr=pio); wait=false)
-                h = run(pipeline(`$exe $fields`, stdout=hio, stderr=hio); wait=false)
-                wait(p); wait(h)
-                success(p) && success(h) || error("feedback engine failed")
+        open(hpath,"w") do hio
+            h = run(pipeline(`$exe $fields`, stdout=hio, stderr=hio); wait=false)
+            try
+                write(ppath, embedded_pyc("scripts/ma_integrity.pyc"))
+            finally
+                wait(h)
             end
+            success(h) || error("GHC feedback failed")
         end
         ptext, htext = read(ppath,String), read(hpath,String)
         print(ptext, htext)
@@ -62,6 +74,6 @@ function party()
     println("NODE PASS | archive")
 end
 
-length(ARGS)==1 || error("usage: julia scripts/Node.jl integrity|party")
+length(ARGS)==1 || error("usage: julia scripts/Node.jl integrity|party|r-smoke")
 println("NODE | UTC ", Dates.now(Dates.UTC), " | Julia ", VERSION, " | ", Sys.KERNEL)
-ARGS[1]=="integrity" ? integrity() : ARGS[1]=="party" ? party() : error("unknown mode")
+ARGS[1]=="r-smoke" ? r_runtime_init() : ARGS[1]=="integrity" ? integrity() : ARGS[1]=="party" ? party() : error("unknown mode")
