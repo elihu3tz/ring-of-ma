@@ -86,3 +86,11 @@ cell has six neighbors, 384 directed links and 192 undirected adjacencies.
 The earlier radius-two 19-cell model was a preliminary experiment, not the
 specified topology. The 2D dashboard is an unwrapped fundamental domain;
 wrapped links are explicitly labeled.
+
+## DAG clarification
+
+The torus defines cyclic spatial adjacency; computation is a directed acyclic
+graph (DAG) over time-indexed cell instances, not a tree. Neighbor and hold
+edges go from t to t+1; converging inputs are allowed. For two transitions
+there are 192 time-indexed vertices (64 distinct cells) and 896 edges.
+`node torus-dag.test.mjs` checks the forward-time invariant and wrapped edge.

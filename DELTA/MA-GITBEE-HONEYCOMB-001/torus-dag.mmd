@@ -1,0 +1,5 @@
+flowchart LR
+    A[64 cells at t] --> B[64 cells at t+1]
+    B --> C[64 cells at t+2]
+    D[Periodic torus links] -.-> A
+    D -.-> B
