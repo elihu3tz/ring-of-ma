@@ -1,0 +1,20 @@
+@prefix ma: <urn:ma:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ma:ALEFBET a ma:LogicalNode ;
+    ma:name "הכתומים" ;
+    ma:color "orange" ;
+    ma:router "א" ;
+    ma:signalStatus "SENT" ;
+    ma:channel <https://github.com/elihu3tz/ring_of_alefbet/issues/18> .
+
+ma:AlefbetHandoff001 a ma:Handoff ;
+    ma:source ma:ALEFBET ;
+    ma:target ma:API, ma:B, ma:C, ma:NULL, ma:GitBee ;
+    ma:baseCommit "16bac1e745cb344e4c85ccdf0048ffb66dfcc142" ;
+    ma:connectionLabel "א" ;
+    ma:pulseBranch <https://github.com/elihu3tz/ring_of_alefbet/tree/state> ;
+    ma:gate "K3 NOT" ;
+    ma:runnerChanged false ;
+    ma:fuseChanged false ;
+    ma:created "2026-11-29T23:38:22Z"^^xsd:dateTime .
