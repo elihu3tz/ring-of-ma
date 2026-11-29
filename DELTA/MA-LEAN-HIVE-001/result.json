@@ -1,0 +1,12 @@
+{
+  "earth_elapsed_s": 1000,
+  "mars_clock_elapsed_s": 973.2442977008319,
+  "cells": 1190,
+  "overlaps_verified": 1190,
+  "payload_bytes": 2380,
+  "represented_bytes": 3570,
+  "envelope_sha256": "b88e07e5034334db3335c6ab29247e196184ef1a0fc4984fce0430839ce1deff",
+  "lean4_execution": "UNAVAILABLE: lean, lake and elan not installed",
+  "independent_python_check": "PASS",
+  "actual_live_flow": null
+}
