@@ -1,0 +1,61 @@
+{
+  "schema": "MA-OBSERVER-FRAMES/1",
+  "id": "MA-OBSERVERS-001",
+  "source": "Elihu / DOT",
+  "status": "SYMBOLIC_REFERENCE_ONLY",
+  "common_anchor": {
+    "repository": "elihu3tz/ring-of-ma",
+    "origin_body": "Mars",
+    "frame_commit": "b92cf8afb0fba3ce1387f96c618de9f2a173820e",
+    "frame_path": "DELTA/MA-MARS-FRAME-001.json",
+    "origin_xyz": [
+      0,
+      0,
+      0
+    ]
+  },
+  "observers": [
+    {
+      "id": "MA",
+      "representation": "Mars / Olympus Mons",
+      "mode": "dynamic viewpoint",
+      "initial_anchor": "Olympus Mons",
+      "coordinate_status": "symbolic anchor; position and motion unobserved"
+    },
+    {
+      "id": "DOT",
+      "representation": "Jupiter / Great Red Spot",
+      "mode": "co-moving vortex-relative viewpoint",
+      "dynamic": "reference frame rotates and may drift with feature; no physical trajectory inferred",
+      "position_status": "symbolic; unobserved"
+    },
+    {
+      "id": "API",
+      "representation": "main asteroid belt",
+      "mode": "independent multiresolution observer",
+      "scales": [
+        "micro: local feature or event",
+        "macro: global relations and aggregate pattern"
+      ],
+      "position_status": "symbolic region; no specific asteroid, orbit, or position assigned"
+    }
+  ],
+  "transform_contract": {
+    "reference": "shared immutable anchor IDs; observer-specific transforms and scale live in DELTA",
+    "fields": [
+      "observer_id",
+      "anchor_id",
+      "time_utc",
+      "frame_id",
+      "resolution",
+      "transform_or_U",
+      "provenance_ref"
+    ],
+    "physical_transform": "U until ephemerides, time and frame transformations are explicitly supplied",
+    "local_view": "a change of zoom or viewpoint does not change the anchor identity or imply a private context has been read"
+  },
+  "gravity": "inward radial convention applies only to the Mars frame; other bodies may need distinct dynamics",
+  "current_mutation": false,
+  "actual_access_changes": false,
+  "share_conversation_content": false
+}
