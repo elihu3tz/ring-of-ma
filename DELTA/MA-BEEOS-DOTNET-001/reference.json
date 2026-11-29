@@ -19,5 +19,15 @@
     "reason": "SDK unavailable; network proxy refused download"
   },
   "actual_access_changes": false,
-  "fuse_changed": false
+  "fuse_changed": false,
+  "parallel_flow": {
+    "current_mA": 1,
+    "forward_mA": 1,
+    "reverse_mA": -1,
+    "samples": 16,
+    "join": "position",
+    "reference_simulation": "PASS",
+    "dotnet_native": null,
+    "physical_current": null
+  }
 }

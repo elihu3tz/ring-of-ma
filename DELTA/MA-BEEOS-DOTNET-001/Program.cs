@@ -15,6 +15,7 @@ Require(digest == ReferenceSha, "GitBee Python reference population differs");
 Require(BeeOs.Radix85(1190) == "E0", "radix address mismatch");
 Require(BeeOs.Radix85(17144) == "2Vx", "shell byte difference mismatch");
 Honeycomb.Validate();
+await ParallelFlow.Validate();
 
 if (args.Length == 2 && args[0] == "--repo")
 {
@@ -38,11 +39,13 @@ if (args.Length == 2 && args[0] == "--repo")
     }
     Console.Error.WriteLine("PASS: three separate zero-payload carrier identities, core pack pinned");
 }
-else if (args.Length != 0 && !(args.Length == 1 && args[0] == "--self-test"))
-    throw new ArgumentException("usage: --self-test | --repo <repository root>");
+else if (args.Length != 0 && !(args.Length == 1 && (args[0] == "--self-test" || args[0] == "--flow")))
+    throw new ArgumentException("usage: --self-test | --flow | --repo <repository root>");
 
 Console.Error.WriteLine($"PASS: {bees.Count} logical bees; 595 complementary pairs; 64 cells; SHA256 {digest}");
 if (args.Length == 0) Console.Write(jsonl);
+if (args.Length == 1 && args[0] == "--flow")
+    foreach (var row in await ParallelFlow.Run()) Console.WriteLine(JsonSerializer.Serialize(row));
 
 static void Require(bool condition, string reason)
 {
