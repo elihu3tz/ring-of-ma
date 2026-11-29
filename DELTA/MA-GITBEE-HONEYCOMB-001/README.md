@@ -16,3 +16,11 @@ Run:
 Python tests executed locally; Verilog and R sources are unexecuted because
 their runtimes are absent. Fixed-point Verilog/R examples use milli-units for
 the six synthetic cases; they do not replace the original FET decimal payload.
+
+## Hex-grid signal experiment
+
+`node --test hive.test.mjs` checks the 19-cell radius-two lattice and all 42
+undirected adjacencies, plus a synchronous synthetic propagation rule. The
+center receives a single input, then the active count is 1, 7, 19 after three
+ticks. `node hive.mjs` exports the middle tick to hive.svg. This rule is
+illustrative, not a live signal, a permission decision or an FET state update.
