@@ -1,0 +1,40 @@
+{
+  "schema": "ring-of-ma/atlas-sync/1",
+  "version": "0.3.1",
+  "site": "https://ma-white-space.artful-koala-5917.chatgpt.site/mars/",
+  "site_version": 13,
+  "source_commit": "822797e7af1eb586fb95ab1cdd20b4f0b9bd52ea",
+  "B_clock_ref": "66ab2d229a38023a575c7b0d07cf76fade069bd3",
+  "year_ref": "bc4c52cbae0dbda8306b75733bad32a15007269b",
+  "calibration": {
+    "origin": "GitHub / semantic Mars center",
+    "radius_earth_seconds": 14000,
+    "epoch_utc": "2026-11-29T10:28:52.571Z",
+    "phase_period_rad": "pi",
+    "physical_distance": false
+  },
+  "views": [
+    "Tharsis semantic + ski",
+    "semantic polar time",
+    "planetary polar hemispheres",
+    "spherical MTM per zone"
+  ],
+  "routes": {
+    "ski": 4,
+    "kernel8": 2,
+    "kernel8_source": "https://agent-routes-kernel8.artful-koala-5917.chatgpt.site/",
+    "kernel8_status": "historical report; no assigned agent or geographic coordinates"
+  },
+  "tests": {
+    "mars24_and_mtm": "7/7 matches pinned B example",
+    "calendar_wrap": "PASS",
+    "polar_pole": "PASS",
+    "web_logic_mock": "PASS",
+    "deployed_assets": "5/5 authenticated byte matches",
+    "visual_browser": "UNOBSERVED"
+  },
+  "native_godot": "previous v0.2.0 project remains available; atlas web projection only",
+  "current_changed": false,
+  "fuse_changed": false,
+  "actual_access_changes": false
+}
