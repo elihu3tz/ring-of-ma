@@ -1,0 +1,16 @@
+@prefix h: <urn:ma:honeycomb:core:> .
+h:slot1 a h:MarkerPosition ; h:mask 2 ; h:glyphRow "田巛方丰必夂回宀虫木蜂巢戶亥田" ; h:next h:slot2 .
+h:slot2 a h:MarkerPosition ; h:mask 4 ; h:glyphRow "田方巛丰必夂回宀虫木蜂巢戶亥田" ; h:next h:slot3 .
+h:slot3 a h:MarkerPosition ; h:mask 8 ; h:glyphRow "田方丰巛必夂回宀虫木蜂巢戶亥田" ; h:next h:slot4 .
+h:slot4 a h:MarkerPosition ; h:mask 16 ; h:glyphRow "田方丰必巛夂回宀虫木蜂巢戶亥田" ; h:next h:slot5 .
+h:slot5 a h:MarkerPosition ; h:mask 32 ; h:glyphRow "田方丰必夂巛回宀虫木蜂巢戶亥田" ; h:next h:slot6 .
+h:slot6 a h:MarkerPosition ; h:mask 64 ; h:glyphRow "田方丰必夂回巛宀虫木蜂巢戶亥田" ; h:next h:slot7 .
+h:slot7 a h:MarkerPosition ; h:mask 128 ; h:glyphRow "田方丰必夂回宀巛虫木蜂巢戶亥田" ; h:next h:slot8 .
+h:slot8 a h:MarkerPosition ; h:mask 256 ; h:glyphRow "田方丰必夂回宀虫巛木蜂巢戶亥田" ; h:next h:slot9 .
+h:slot9 a h:MarkerPosition ; h:mask 512 ; h:glyphRow "田方丰必夂回宀虫木巛蜂巢戶亥田" ; h:next h:slot10 .
+h:slot10 a h:MarkerPosition ; h:mask 1024 ; h:glyphRow "田方丰必夂回宀虫木蜂巛巢戶亥田" ; h:next h:slot11 .
+h:slot11 a h:MarkerPosition ; h:mask 2048 ; h:glyphRow "田方丰必夂回宀虫木蜂巢巛戶亥田" ; h:next h:slot12 .
+h:slot12 a h:MarkerPosition ; h:mask 4096 ; h:glyphRow "田方丰必夂回宀虫木蜂巢戶巛亥田" ; h:next h:slot13 .
+h:slot13 a h:MarkerPosition ; h:mask 8192 ; h:glyphRow "田方丰必夂回宀虫木蜂巢戶亥巛田" ; h:next h:slot14 .
+h:slot14 a h:MarkerPosition ; h:mask 16384 ; h:glyphRow "田方丰必夂回宀虫木蜂巢戶亥田巛" ; h:next h:slot0 .
+h:slot0 a h:MarkerPosition ; h:mask 1 ; h:glyphRow "巛田方丰必夂回宀虫木蜂巢戶亥田" ; h:next h:slot1 .

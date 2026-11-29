@@ -2,6 +2,8 @@
 from decimal import Decimal
 from enum import Enum
 import json
+import re
+from urllib.parse import quote
 
 class State(str, Enum):
     U = "U"
@@ -26,11 +28,21 @@ def compare(source, drain):
     if {source["runtime"], drain["runtime"]} != {"R/libdyn.so", "GODOT/godot.so"}:
         raise ValueError("expected R and Godot projections")
     for p in (source, drain):
+        if p.get("schema") != "ring-of-ma/fet-projection/1":
+            raise ValueError("invalid projection schema")
+        if not isinstance(p["event_id"],str) or not p["event_id"] or not isinstance(p["frame"],str) or not p["frame"]:
+            raise ValueError("missing event or frame")
+        if not re.fullmatch(r"[0-9a-f]{40}",p["commit"]):
+            raise ValueError("invalid model commit")
+        if p["quantity"] != "godot_volume_allocation" or p["unit"] != "normalized_volume":
+            raise ValueError("invalid quantity or unit")
         if p["status"] not in ("OBSERVED", "UNOBSERVED"):
             raise ValueError("invalid status")
         if (p["status"] == "UNOBSERVED") != (p["value"] is None):
             raise ValueError("status/value mismatch")
         if p["value"] is not None:
+            if isinstance(p["value"],bool) or not isinstance(p["value"],(Decimal,int,float)):
+                raise ValueError("invalid numeric projection")
             v = Decimal(str(p["value"]))
             if not v.is_finite() or v < 0:
                 raise ValueError("invalid projection")
@@ -62,6 +74,23 @@ def rdf_link(q,r,values):
              f'<urn:ma:honeycomb:cell:{q}:{r}> a h:Cell ; h:knownMask {m["known"]} ; h:activeMask {m["active"]} .']
     for i,(nq,nr) in enumerate(neighbors(q,r)):
         lines.append(f'<urn:ma:honeycomb:link:{q}:{r}:{i}> a h:Link ; h:from <urn:ma:honeycomb:cell:{q}:{r}> ; h:to <urn:ma:honeycomb:cell:{nq}:{nr}> ; h:mask {1<<i} ; h:signal "{values[i]}" .')
+    return "\n".join(lines)+"\n"
+
+def event_rdf(report):
+    event = quote(report["event_id"],safe="")
+    frame = quote(report["frame"],safe="")
+    commit = report["commit"]
+    direction = quote(report["source"]+"->"+report["drain"],safe="")
+    base = f"urn:ma:honeycomb:projection:{event}:{frame}:{commit}:{direction}"
+    q = lambda v: json.dumps(v,ensure_ascii=False)
+    lines = ["@prefix h: <urn:ma:honeycomb:> .",
+             f"<{base}> a h:Comparison ;",
+             f"  h:eventId {q(report['event_id'])} ;",
+             f"  h:frame {q(report['frame'])} ;",
+             f"  h:modelCommit {q(commit)} ;",
+             f"  h:sourceRuntime {q(report['source'])} ;",
+             f"  h:drainRuntime {q(report['drain'])} ;",
+             f"  h:state {q(report['state'])} ."]
     return "\n".join(lines)+"\n"
 
 if __name__ == "__main__":

@@ -18,13 +18,16 @@ class TestHoneycomb(unittest.TestCase):
             expected="U" if "U" in (a,b) else "I" if a!=b else "O"
             self.assertEqual(xor(a,b),expected)
     def test_reverse(self):
-        a=dict(event_id="TEST",frame="F",commit="a"*40,quantity="godot_volume_allocation",unit="normalized_volume",runtime="R/libdyn.so",status="OBSERVED",value=0.25)
+        a=dict(schema="ring-of-ma/fet-projection/1",event_id="TEST",frame="F",commit="a"*40,quantity="godot_volume_allocation",unit="normalized_volume",runtime="R/libdyn.so",status="OBSERVED",value=0.25)
         b=dict(a,runtime="GODOT/godot.so",value=0.30)
         self.assertEqual(compare(a,b)["state"],"HOLD")
         self.assertEqual(compare(a,b)["delta"],"0.05")
         self.assertEqual(compare(b,a)["delta"],"-0.05")
         self.assertEqual(compare(a,dict(b,status="UNOBSERVED",value=None))["state"],"U")
         with self.assertRaises(ValueError): compare(a,dict(b,frame="OTHER"))
+        with self.assertRaises(ValueError): compare(a,dict(b,value=True))
+        self.assertIn('h:state "HOLD"',event_rdf(compare(a,b)))
+        self.assertNotIn("h:delta",event_rdf(compare(a,b)))
     def test_geometry(self):
         n=neighbors(0,0)
         self.assertEqual(len(set(n)),6)
