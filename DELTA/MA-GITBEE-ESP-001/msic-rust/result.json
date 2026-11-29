@@ -1,0 +1,18 @@
+{
+  "audio_signal": null,
+  "cells": 64,
+  "clock_rate_original": 0.9732442960905844,
+  "clock_rate_reconstructed": 0.9732442960905843,
+  "clock_residual": -1.1102230246251565e-16,
+  "direction": "Blackbox + music + Node64 \u2192 MSIC",
+  "live_observation": null,
+  "non_clock_fields_exact": true,
+  "scope": "local Rust reconstruction; no site deployment or live signal",
+  "semantic_exact": false,
+  "status": "PASS",
+  "tracks": 10,
+  "workers": 1190,
+  "rustc": "1.100.1",
+  "initial_exact_comparison": "FAIL",
+  "residual_preserved": true
+}
