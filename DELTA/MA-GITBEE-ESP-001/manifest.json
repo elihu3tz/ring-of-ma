@@ -1,0 +1,25 @@
+{
+  "schema": "ma/esp-boundary/1",
+  "scope": "logical direct adjacency; not a network protocol or access grant",
+  "core": {
+    "commit": "fafffe333b326c9dc9b158e4c4eec58a8bfeab2a",
+    "blob": "53b7712e8e9293cc176eb74045892077c63f60d8",
+    "path": "DELTA/MA-MARS-CORE-PACK-001/mars-core.pack"
+  },
+  "envelope": {
+    "commit": "cfc14d7abc35d1893e3e67a972f4581c7c4e7289",
+    "blob": "2ebe5b6beeb8464a4739f407e93130d290a0ce08",
+    "path": "DELTA/MA-POLAR-SURFACE-001/result.json"
+  },
+  "gitbee_boundary_commit": "ae853201659cf6b4e74ec8f6f05cd8245d556215",
+  "channel_queen_commit": "9ad1c83b0b84a93ddcdfd4b4f379e44975da32ff",
+  "bees": 1190,
+  "queen": 1,
+  "core_direct_edges": 1190,
+  "envelope_direct_edges": 1190,
+  "head_to_tail_edges": 1190,
+  "local_chain_heads_not_remote_refs": true,
+  "sha256": "6d811114c8298be6404ae6535555b33704d626b46e6309b5972310e5f7b098f4",
+  "core_unchanged": true,
+  "fuse_changed": false
+}
