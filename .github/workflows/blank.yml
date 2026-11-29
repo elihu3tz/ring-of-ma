@@ -26,7 +26,25 @@ jobs:
         shell: bash
         run: |
           python3 scripts/ma_godot_volume.pyc
-      - name: Verify pinned model and report observation
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.6.7'
+      - name: Parallel PYC execution and GHC feedback
         shell: bash
         run: |
-          python3 scripts/ma_integrity.pyc
+          set -euo pipefail
+          ghc -outputdir "$RUNNER_TEMP" -o "$RUNNER_TEMP/ma-ghc" scripts/ma_integrity.hs
+          mkdir -p LOCAL/godot
+          python3 scripts/ma_integrity.pyc > LOCAL/godot/pyc.log 2>&1 &
+          pyc_pid=$!
+          "$RUNNER_TEMP/ma-ghc" "$(jq -r .observed_model_ack DELTA/MA-BYTE-078.gitnote)" "$(jq -r .required DELTA/MA-BYTE-078.gitnote)" "$(jq -r .missing DELTA/MA-BYTE-078.gitnote)" > LOCAL/godot/ghc.log 2>&1 &
+          ghc_pid=$!
+          pyc_status=0
+          ghc_status=0
+          wait "$pyc_pid" || pyc_status=$?
+          wait "$ghc_pid" || ghc_status=$?
+          cat LOCAL/godot/pyc.log LOCAL/godot/ghc.log
+          test "$pyc_status" -eq 0
+          test "$ghc_status" -eq 0
+          diff -u <(grep '^Recorded observation:' LOCAL/godot/pyc.log) <(grep '^Recorded observation:' LOCAL/godot/ghc.log)
+          echo 'Parallel feedback matched; FUSE unchanged.' >> "$GITHUB_STEP_SUMMARY"
