@@ -1,6 +1,11 @@
 name: MA Geometry executables
 on:
   workflow_dispatch:
+  push:
+    branches: [api/the-thing-geometry-001]
+    paths:
+      - DELTA/MA-THE-THING-GEOMETRY-001/**
+      - .github/workflows/ma-geometry.yml
 permissions:
   contents: read
 jobs:
