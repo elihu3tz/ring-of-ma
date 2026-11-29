@@ -4,7 +4,7 @@ name: CI
 # The workflow validates evidence, never changes access or declares closure for DOT.
 on:
   push:
-    branches: [main]
+    branches: [null/macos-runner-test]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -14,8 +14,14 @@ permissions:
 
 jobs:
   integrity:
-    runs-on: ubuntu-latest
+    runs-on: macos-15
+    timeout-minutes: 20
     steps:
+      - name: Runner checkpoint
+        run: |
+          uname -a
+          sw_vers
+
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -31,6 +37,10 @@ jobs:
         run: |
           echo "RETICULATE_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
           Rscript -e 'install.packages("reticulate", repos="https://cloud.r-project.org")'
+      - name: R and Python checkpoint
+        run: |
+          python --version
+          Rscript -e 'library(reticulate); print(py_config())'
       - name: MA Godot volume allocation (25%)
         shell: bash
         run: |
