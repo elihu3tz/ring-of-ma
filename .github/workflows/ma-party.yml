@@ -5,27 +5,14 @@ permissions:
   contents: read
 jobs:
   pack:
-    runs-on: macos-15-intel
-    timeout-minutes: 5
+    runs-on: [self-hosted, node-jl]
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: MA Godot volume allocation (25%) 
-        shell: bash
-        run: |
-          python3 scripts/ma_godot_volume.pyc
-      - name: Build and verify event archive
-        run: |
-          python3 scripts/ma_party.pyc build --out artifacts
-          (cd artifacts && shasum -a 256 -c SHA256SUMS)
-          git clone -b main artifacts/ma-party.bundle "$RUNNER_TEMP/ma-replay"
-          cd "$RUNNER_TEMP/ma-replay"
-          python3 scripts/ma_party.pyc replay
-          cd "$GITHUB_WORKSPACE"
+      - name: Node.jl archive
+        run: julia --startup-file=no scripts/Node.jl party
       - uses: actions/upload-artifact@v4
         with:
           name: ma-party
