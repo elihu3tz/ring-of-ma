@@ -6,7 +6,10 @@ import numpy as np
 from qiskit.quantum_info import DensityMatrix, Pauli
 from qiskit.visualization import plot_bloch_multivector
 
-GODOT_PAYLOAD_BYTES = 0
+GODOT_PAYLOAD_BYTES = None
+GODOT_STATE = None
+ENVELOPE_RADIUS = 1.0
+ENVELOPE_AREA = 4*math.pi*ENVELOPE_RADIUS**2
 VOLCANOES = ("Ascraeus Mons","Pavonis Mons","Arsia Mons")
 THRESHOLDS = (0.20,0.25,0.30)
 
@@ -45,9 +48,11 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--plot", help="optional PNG path")
     args=parser.parse_args()
-    godot=DensityMatrix(np.eye(2)/2)
-    assert np.allclose(bloch(godot),[0,0,0])
-    assert math.isclose(float(np.real(godot.purity())),.5)
+    balanced_reference=DensityMatrix(np.eye(2)/2)
+    assert GODOT_STATE is None and GODOT_PAYLOAD_BYTES is None and bloch(GODOT_STATE) is None
+    assert ENVELOPE_AREA > 0
+    assert np.allclose(bloch(balanced_reference),[0,0,0])
+    assert math.isclose(float(np.real(balanced_reference.purity())),.5)
     assert direction_density(None,1)[1]=="UNOBSERVED"
     assert direction_density(0,0)[1]=="NO_FLOW"
     assert np.allclose(bloch(direction_density(0,1)[0]),[0,0,1])
@@ -57,13 +62,15 @@ def main():
     assert abs(restricted["pressure"]-.35)<1e-8
     assert all(x>0 for x in restricted["vents"].values())
     assert restricted["max_residual"]<1e-12
-    print(json.dumps(dict(godot_payload_bytes=GODOT_PAYLOAD_BYTES, godot_bloch=bloch(godot),
+    print(json.dumps(dict(godot_payload_bytes=GODOT_PAYLOAD_BYTES, godot_bloch=bloch(GODOT_STATE),
+        godot_plot_location=[0,0,0], envelope_area=ENVELOPE_AREA,
+        balanced_reference_bloch=bloch(balanced_reference),
         balanced=balanced, restricted_return=restricted),indent=2))
     if args.plot:
-        fig=plot_bloch_multivector(godot,title="MA | GODOT: 0 kB payload")
+        fig=plot_bloch_multivector(balanced_reference,title="MA | GODOT: NULL (geometric marker)")
         ax=fig.axes[0]
         ax.scatter([0],[0],[0],color="gold",s=80)
-        ax.text(0,0,0," GODOT • 0 kB",color="black")
+        ax.text(0,0,0," GODOT • NULL",color="black")
         fig.savefig(args.plot,dpi=180,bbox_inches="tight")
 
 if __name__=="__main__":
