@@ -1,0 +1,25 @@
+# Candidate only: install as .github/workflows/ma-beelean.yml if desired.
+name: MA Honeycomb simulation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulate:
+    runs-on: [self-hosted, node-jl]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Synthetic tests
+        working-directory: DELTA/MA-GITBEE-HONEYCOMB-001
+        run: python3 -m unittest -v test_honeycomb
+      - name: Verilog simulation
+        working-directory: DELTA/MA-GITBEE-HONEYCOMB-001
+        run: |
+          iverilog -g2012 -s beelean_tb -o "$RUNNER_TEMP/beelean" beelean.v beelean_tb.v
+          vvp "$RUNNER_TEMP/beelean"
+      - name: R synthetic fixture
+        working-directory: DELTA/MA-GITBEE-HONEYCOMB-001
+        run: Rscript eps.R
