@@ -11,6 +11,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: MA Godot volume allocation (25%)
+        run: python3 scripts/ma_godot_volume.py
       - name: Build and verify event archive
         run: |
           python3 scripts/ma_party.py build --out artifacts

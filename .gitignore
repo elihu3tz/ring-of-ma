@@ -26,3 +26,6 @@ mono_crash.*.json
 
 # MA local current-meter samples (not evidence records)
 /LOCAL/meter/
+
+# MA Godot runtime volume allocation (local only)
+/LOCAL/godot/
