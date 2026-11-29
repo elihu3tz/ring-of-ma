@@ -36,3 +36,14 @@ ma_dyn_init <- function(path) {
   cat("LIBDYN | ABI 1 | sphere and 25/75 split PASS\n")
   invisible(TRUE)
 }
+
+# Compare the native calculation to the actual packed, pinned core geometry.
+ma_dyn_verify_core <- function(radius, area, volume) {
+  stopifnot(is.finite(radius), radius >= 0, is.finite(area), is.finite(volume))
+  sym <- getNativeSymbolInfo("ma_dyn_r_sphere", PACKAGE=.ma_dyn_dll)
+  s <- .C(sym, xyz=as.double(c(radius,0,0)), out=double(3), status=integer(1))
+  stopifnot(s$status == 0L,
+            isTRUE(all.equal(s$out, c(radius,area,volume), tolerance=1e-12)))
+  cat("LIBDYN | PACKED MARS CORE | geometry PASS\n")
+  invisible(TRUE)
+}

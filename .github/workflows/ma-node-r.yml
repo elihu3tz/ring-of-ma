@@ -11,6 +11,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Verify and bind Mars Core packfile
+        shell: bash
+        run: bash scripts/ma_core_target.sh
       - name: Resolve Julia R runtime
         run: julia --project=scripts/NodeRuntime --startup-file=no -e 'using Pkg; Pkg.instantiate()'
       - name: Build locally ignored R native library
