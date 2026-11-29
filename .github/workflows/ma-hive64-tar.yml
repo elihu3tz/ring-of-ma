@@ -1,0 +1,28 @@
+name: MA Hive64 TAR
+on:
+  push:
+    branches: [c/hive64-tar-001]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hive:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and verify hive
+        working-directory: DELTA/MA-HIVE64-TAR-001
+        run: |
+          cc -std=c11 -O2 -Wall -Wextra -Werror hive64.c -o /tmp/hive64
+          /tmp/hive64
+          cc -std=c11 -O2 -Wall -Wextra -Werror lineage.c -o /tmp/lineage
+          /tmp/lineage > /tmp/lineage.jsonl
+          python3 pack_bees.py /tmp/lineage.jsonl output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hive64-1191-bees
+          path: DELTA/MA-HIVE64-TAR-001/output/
+          if-no-files-found: error
