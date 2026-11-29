@@ -1,0 +1,111 @@
+{
+  "schema": "ma/pi-loop/1",
+  "duration_earth_s": 1000,
+  "simulated_not_wall_clock": true,
+  "observed_steps": 8000,
+  "cases": {
+    "1": {
+      "n": 1000,
+      "turns": 500,
+      "q": 0,
+      "mars_clock_s": 973.2442977008319
+    },
+    "2": {
+      "n": 500,
+      "turns": 250,
+      "q": 0,
+      "mars_clock_s": 973.2442977008319
+    },
+    "4": {
+      "n": 250,
+      "turns": 125,
+      "q": 0,
+      "mars_clock_s": 973.2442977008319
+    },
+    "5": {
+      "n": 200,
+      "turns": 100,
+      "q": 0,
+      "mars_clock_s": 973.2442977008319
+    },
+    "8": {
+      "n": 125,
+      "turns": 62,
+      "q": 1,
+      "mars_clock_s": 973.2442977008319
+    },
+    "10": {
+      "n": 100,
+      "turns": 50,
+      "q": 0,
+      "mars_clock_s": 973.2442977008319
+    },
+    "25": {
+      "n": 40,
+      "turns": 20,
+      "q": 0,
+      "mars_clock_s": 973.2442977008319
+    },
+    "100": {
+      "n": 10,
+      "turns": 5,
+      "q": 0,
+      "mars_clock_s": 973.2442977008319
+    }
+  },
+  "unknown_trace": [
+    {
+      "step": 0,
+      "edge": 1,
+      "n": 1,
+      "q": 1,
+      "theta_pi": 1,
+      "mod_pi": 0,
+      "mod_2pi": 1,
+      "turns": 0
+    },
+    {
+      "step": 1,
+      "edge": 0,
+      "n": 1,
+      "q": 1,
+      "theta_pi": 1,
+      "mod_pi": 0,
+      "mod_2pi": 1,
+      "turns": 0
+    },
+    {
+      "step": 2,
+      "edge": null,
+      "n": null,
+      "q": null,
+      "theta_pi": null,
+      "mod_pi": null,
+      "mod_2pi": null,
+      "turns": null
+    },
+    {
+      "step": 3,
+      "edge": 1,
+      "n": null,
+      "q": null,
+      "theta_pi": null,
+      "mod_pi": null,
+      "mod_2pi": null,
+      "turns": null
+    },
+    {
+      "step": 4,
+      "edge": 0,
+      "n": null,
+      "q": null,
+      "theta_pi": null,
+      "mod_pi": null,
+      "mod_2pi": null,
+      "turns": null
+    }
+  ],
+  "double_nand_identity": true,
+  "native_so_tested": true,
+  "actual_runtime_status": null
+}
