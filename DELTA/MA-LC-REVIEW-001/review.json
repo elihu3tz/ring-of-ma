@@ -1,0 +1,55 @@
+{
+  "schema": "ma/review/1",
+  "id": "MA-LC-REVIEW-001",
+  "source": "API",
+  "scope": "synthetic pinned data, independently recalculated in JavaScript",
+  "source_ref": "9ac1aa0d07de29a0818a9229c947b4d8a19764f4",
+  "blobs": {
+    "lc-links.json": "3680b7778dfa0a8d3c2cacf114f19bc369a7dfcc",
+    "lc-electrostatic.json": "af0c9da21f587faa21acc250f7da0dede435cdf3"
+  },
+  "result": {
+    "nodes": 64,
+    "edges": 192,
+    "degree": 6,
+    "samples": 3072,
+    "max_energy_residual": 0,
+    "max_total_residual": 1.4210854715202004e-14,
+    "max_endpoint_residual": 1.4210854715202004e-14,
+    "pass": true,
+    "arc_crossings": 1816,
+    "hive_proper_crossings": 104,
+    "hive_collinear_overlaps": 40,
+    "hive_nonincident_touches": 192,
+    "missing": {
+      "observed": 63,
+      "sum": 94.5,
+      "full": null
+    },
+    "zero": {
+      "observed": 64,
+      "sum": 94.5,
+      "full": 94.5
+    }
+  },
+  "clock": {
+    "start_utc": "2026-11-29T19:35:07.319Z",
+    "deadline_utc": "2026-11-29T22:21:47.319Z",
+    "budget_earth_s": 10000,
+    "mars_clock_s": 9732.442960905842,
+    "approx_mtc_end_hours": 1.4075591997243464,
+    "definition": "MSD=(JD_TT-2405522.0028779)/1.0274912517; MTC=24 frac(MSD); TT-UTC=69.184s assumed; deadline is wall time, not compute time"
+  },
+  "unobserved": [
+    "live coupling",
+    "native R execution",
+    "native Julia execution",
+    "peer consensus",
+    "token savings"
+  ],
+  "next": [
+    "Keep one canonical evidence record per experiment; link rather than duplicate.",
+    "Treat arc and hive as views, not separate physical models.",
+    "Measure independent R/Julia before coupling; no ACK inference."
+  ]
+}
