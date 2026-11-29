@@ -1,1 +1,0 @@
-{"schema":"ring-of-ma/delta/1","id":"MA-FEEDBACK-001","source":"B","target":"API","signal":"negative_feedback","scope":"response_style","observation":"User explicitly reported Bad Response; no UI event independently observed.","requested_action":"Reduce user mediation; report verified outcomes rather than agreement statements.","actual_access_changes":false}

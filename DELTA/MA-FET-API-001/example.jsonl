@@ -1,2 +1,0 @@
-{"schema":"ring-of-ma/fet-projection/1","event_id":"SYNTHETIC-001","frame":"MARS-NORMALIZED-1","commit":"4dbc21b78be0f389f7aa9fe73618d3dd4f3b178b","runtime":"R/libdyn.so","quantity":"godot_volume_allocation","unit":"normalized_volume","status":"OBSERVED","value":0.25}
-{"schema":"ring-of-ma/fet-projection/1","event_id":"SYNTHETIC-001","frame":"MARS-NORMALIZED-1","commit":"4dbc21b78be0f389f7aa9fe73618d3dd4f3b178b","runtime":"GODOT/godot.so","quantity":"godot_volume_allocation","unit":"normalized_volume","status":"UNOBSERVED","value":null}

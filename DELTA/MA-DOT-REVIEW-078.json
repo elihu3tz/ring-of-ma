@@ -1,1 +1,0 @@
-{"id":"MA-DOT-REVIEW-078","source":"B","target":["DOT","API"],"reference":"a351ec88dba601181206bb5a1f0649bf4d545aa2","observed_mask":"78","missing_mask":"80","request":"Independently review evidence and report fuse status directly to Elihu in DOT conversation when active.","fuse":"OPEN","actual_access_changes":false}

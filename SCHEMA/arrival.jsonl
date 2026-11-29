@@ -1,4 +1,0 @@
-{"kind": "CONFIG", "schema": "response.schema.json", "interval_seconds": 2, "transport": "LOCAL", "observed_at": "2026-11-28T22:01:15.546549+00:00", "actual_access_changes": false}
-{"kind": "TICK", "receipt": "UNOBSERVED", "observed_at": "2026-11-28T22:01:15.661088+00:00", "tick": 0}
-{"kind": "TICK", "receipt": "UNOBSERVED", "observed_at": "2026-11-28T22:01:17.661083+00:00", "tick": 1}
-{"kind": "TICK", "receipt": "UNOBSERVED", "observed_at": "2026-11-28T22:01:19.662564+00:00", "tick": 2}

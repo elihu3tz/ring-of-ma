@@ -1,0 +1,15 @@
+{
+  "schema": "ma/clock/1",
+  "label": "NULL",
+  "epoch_unix_s": 1795980907.319799,
+  "budget_earth_s": 10000,
+  "end_unix_s": 1795990907.319799,
+  "end_utc": "2026-11-29T22:21:47.319799Z",
+  "israel_timezone": "Asia/Jerusalem",
+  "mean_sol_si_s": 88775.244,
+  "mars_clock_seconds_per_sol": 86400,
+  "mtc_formula": "24 * frac((JD_TT - 2405522.0028779) / 1.0274912517)",
+  "tt_minus_utc_s": 69.184,
+  "remaining_formula": "max(0, end_unix_s - current_unix_s)",
+  "synchronization_offset": null
+}
