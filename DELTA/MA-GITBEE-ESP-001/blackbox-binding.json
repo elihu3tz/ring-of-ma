@@ -1,0 +1,49 @@
+{
+  "schema": "ma/hive-blackbox-binding/1",
+  "site": {
+    "title": "MA White Space",
+    "url": "https://ma-white-space.artful-koala-5917.chatgpt.site",
+    "observed_version": 14,
+    "blackbox_route": null
+  },
+  "binding": {
+    "source": "Handshakers",
+    "transport": "explicit observation reference only",
+    "hive": {
+      "workers": 1190,
+      "queen": 1,
+      "cell_count": 64,
+      "frame": {
+        "words": 3,
+        "stride": 2,
+        "overlap": 1
+      },
+      "cycle": {
+        "unit": "pi",
+        "frames": 1190
+      }
+    },
+    "destination": "Blackbox",
+    "ports": [
+      "VALID",
+      "ACK",
+      "WINDING",
+      "PHASE",
+      "MTC"
+    ],
+    "missing": "U/null, never inferred",
+    "local_telemetry": "LOCAL/godot/ (gitignored; do not publish raw samples)",
+    "native_live_connection": "PENDING"
+  },
+  "references": {
+    "node64": {
+      "commit": "a08fb29d8d402e8a915fd752243c94075fd23d57",
+      "path": "DELTA/MA-FET-NODE64-001/contract.json"
+    },
+    "esp": {
+      "commit": "8f45fbae4af5cc137d5c48535f166828e5561f7d",
+      "path": "DELTA/MA-GITBEE-ESP-001/adjacency/manifest.json"
+    }
+  },
+  "scope": "logical visualization and explicit ACK, no access or FUSE changes"
+}
