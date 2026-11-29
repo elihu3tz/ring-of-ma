@@ -1,0 +1,19 @@
+name: MA R evaluation preflight
+on:
+  push:
+    branches: ["api/hf-r-eval-001"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  r-ledger:
+    runs-on: [self-hosted, node-jl]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Resolve existing embedded R runtime
+        run: julia --project=scripts/NodeRuntime --startup-file=no -e 'using Pkg; Pkg.instantiate()'
+      - name: R pass-at-1 ledger preflight
+        run: julia --project=scripts/NodeRuntime --startup-file=no -e 'using RCall; rcall(:source, "scripts/ma_hf_eval.R")'
