@@ -1,0 +1,16 @@
+{
+  "schema": "ma/esp-adjacency-envelope/1",
+  "source_sha256": "6d811114c8298be6404ae6535555b33704d626b46e6309b5972310e5f7b098f4",
+  "adjacencies": 3570,
+  "gitkeep": 3570,
+  "gitnote": 3570,
+  "gitblob": 3570,
+  "zlib": 3570,
+  "tree_paths": 14280,
+  "notes_ref": "refs/notes/esp",
+  "head": "165987c34a12023c82bb7b17c797ca50c092aa7b",
+  "notes_head": "a516bb72613b9e5610e0cda9d206cbf3c8362e45",
+  "bundle_sha256": "d4ee86bd1332cf3edf4a776095e399e629e07e4b3bb75af1630285c4630e1999",
+  "verified": true,
+  "scope": "logical adjacency; no access or FUSE change"
+}
