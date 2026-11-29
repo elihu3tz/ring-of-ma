@@ -16,7 +16,10 @@ def validate(p, runtime):
     else: raise ValueError("status")
 
 def compare(source,drain):
-    validate(source,"R/libdyn.so"); validate(drain,"GODOT/godot.so")
+    if not isinstance(source,dict) or not isinstance(drain,dict): raise ValueError("record fields")
+    pair=(source.get("runtime"),drain.get("runtime"))
+    if pair not in (("R/libdyn.so","GODOT/godot.so"),("GODOT/godot.so","R/libdyn.so")): raise ValueError("runtime pair")
+    validate(source,pair[0]); validate(drain,pair[1])
     out={"schema":"ring-of-ma/fet-result/1","source":source,"drain":drain,"delta":None,"tolerance":1e-12,"current_changed":False,"fuse_changed":False}
     if any(source[k]!=drain[k] for k in ("event_id","frame","commit","quantity","unit")):
         out["status"]="FRAME_MISMATCH"

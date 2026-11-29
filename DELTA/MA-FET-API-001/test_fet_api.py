@@ -13,4 +13,15 @@ class TestFet(unittest.TestCase):
     def test_frame(self): self.assertEqual(self.pair(.25,.25,"OTHER")["status"],"FRAME_MISMATCH")
     def test_nonfinite(self):
         with self.assertRaises(ValueError): self.pair(.25,float("nan"))
+    def test_reverse(self):
+        a=projection("R/libdyn.so",.25)
+        b=projection("GODOT/godot.so",.3)
+        forward,reverse=compare(a,b),compare(b,a)
+        self.assertEqual(forward["delta"],-reverse["delta"])
+        self.assertEqual(forward["status"],reverse["status"])
+        self.assertEqual(reverse["source"],b)
+        self.assertEqual(reverse["drain"],a)
+        missing=compare(projection("GODOT/godot.so",None),a)
+        self.assertEqual(missing["status"],"UNOBSERVED")
+        self.assertIsNone(missing["delta"])
 if __name__=="__main__": unittest.main()
