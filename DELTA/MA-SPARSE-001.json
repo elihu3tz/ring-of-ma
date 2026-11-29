@@ -1,0 +1,72 @@
+{
+  "schema": "MA-SPARSE-OBSERVATION/1",
+  "id": "MA-SPARSE-001",
+  "synthetic": true,
+  "seed": 42,
+  "frame_ref": "b92cf8afb0fba3ce1387f96c618de9f2a173820e",
+  "default": "U",
+  "notes": "Explicit zero is observed zero; absent sparse cell is U. No conversation data or token-cost claim. Gzip uses level 9 and mtime 0. Serialized data are compact UTF-8 JSON. Each trial starts from one fixed set of distinct normalized positions.",
+  "measurements": [
+    {
+      "resolution": [
+        16,
+        16
+      ],
+      "observed_cells": 29,
+      "zero_cells": 8,
+      "dense_bytes": 1025,
+      "sparse_bytes": 294,
+      "dense_gzip_bytes": 153,
+      "sparse_gzip_bytes": 167,
+      "roundtrip_exact": true,
+      "dense_sha256": "066e3ac15b975c2c788add9a35685dd94bfd55c46d330ce4a1bc691efc6a0890"
+    },
+    {
+      "resolution": [
+        32,
+        32
+      ],
+      "observed_cells": 32,
+      "zero_cells": 8,
+      "dense_bytes": 4123,
+      "sparse_bytes": 339,
+      "dense_gzip_bytes": 191,
+      "sparse_gzip_bytes": 187,
+      "roundtrip_exact": true,
+      "dense_sha256": "ac29ef4220895a077cef4b6e6a31042c639277e6aae61725bd54a076e12f3868"
+    },
+    {
+      "resolution": [
+        64,
+        64
+      ],
+      "observed_cells": 32,
+      "zero_cells": 8,
+      "dense_bytes": 16475,
+      "sparse_bytes": 352,
+      "dense_gzip_bytes": 252,
+      "sparse_gzip_bytes": 201,
+      "roundtrip_exact": true,
+      "dense_sha256": "65b9af907cb8e206e7fc7986c2e5a8b525de09ae607e05cd4cb3c5b05a78290a"
+    },
+    {
+      "resolution": [
+        128,
+        128
+      ],
+      "observed_cells": 32,
+      "zero_cells": 8,
+      "dense_bytes": 65757,
+      "sparse_bytes": 371,
+      "dense_gzip_bytes": 398,
+      "sparse_gzip_bytes": 217,
+      "roundtrip_exact": true,
+      "dense_sha256": "e3d380e49bba55963decc478dcb430ce22752501b80315dba35e005488962086"
+    }
+  ],
+  "method": {
+    "generator": "Python random.Random(42); 32 pairs of random() sampled in order, value=i%4; floor each normalized coordinate*n; last write wins if same cell",
+    "comparison": "reconstruct each raster exactly, not the underlying continuous coordinates; 16x16 has collision aggregation",
+    "source": "synthetic DOT experiment; not actual context compaction"
+  }
+}
