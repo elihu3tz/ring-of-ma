@@ -1,0 +1,19 @@
+{
+  "schema": "ma/core-runtime/1",
+  "core": "scripts/MA.rs",
+  "binding": {
+    "runtime": "R",
+    "entrypoint": "Rscript",
+    "adapter": "scripts/ma_pyc_host.R",
+    "vm": "CPython 3.12 via reticulate",
+    "precompiled": true
+  },
+  "godot": 0.25,
+  "earth": 0.75,
+  "zig_ci": "unchanged; separate runtime",
+  "verification": {
+    "binding": "implemented",
+    "native_runtime": "not available in current execution environment",
+    "result": "PENDING"
+  }
+}
