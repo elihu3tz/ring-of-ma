@@ -1,0 +1,59 @@
+{
+  "schema": "ma/surface-flow-link/1",
+  "scope": "synthetic physics visualization, not actual routing, hydrology, or network connection",
+  "refs": {
+    "honeycomb": "86192c55ca023d2141455c8b66f495340d72c438",
+    "esp": "f1c6db8473686a93246bbf57e1ec47dd0ea5e862:DELTA/MA-GITBEE-ESP-001/manifest.json",
+    "surface": "cfc14d7abc35d1893e3e67a972f4581c7c4e7289:DELTA/MA-POLAR-SURFACE-001/result.json",
+    "flow": "60e71ac805021ec0f252569a234c42adb1a1cf0b:DELTA/MA-MARS-FLOW-001.json"
+  },
+  "observed_bees": 1190,
+  "logical_flow": "core -> boundary -> surface tracer visualization",
+  "model": {
+    "g_m_s2": 3.71,
+    "rotation_sidereal_s": 88642.7,
+    "omega_rad_s": 0.00007088215168513128,
+    "latitude_deg": 18.41,
+    "coriolis_s_inv": 0.00004477124275193666,
+    "slope": 0.01,
+    "dt_s": 0.1,
+    "equations": [
+      "du/dt = g*slope + f*v - drag*u",
+      "dv/dt = -f*u - drag*v"
+    ],
+    "note": "illustrative linear drag represents resistance, not measured dynamic viscosity; higher internal drag is MA's hypothesis; no physical connection or mass transfer inferred"
+  },
+  "results": [
+    {
+      "layer": "inner",
+      "linear_drag_s_inv": 0.02,
+      "elapsed_s": 1000,
+      "position_m": [
+        1762.427597944928,
+        -3.7376781020038092
+      ],
+      "velocity_m_s": [
+        1.854990700600493,
+        -0.004152511779892526
+      ],
+      "speed_m_s": 1.8549953484223054
+    },
+    {
+      "layer": "outer",
+      "linear_drag_s_inv": 0.002,
+      "elapsed_s": 1000,
+      "position_m": [
+        10530.574390235755,
+        -112.40244912058819
+      ],
+      "velocity_m_s": [
+        16.037027331895217,
+        -0.24663953224347449
+      ],
+      "speed_m_s": 16.03892380126608
+    }
+  ],
+  "actual_surface_flow": null,
+  "permissions_changed": false,
+  "current_changed": false
+}
