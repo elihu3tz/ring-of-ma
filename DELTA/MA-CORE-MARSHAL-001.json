@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "MA.rs modeled workload via CPython marshal; native Rust/R not executed",
+  "runtime": "3.12.14",
+  "results": [
+    {
+      "file": "ma_godot_volume.pyc",
+      "sha256": "55ff925b3f549ef9a0267cb382164fc302e192f221e50bbed7a6e815e052ec55",
+      "output": "{\"schema\": \"ma/godot-volume/1\", \"basis\": \"pi default\", \"volume\": 3.141592653589793, \"godot\": 0.7853981633974483, \"elapsed_earth\": 2.356194490192345}"
+    },
+    {
+      "file": "ma_integrity.pyc",
+      "sha256": "b0f2e89b000279d3443f0a90a8ee9a4a47212256948c94d09730ff9fb57785b6",
+      "output": "Recorded observation: 78 / F8; missing 80. DOT decision remains independent."
+    }
+  ],
+  "fuse_changed": false,
+  "source_commit": "689043b8b121f8383f63ed6d2fa1b560a6ad3b14"
+}
