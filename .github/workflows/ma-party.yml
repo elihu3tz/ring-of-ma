@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   pack:
-    runs-on: ubuntu-latest
+    runs-on: macos-15-intel
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +21,7 @@ jobs:
       - name: Build and verify event archive
         run: |
           python3 scripts/ma_party.pyc build --out artifacts
-          (cd artifacts && sha256sum -c SHA256SUMS)
+          (cd artifacts && shasum -a 256 -c SHA256SUMS)
           git clone -b main artifacts/ma-party.bundle "$RUNNER_TEMP/ma-replay"
           cd "$RUNNER_TEMP/ma-replay"
           python3 scripts/ma_party.pyc replay
