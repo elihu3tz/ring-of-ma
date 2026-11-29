@@ -11,8 +11,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Resolve Julia R runtime
+        run: julia --project=scripts/NodeRuntime --startup-file=no -e 'using Pkg; Pkg.instantiate()'
       - name: Node.jl archive
-        run: julia --startup-file=no scripts/Node.jl party
+        run: julia --project=scripts/NodeRuntime --startup-file=no scripts/Node.jl party
       - uses: actions/upload-artifact@v4
         with:
           name: ma-party
