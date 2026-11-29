@@ -22,20 +22,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: MA Godot volume allocation (25%) 
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4'
+          use-public-rspm: true
+      - name: Prepare R host
         shell: bash
         run: |
-          python3 scripts/ma_godot_volume.pyc
+          echo "RETICULATE_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
+          Rscript -e 'install.packages("reticulate", repos="https://cloud.r-project.org")'
+      - name: MA Godot volume allocation (25%)
+        shell: bash
+        run: |
+          Rscript scripts/ma_pyc_host.R scripts/ma_godot_volume.pyc
       - uses: haskell-actions/setup@v2
         with:
           ghc-version: '9.6.7'
-      - name: Parallel PYC execution and GHC feedback
+      - name: Parallel R-hosted PYC and GHC feedback
         shell: bash
         run: |
           set -euo pipefail
           ghc -outputdir "$RUNNER_TEMP" -o "$RUNNER_TEMP/ma-ghc" scripts/ma_integrity.hs
           mkdir -p LOCAL/godot
-          python3 scripts/ma_integrity.pyc > LOCAL/godot/pyc.log 2>&1 &
+          Rscript scripts/ma_pyc_host.R scripts/ma_integrity.pyc > LOCAL/godot/pyc.log 2>&1 &
           pyc_pid=$!
           "$RUNNER_TEMP/ma-ghc" "$(jq -r .observed_model_ack DELTA/MA-BYTE-078.gitnote)" "$(jq -r .required DELTA/MA-BYTE-078.gitnote)" "$(jq -r .missing DELTA/MA-BYTE-078.gitnote)" > LOCAL/godot/ghc.log 2>&1 &
           ghc_pid=$!
