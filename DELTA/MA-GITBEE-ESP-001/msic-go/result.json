@@ -1,0 +1,26 @@
+{
+  "cells": 64,
+  "checks": [
+    "schema/site",
+    "music Git blob",
+    "tracks",
+    "Blackbox ports",
+    "hive mapping",
+    "MTC/phase",
+    "unknown signals"
+  ],
+  "go": "go1.27.4",
+  "ports": [
+    "VALID",
+    "ACK",
+    "WINDING",
+    "PHASE",
+    "MTC"
+  ],
+  "scope": "local Go manifest and pinned reference validation, not site deployment or live audio",
+  "status": "PASS",
+  "tracks": 10,
+  "workers": 1190,
+  "initial_failure": "Blackbox port order ACK/VALID differs from pinned binding",
+  "correction": "preserved binding order VALID/ACK; no change to signal values"
+}

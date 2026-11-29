@@ -77,8 +77,8 @@
       "commit": "ddbda71b17a2e0ecfc0fd2eb12c0078b5320edda",
       "path": "DELTA/MA-GITBEE-ESP-001/blackbox-binding.json",
       "ports": [
-        "ACK",
         "VALID",
+        "ACK",
         "WINDING",
         "PHASE",
         "MTC"
