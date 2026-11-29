@@ -1,0 +1,11 @@
+@prefix ma: <urn:ma:volume:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ma:theThingVolume a ma:NormalizedSphericalLattice ;
+  ma:latitudeDivisions 6 ;
+  ma:angularDivisions 7 ;
+  ma:radialDivisions 8 ;
+  ma:logicalAnchors 42 ;
+  ma:cells 336 ;
+  ma:coordinateFrame "heliocentric ecliptic J2000, normalized by snapshot maximum radius" ;
+  ma:asteroidBodyVolumeStatus "UNOBSERVED" ;
+  ma:result <result.toml> .

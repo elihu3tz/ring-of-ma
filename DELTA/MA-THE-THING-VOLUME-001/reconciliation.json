@@ -1,0 +1,72 @@
+{
+  "source_commit": "79f66643acae2dbc8a09a2516dc054f969b0c178",
+  "mapping": "B shared grid, coordinates unchanged",
+  "count": 42,
+  "assignment_changes": [
+    {
+      "asteroid": "Ceres",
+      "previous": "MA-TIME-TEST-001.jsonl",
+      "shared": "ma-fan-clock/current.json"
+    },
+    {
+      "asteroid": "Vesta",
+      "previous": "ma-error-clock/POLAR/clock.tscn",
+      "shared": "MA-TIME-TEST-001.jsonl"
+    },
+    {
+      "asteroid": "Pallas",
+      "previous": "ma-error-clock/clock.ctx",
+      "shared": "ma-error-clock/POLAR/clock.tscn"
+    },
+    {
+      "asteroid": "Hygiea",
+      "previous": "ma-error-clock/clock.json",
+      "shared": "ma-error-clock/clock.ctx"
+    },
+    {
+      "asteroid": "Interamnia",
+      "previous": "ma-error-clock/clock.mrm",
+      "shared": "ma-error-clock/clock.json"
+    },
+    {
+      "asteroid": "Europa",
+      "previous": "ma-error-clock/clock.mtm",
+      "shared": "ma-error-clock/clock.mrm"
+    },
+    {
+      "asteroid": "Davida",
+      "previous": "ma-error-clock/clock.reg",
+      "shared": "ma-error-clock/clock.mtm"
+    },
+    {
+      "asteroid": "Sylvia",
+      "previous": "ma-error-clock/interpretations/.gitkeep",
+      "shared": "ma-error-clock/clock.reg"
+    },
+    {
+      "asteroid": "Eunomia",
+      "previous": "ma-error-clock-export/clock-b64507ec32655d28e5bea5dcc34887a7f6b36cc8.idx",
+      "shared": "ma-error-clock/interpretations/.gitkeep"
+    },
+    {
+      "asteroid": "Euphrosyne",
+      "previous": "ma-error-clock-export/clock-b64507ec32655d28e5bea5dcc34887a7f6b36cc8.pack",
+      "shared": "ma-error-clock-export/clock-b64507ec32655d28e5bea5dcc34887a7f6b36cc8.idx"
+    },
+    {
+      "asteroid": "Juno",
+      "previous": "ma-error-clock-export/clock-b64507ec32655d28e5bea5dcc34887a7f6b36cc8.rev",
+      "shared": "ma-error-clock-export/clock-b64507ec32655d28e5bea5dcc34887a7f6b36cc8.pack"
+    },
+    {
+      "asteroid": "Bamberga",
+      "previous": "ma-fan-clock/clock.ctx",
+      "shared": "ma-error-clock-export/clock-b64507ec32655d28e5bea5dcc34887a7f6b36cc8.rev"
+    },
+    {
+      "asteroid": "Psyche",
+      "previous": "ma-fan-clock/current.json",
+      "shared": "ma-fan-clock/clock.ctx"
+    }
+  ]
+}

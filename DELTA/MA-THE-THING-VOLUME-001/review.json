@@ -1,0 +1,208 @@
+{
+  "schema": "THE_THING/MA_VOLUME_REVIEW/1",
+  "base_main": "8b1205f1acc34bcf6954aaea426d7dbd6373a56b",
+  "shared_grid_ref": "79f66643acae2dbc8a09a2516dc054f969b0c178",
+  "shared_grid_blob": "612a5d512194981cd705d9e7565a32e1bbc96dfe",
+  "reconciled_assignments": 13,
+  "julia": {
+    "anchors": 42,
+    "arc_angle_deg": 51.42857142857143,
+    "arc_length_at_r1": 0.8975979010256552,
+    "cells": 336,
+    "chord_length_at_r1": 0.8677674782351162,
+    "conservation_residual": -4.440892098500626e-15,
+    "current_changed": false,
+    "epoch_tdb": "2026-11-29T00:00:00 TDB",
+    "equal_cell_volume": 0.01246663751424521,
+    "julia_threads": 7,
+    "logical_runtimes": 7,
+    "normalized_physical_radius_reference_au": 3.784013885486033,
+    "occupied_cells": 33,
+    "pair_count": 861,
+    "pair_distance_max_au": 7.367671656609045,
+    "pair_distance_min_au": 0.14782424213277706,
+    "quadrature_mse": 1.2146334991187136e-06,
+    "quadrature_rmse": 0.00110210412353766,
+    "radial_85_inner_volume_fraction": 0.6141249999999999,
+    "radial_85_outer_volume_fraction": 0.3858750000000001,
+    "radius_if_inner_volume_85": 0.9472682371859096,
+    "sagitta_at_r1": 0.09903113209758085,
+    "schema": "THE_THING/MA_VOLUME/1",
+    "shape": [
+      6,
+      7,
+      8
+    ],
+    "source_sha256": "81efba92da0d5a81ad4e8ba7f9eeec3220e6ac8ae5bc47a75a7a57ba7bf2a776",
+    "sphere_volume": 4.1887902047863905,
+    "status": "PASS",
+    "sum_exact": 4.188790204786386,
+    "sum_midpoint": 4.053794569172271,
+    "tasks_per_runtime": 6,
+    "units": "normalized radius cubed; not km3 asteroid body volumes",
+    "unknown_asteroid_volumes": 42,
+    "worker_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "arc_comparisons": [
+      {
+        "angle_deg": 60.0,
+        "arc_length": 1.0471975511965976,
+        "chord_length": 0.9999999999999999,
+        "divisions": 6,
+        "sagitta": 0.1339745962155613
+      },
+      {
+        "angle_deg": 51.42857142857143,
+        "arc_length": 0.8975979010256552,
+        "chord_length": 0.8677674782351162,
+        "divisions": 7,
+        "sagitta": 0.09903113209758085
+      },
+      {
+        "angle_deg": 45.0,
+        "arc_length": 0.7853981633974483,
+        "chord_length": 0.7653668647301796,
+        "divisions": 8,
+        "sagitta": 0.07612046748871326
+      }
+    ]
+  },
+  "zig": {
+    "schema": "ma/orbit-review/1",
+    "runtime": "Zig 0.15.2 ReleaseSafe",
+    "original_tests_passed": 2,
+    "original_extended_tests_failed": 2,
+    "original_all_velocities_zero": true,
+    "corrected_tests_passed": 5,
+    "corrected_nonzero_velocity_records": 126,
+    "coordinate_invariance_between_6_7_8": true,
+    "original": [
+      {
+        "runtimes": 6,
+        "total": 42,
+        "ignored": 0,
+        "residual_sum": 0.0,
+        "error_sum": 0.0
+      },
+      {
+        "runtimes": 7,
+        "total": 42,
+        "ignored": 0,
+        "residual_sum": 0.0,
+        "error_sum": 0.0
+      },
+      {
+        "runtimes": 8,
+        "total": 42,
+        "ignored": 0,
+        "residual_sum": 0.0,
+        "error_sum": 0.0
+      }
+    ],
+    "corrected": [
+      {
+        "runtimes": 6,
+        "total": 42,
+        "ignored": 0,
+        "residual_sum": 11.186253971405,
+        "error_sum": 0.0
+      },
+      {
+        "runtimes": 7,
+        "total": 42,
+        "ignored": 0,
+        "residual_sum": 9.989456770037,
+        "error_sum": 0.0
+      },
+      {
+        "runtimes": 8,
+        "total": 42,
+        "ignored": 0,
+        "residual_sum": 8.699159787313,
+        "error_sum": 0.0
+      }
+    ],
+    "scope": "synthetic orbital elements, not JPL orbit reproduction; JPL snapshot used separately by Julia",
+    "fixes": [
+      "native cos/sin complex phase",
+      "unknown residual and error fields nullable",
+      "clarify arc bins vs worker threads and half-turn vs geographic hemisphere"
+    ],
+    "current_changed": false
+  },
+  "rust": {
+    "compiler": "rustc 1.100.1",
+    "original_tests_passed": 3,
+    "extended_tests_passed": 7,
+    "runs": [
+      {
+        "runtimes": 6,
+        "processed": 42,
+        "ignored": 1,
+        "compared": 1,
+        "invalid": 0,
+        "angular_remainder": 11.186253971404803,
+        "rmse": 4.240423424604668,
+        "geometric_load": [
+          7,
+          6,
+          8,
+          9,
+          5,
+          7
+        ]
+      },
+      {
+        "runtimes": 7,
+        "processed": 42,
+        "ignored": 1,
+        "compared": 1,
+        "invalid": 0,
+        "angular_remainder": 9.98945677003726,
+        "rmse": 4.240423424604668,
+        "geometric_load": [
+          7,
+          5,
+          7,
+          5,
+          7,
+          4,
+          7
+        ]
+      },
+      {
+        "runtimes": 8,
+        "processed": 42,
+        "ignored": 1,
+        "compared": 1,
+        "invalid": 0,
+        "angular_remainder": 8.699159787312878,
+        "rmse": 4.240423424604668,
+        "geometric_load": [
+          5,
+          6,
+          6,
+          4,
+          6,
+          5,
+          4,
+          6
+        ]
+      }
+    ],
+    "scope": "synthetic orbital elements; one synthetic observed coordinate, not physical error",
+    "missing_observation_count": 40,
+    "ignored_observation_count": 1,
+    "cross_language_remainder_match_atol": 1e-10
+  },
+  "status": "PASS_WITH_ORIGINAL_ZIG_DEFECT_CORRECTED",
+  "current_model_blob": "cce04ff3c93c27bf75b376f873e46c672be5df36",
+  "current_changed": false
+}
