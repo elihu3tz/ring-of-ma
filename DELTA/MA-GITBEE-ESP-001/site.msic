@@ -1,0 +1,102 @@
+{
+  "schema": "ma/msic/1",
+  "format": "custom JSON reference format; not an audio codec",
+  "site": "https://ma-white-space.artful-koala-5917.chatgpt.site",
+  "channels": {
+    "music": {
+      "path": "MA.ma → MIA → 銀河 → mFM → Vortex Ocean",
+      "source": {
+        "commit": "ae7a10444e3e7939147131ce83fc031457eae81f",
+        "path": "DELTA/MA-OCEAN-MUSIC-001.json",
+        "blob": "ac37cbc790c24916bfc8ea541e1e853d6d618b00"
+      },
+      "tracks": [
+        {
+          "title": "Hey Jude",
+          "uri": "spotify:track:3m7V717IKZqZLW5qUIOxdD",
+          "embed": "https://open.spotify.com/embed/track/3m7V717IKZqZLW5qUIOxdD",
+          "duration_ms": 431333
+        },
+        {
+          "title": "What Goes Around.../...Comes Around (Interlude)",
+          "uri": "spotify:track:3pD0f7hSJg2XdQ6udw5Tey",
+          "embed": "https://open.spotify.com/embed/track/3pD0f7hSJg2XdQ6udw5Tey",
+          "duration_ms": 448573
+        },
+        {
+          "title": "Bohemian Rhapsody",
+          "uri": "spotify:track:2JiDi0qAXsPwhPqA2qaKGt",
+          "embed": "https://open.spotify.com/embed/track/2JiDi0qAXsPwhPqA2qaKGt",
+          "duration_ms": 354321
+        },
+        {
+          "title": "ג'ה/אלוהים - בהופעה",
+          "uri": "spotify:track:0SHsfTHUmzNjjLDGa4YCOJ",
+          "embed": "https://open.spotify.com/embed/track/0SHsfTHUmzNjjLDGa4YCOJ",
+          "duration_ms": 555333
+        },
+        {
+          "title": "בלדה לחדוה ושלומיק",
+          "uri": "spotify:track:71YGNP9g2LKRUfaeTMyzIK",
+          "embed": "https://open.spotify.com/embed/track/71YGNP9g2LKRUfaeTMyzIK",
+          "duration_ms": 286586
+        },
+        {
+          "title": "הזמן עושה את שלו (user label)",
+          "uri": "spotify:track:4McgrQq4cgdEX4Ohvkc843",
+          "embed": "https://open.spotify.com/embed/track/4McgrQq4cgdEX4Ohvkc843",
+          "duration_ms": null
+        },
+        {
+          "title": null,
+          "uri": "spotify:track:0FjqOitsnu29GVp8yuzeLq",
+          "embed": "https://open.spotify.com/embed/track/0FjqOitsnu29GVp8yuzeLq",
+          "duration_ms": null
+        },
+        {
+          "title": null,
+          "uri": "spotify:track:2TxCwUlqaOH3TIyJqGgR91",
+          "embed": "https://open.spotify.com/embed/track/2TxCwUlqaOH3TIyJqGgR91",
+          "duration_ms": null
+        },
+        {
+          "title": null,
+          "uri": "spotify:track:29FNeqjOV2kPWGS55qhtGB",
+          "embed": "https://open.spotify.com/embed/track/29FNeqjOV2kPWGS55qhtGB",
+          "duration_ms": null
+        },
+        {
+          "title": "Money, Money, Money",
+          "uri": null,
+          "embed": null,
+          "duration_ms": null
+        }
+      ]
+    },
+    "blackbox": {
+      "commit": "ddbda71b17a2e0ecfc0fd2eb12c0078b5320edda",
+      "path": "DELTA/MA-GITBEE-ESP-001/blackbox-binding.json",
+      "ports": [
+        "ACK",
+        "VALID",
+        "WINDING",
+        "PHASE",
+        "MTC"
+      ]
+    },
+    "hive": {
+      "frames_per_pi": 1190,
+      "cells": 64
+    }
+  },
+  "sampling": {
+    "frames_per_earth_s": 24,
+    "mars_clock_rate": 0.9732442960905843,
+    "phase_modulus": "pi"
+  },
+  "audio_signal": null,
+  "live_observation": null,
+  "local_telemetry": "gitignored; not published",
+  "fuse_changed": false,
+  "actual_access_changes": false
+}
