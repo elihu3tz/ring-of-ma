@@ -1,5 +1,5 @@
 name: CI
-# Node.jl runs on a provisioned self-hosted runner; no hosted OS fallback.
+# Node.jl integrity contract, independently implemented and executed in Zig only.
 on:
   push:
     branches: [main]
@@ -14,5 +14,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Node.jl integrity
-        run: julia --startup-file=no scripts/Node.jl integrity
+      - name: Node.jl integrity — Zig only
+        run: |
+          zig version
+          zig test DELTA/MA-NODE-ZIG-001/node.zig
+          zig run DELTA/MA-NODE-ZIG-001/node.zig
