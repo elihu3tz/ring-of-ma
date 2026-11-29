@@ -2,18 +2,11 @@
   "schema": "ring-of-ma/godot-bloch-pressure/1",
   "scope": "synthetic normalized reservoir and local direction qubit; no physical eruption prediction",
   "godot": {
-    "payload_bytes": 0,
-    "balanced_density_matrix": [
-      [
-        0.5,
-        0
-      ],
-      [
-        0,
-        0.5
-      ]
-    ],
-    "bloch_vector": [
+    "payload_bytes": null,
+    "density_matrix": null,
+    "bloch_vector": null,
+    "status": "UNOBSERVED",
+    "plot_location": [
       0,
       0,
       0
@@ -68,5 +61,28 @@
     "Pavonis Mons",
     "Arsia Mons"
   ],
-  "qiskit_native": null
+  "qiskit_native": null,
+  "envelope": {
+    "radius": 1,
+    "surface_area": 12.566370614359172,
+    "unit": "normalized square units"
+  },
+  "balanced_reference": {
+    "density_matrix": [
+      [
+        0.5,
+        0
+      ],
+      [
+        0,
+        0.5
+      ]
+    ],
+    "bloch_vector": [
+      0,
+      0,
+      0
+    ],
+    "purity": 0.5
+  }
 }
