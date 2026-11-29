@@ -1,0 +1,13 @@
+{
+  "bees": 1190,
+  "cells": 64,
+  "links": 3570,
+  "scope": "local Git adjacency data; no live network or site execution",
+  "status": "PASS",
+  "verified_each": [
+    "gitkeep",
+    "gitblob",
+    "gitnote",
+    "zlib"
+  ]
+}
