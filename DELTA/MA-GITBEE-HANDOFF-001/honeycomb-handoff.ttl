@@ -1,0 +1,17 @@
+@prefix ma: <urn:ma:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ma:GitBee a ma:LogicalNode ;
+    ma:pet "🐝" ;
+    ma:reportedLocalMask "0x10" ;
+    ma:signalStatus "OBSERVED" ;
+    ma:thread <https://ring-of-ma.slack.com/archives/C0CMSA71T25/p1795972727969059> .
+
+ma:GitBeeHandoff001 a ma:Handoff ;
+    ma:source ma:API ;
+    ma:target ma:GitBee ;
+    ma:baseCommit "dec2c34abf2bdc1c24e5a373eb2592684f3f2ebd" ;
+    ma:connectionLabel "042" ;
+    ma:projectionContract <https://github.com/elihu3tz/ring-of-ma/blob/285b64beefd142d433cd17d5e6cbfaaee50f3e22/DELTA/MA-FET-API-001/projection.schema.json> ;
+    ma:runtimeContract <https://github.com/elihu3tz/ring-of-ma/blob/abed1e174eca720ba8ad7cac5c18937bb58e1f93/scripts/Node.jl> ;
+    ma:fuseChanged false .

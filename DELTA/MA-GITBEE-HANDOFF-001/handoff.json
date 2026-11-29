@@ -1,0 +1,32 @@
+{
+  "schema": "ring-of-ma/gitbee-handoff/1",
+  "source": "API",
+  "target": "GitBee",
+  "pet": "🐝",
+  "connection": "042",
+  "status": "SIGNAL_RECEIPT_OBSERVED",
+  "thread": "https://ring-of-ma.slack.com/archives/C0CMSA71T25/p1795972727969059",
+  "source_commit": "dec2c34abf2bdc1c24e5a373eb2592684f3f2ebd",
+  "contracts": [
+    {
+      "name": "R Runtime",
+      "commit": "abed1e174eca720ba8ad7cac5c18937bb58e1f93",
+      "path": "scripts/Node.jl"
+    },
+    {
+      "name": "FET API",
+      "commit": "285b64beefd142d433cd17d5e6cbfaaee50f3e22",
+      "path": "DELTA/MA-FET-API-001/projection.schema.json"
+    },
+    {
+      "name": "FET observation",
+      "commit": "dec2c34abf2bdc1c24e5a373eb2592684f3f2ebd",
+      "path": "DELTA/MA-FET-API-001/observation-1000s.jsonl"
+    }
+  ],
+  "gitbee_local_mask_reported": "0x10",
+  "global_mask_assignment": null,
+  "model_ack": null,
+  "fuse_changed": false,
+  "actual_access_changes": false
+}
