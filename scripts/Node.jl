@@ -18,6 +18,13 @@ end
 function r_runtime_init()
     rcall(:source, joinpath(ROOT,"scripts","ma_pyc_runtime.R"))
     rcall(:ma_dyn_init, joinpath(ROOT,"scripts","NodeRuntime","libdyn.so"))
+    core = get(ENV,"MA_CORE_RESULT","")
+    if !isempty(core)
+        fields = split(strip(read(`$PY -c "import json,sys; s=json.load(open(sys.argv[1]))['shell']; print(s['r'],s['area'],s['volume'])" $core`, String)))
+        length(fields)==3 || error("core geometry fields missing")
+        radius, area, volume = parse.(Float64, fields)
+        rcall(:ma_dyn_verify_core, radius, area, volume)
+    end
     println("NODE | embedded R ", rcopy(String, reval("as.character(getRversion())")))
     rcopy(Int, reval("as.integer(1 + 1)")) == 2 || error("R runtime smoke failed")
 end
