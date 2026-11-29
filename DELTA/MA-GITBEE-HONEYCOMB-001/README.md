@@ -66,3 +66,15 @@ both independent identities and the exact symbolic angle.
 Dashboard script handlers pass `node test_dashboard.mjs` using a mock DOM.
 The actual browser visual smoke could not run in this sandbox (Chromium
 startup was blocked); the generated HTML is not visually verified.
+
+Open `core-arc.html` for a local interactive representation of MA's arc:
+the slider traverses sample 0→15, displaying θ, the position mask and
+the exact glyph row. The visualization uses an arbitrary unit radius.
+
+The local atlas mapping is not part of this repository experiment. Global atlas coordinates remain unobserved.
+
+A candidate Verilog `core_pi_arc` sequencer makes the distinction explicit:
+its four-bit step counter holds at 15, while its 15-bit one-hot marker mask
+returns to the initial symbolic position. The R geometry fixture expresses
+eight reflected pairs; there is no sample at exactly pi/2 because 15 is odd.
+Verilog and R execution remain unobserved locally.

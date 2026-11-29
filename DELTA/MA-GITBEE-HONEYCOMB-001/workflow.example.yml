@@ -15,11 +15,22 @@ jobs:
       - name: Synthetic tests
         working-directory: DELTA/MA-GITBEE-HONEYCOMB-001
         run: python3 -m unittest -v test_honeycomb
+      - name: Honeycomb and CORE glyph arc
+        working-directory: DELTA/MA-GITBEE-HONEYCOMB-001
+        run: |
+          node --test hive.test.mjs
+          node core-cycle.mjs
+          node test_dashboard.mjs
+          node core-arc.test.mjs
       - name: Verilog simulation
         working-directory: DELTA/MA-GITBEE-HONEYCOMB-001
         run: |
           iverilog -g2012 -s beelean_tb -o "$RUNNER_TEMP/beelean" beelean.v beelean_tb.v
           vvp "$RUNNER_TEMP/beelean"
+          iverilog -g2012 -s core_pi_arc_tb -o "$RUNNER_TEMP/core_arc" core_pi_arc.v core_pi_arc_tb.v
+          vvp "$RUNNER_TEMP/core_arc"
       - name: R synthetic fixture
         working-directory: DELTA/MA-GITBEE-HONEYCOMB-001
-        run: Rscript eps.R
+        run: |
+          Rscript eps.R
+          Rscript core-geometry.R

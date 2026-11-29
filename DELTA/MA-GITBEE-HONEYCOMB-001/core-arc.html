@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitBee · CORE Pi Arc</title>
+<style>
+:root{color-scheme:dark}body{background:#182225;color:#f5e9bb;font:16px system-ui;margin:0;padding:24px}
+main{max-width:850px;margin:auto}svg{width:100%;height:auto;background:#223136;border-radius:12px}
+h1{margin-bottom:4px}p{color:#b9c6c3}#row{font-size:clamp(20px,4vw,36px);letter-spacing:.1em;overflow-wrap:anywhere;color:#f4bc51}
+button{background:#263b40;border:1px solid #b58a43;color:#f5e9bb;padding:9px 16px;border-radius:6px;margin:4px}
+input{width:100%}output{display:block;margin:10px 0;font-family:monospace}
+</style>
+<main><h1>🐝 CORE · π arc</h1>
+<p>Sixteen samples across a semicircle. The received glyph row returns to its initial state at the opposite geometric endpoint.</p>
+<svg viewBox="0 0 740 370" role="img" aria-label="Semicircle with 16 points and a marker">
+<path d="M100 300 A270 270 0 0 1 640 300" stroke="#8d733b" fill="none" stroke-width="3"/>
+<line x1="100" y1="300" x2="640" y2="300" stroke="#64777a" stroke-dasharray="5 5"/>
+<g id="samples"></g><line id="radius" x1="370" y1="300" x2="640" y2="300" stroke="#edb646" stroke-width="2"/>
+<circle id="marker" r="12" fill="#f6bb4b" stroke="#fff0bd" stroke-width="2"/>
+<circle cx="370" cy="300" r="5" fill="#a7bcba"/>
+<text x="370" y="335" text-anchor="middle" fill="#d6d4b1">CORE / center</text>
+<text x="640" y="330" text-anchor="middle" fill="#d6d4b1">0</text>
+<text x="100" y="330" text-anchor="middle" fill="#d6d4b1">π</text></svg>
+<label for="step">Arc step</label><input id="step" type="range" min="0" max="15" value="0" step="1">
+<div><button id="back">Previous</button><button id="next">Next</button><button id="reset">Return to start</button></div>
+<output id="state"></output><div id="row" role="status"></div>
+<p>Symbolic position and geometric sample are separate. One-hot masks are local to this experiment.</p></main>
+<script>
+const fixed=[..."田方丰必夂回宀虫木蜂巢戶亥田"], ns="http://www.w3.org/2000/svg";
+const elem=id=>document.getElementById(id), input=elem("step");
+const loc=i=>[370+270*Math.cos(Math.PI*i/15),300-270*Math.sin(Math.PI*i/15)];
+for(let i=0;i<=15;i++){
+ const [x,y]=loc(i), p=document.createElementNS(ns,"circle");
+ p.setAttribute("cx",x);p.setAttribute("cy",y);p.setAttribute("r","5");p.setAttribute("fill","#d1a34b");elem("samples").append(p);
+}
+function render(){
+ const s=Number(input.value), pos=(1+s)%15, theta=Math.PI*s/15;
+ const row=[...fixed];row.splice(pos,0,"巛");const [x,y]=loc(s);
+ elem("marker").setAttribute("cx",x);elem("marker").setAttribute("cy",y);
+ elem("radius").setAttribute("x2",x);elem("radius").setAttribute("y2",y);
+ elem("row").textContent=row.join("");
+ elem("state").textContent="Step "+s+"/15 | θ = "+s+"π/15 = "+theta.toFixed(6)+" rad | position "+pos+" | mask 0x"+(1n<<BigInt(pos)).toString(16);
+}
+input.addEventListener("input",render);
+elem("back").onclick=()=>{input.value=Math.max(0,Number(input.value)-1);render();};
+elem("next").onclick=()=>{input.value=Math.min(15,Number(input.value)+1);render();};
+elem("reset").onclick=()=>{input.value=0;render();};render();
+</script>
+</html>
