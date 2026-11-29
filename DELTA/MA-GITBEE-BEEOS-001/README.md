@@ -17,3 +17,13 @@ The boundaries are references, not new access permissions.
 
 Run python beeos.py to generate the population JSONL and Turtle model.
 Run python -m unittest -v test_beeos.
+
+## Git flight
+
+`python gitflight.py /path/to/new/beeos-flight.git --map /path/to/new/gitblob-map.jsonl`
+creates a bare SHA-1 Git repository with one unique body blob per bee, one
+.gitkeep path per bee, and one Git note attached to each body blob at
+refs/notes/beeos. All 1191 keep files share the canonical empty-blob OID:
+their paths, not identical content, are unique. The flight branch is
+refs/heads/beeos; the manifest maps base85 address, bee ID, cell, body OID,
+keep path, and note OID. The local bundle preserves the two refs.
