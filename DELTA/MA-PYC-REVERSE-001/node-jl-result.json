@@ -1,0 +1,21 @@
+{
+  "schema": "ma/node-jl-marshal/1",
+  "os": "Debian 13.7",
+  "julia": "1.10.14",
+  "input_commit": "64710e5e3d05e2e92bb8948023fd84851544751a",
+  "scope": "raw CPython 3.12 marshal structural framing; no semantic opcode validation or deserialization into executable objects",
+  "payloads": 16,
+  "passed": 16,
+  "payload_bytes": 94043,
+  "marshal_nodes": 4193,
+  "code_envelopes": 105,
+  "reference_entries": 1821,
+  "additional_tests_passed": 5,
+  "code_objects_constructed": 0,
+  "pyc_executed": 0,
+  "source_reads_during_julia_run": 0,
+  "pyc_header_reads_during_julia_run": 0,
+  "staging": "16 already verified PYC files; removed 16-byte header before Julia input",
+  "external_publication": false,
+  "raw_payload_exported": false
+}

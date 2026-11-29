@@ -10,3 +10,13 @@ From this directory with an authorized checkout of the pinned B commit:
     /tmp/ma-rust-reverse LOCAL
 
 LOCAL is ignored and is not exported. R/reticulate and GHC are unavailable on this runner; this is reverse integrity feedback, not runtime or host compatibility evidence. The checkout ref provided by the operator is an attribution; each manifest SHA independently binds actual bytes. No permissions or CURRENT changes.
+
+## Node.jl: local marshal-only follow-up
+
+After the previous fixture preparation has verified all PYC objects, isolate the raw marshal payloads from the 16-byte PYC headers. Julia scans the CPython 3.12 framing structurally, without constructing code objects, semantic opcode validation, decompilation, or execution. Only the marshal payload directory is supplied to Julia.
+
+    python3.12 prepare_marshal.py LOCAL LOCAL/marshal-only
+    julia --startup-file=no --history-file=no Node.jl LOCAL/marshal-only
+    julia --startup-file=no --history-file=no test_node.jl LOCAL/marshal-only
+
+Measured on Debian 13.7, Julia 1.10.14: 16/16 payloads and 5/5 additional assertions passed. The published result is an aggregate report of a local run, not a claim that the run happened on a GitHub Actions runner. Raw payloads and original source files in LOCAL are excluded from publication.
