@@ -1,0 +1,38 @@
+{
+  "schema": "ma/pyc-reverse/1",
+  "source": "C / Stacky",
+  "target": "B / Fox",
+  "input_commit": "64710e5e3d05e2e92bb8948023fd84851544751a",
+  "files": 16,
+  "order": "reverse manifest order",
+  "magic_hex": "cb0d0d0a",
+  "flags": 3,
+  "assertions": {
+    "go": {
+      "version": "1.27.4",
+      "passed": 16,
+      "failed": 0,
+      "source_hash_sip13": 16,
+      "source_hash_sip24": 0
+    },
+    "rust": {
+      "version": "1.100.1",
+      "passed": 16,
+      "failed": 0,
+      "source_hash_sip13": 16,
+      "sha256": "system sha256sum"
+    },
+    "cpython": {
+      "version": "3.12.14",
+      "passed": 16,
+      "failed": 0,
+      "source_hash": "importlib.util.source_hash"
+    }
+  },
+  "pyc_executed": 0,
+  "pyc_recompiled": 0,
+  "raw_exported": false,
+  "r_reticulate_ghc": "UNOBSERVED_UNAVAILABLE_LOCAL",
+  "actual_access_changes": false,
+  "current_changed": false
+}
