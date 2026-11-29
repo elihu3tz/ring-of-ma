@@ -20,3 +20,19 @@ ma_pyc_run <- function(path) {
     sep = "\n"
   )), type = "stdout")
 }
+
+# Native library is a local R-runtime artifact, never a tracked binary.
+ma_dyn_init <- function(path) {
+  if (!file.exists(path)) stop("libdyn.so missing; build the R runtime native library")
+  dll <- dyn.load(normalizePath(path, mustWork=TRUE), local=TRUE, now=TRUE)
+  sym <- function(name) getNativeSymbolInfo(name, PACKAGE=dll)
+  abi <- .C(sym("ma_dyn_r_abi"), version=integer(1))$version
+  if (abi != 1L) stop("libdyn ABI mismatch")
+  s <- .C(sym("ma_dyn_r_sphere"), xyz=as.double(c(3,4,0)), out=double(3), status=integer(1))
+  a <- .C(sym("ma_dyn_r_split"), volume=as.double(pi), out=double(3), status=integer(1))
+  stopifnot(s$status == 0L, isTRUE(all.equal(s$out, c(5,100*pi,500*pi/3))),
+            a$status == 0L, isTRUE(all.equal(a$out, c(pi/4,3*pi/4,0))))
+  assign(".ma_dyn_dll", dll, envir=.GlobalEnv)
+  cat("LIBDYN | ABI 1 | sphere and 25/75 split PASS\n")
+  invisible(TRUE)
+}

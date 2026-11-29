@@ -13,6 +13,8 @@ jobs:
           persist-credentials: false
       - name: Resolve Julia R runtime
         run: julia --project=scripts/NodeRuntime --startup-file=no -e 'using Pkg; Pkg.instantiate()'
+      - name: Build locally ignored R native library
+        run: cc -std=c11 -Wall -Wextra -Werror -O2 -fPIC -shared scripts/NodeRuntime/libdyn.c -lm -o scripts/NodeRuntime/libdyn.so
       - name: Embedded R smoke
         run: julia --project=scripts/NodeRuntime --startup-file=no scripts/Node.jl r-smoke
       - name: Embedded R PYC and independent GHC

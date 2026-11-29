@@ -17,6 +17,7 @@ end
 
 function r_runtime_init()
     rcall(:source, joinpath(ROOT,"scripts","ma_pyc_runtime.R"))
+    rcall(:ma_dyn_init, joinpath(ROOT,"scripts","NodeRuntime","libdyn.so"))
     println("NODE | embedded R ", rcopy(String, reval("as.character(getRversion())")))
     rcopy(Int, reval("as.integer(1 + 1)")) == 2 || error("R runtime smoke failed")
 end
