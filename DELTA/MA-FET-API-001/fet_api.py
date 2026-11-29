@@ -21,6 +21,7 @@ def compare(source,drain):
     if pair not in (("R/libdyn.so","GODOT/godot.so"),("GODOT/godot.so","R/libdyn.so")): raise ValueError("runtime pair")
     validate(source,pair[0]); validate(drain,pair[1])
     out={"schema":"ring-of-ma/fet-result/1","source":source,"drain":drain,"delta":None,"tolerance":1e-12,"current_changed":False,"fuse_changed":False}
+    out["godot_bypass"]={"lower":-0.05,"upper":0.05,"width":0.10,"active":None}
     if any(source[k]!=drain[k] for k in ("event_id","frame","commit","quantity","unit")):
         out["status"]="FRAME_MISMATCH"
     elif source["status"]!="OBSERVED" or drain["status"]!="OBSERVED":
@@ -28,6 +29,7 @@ def compare(source,drain):
     else:
         out["delta"]=drain["value"]-source["value"]
         out["status"]="MATCH" if abs(out["delta"])<=out["tolerance"] else "RESIDUAL"
+        out["godot_bypass"]["active"]=abs(out["delta"])<=0.05+out["tolerance"]
     return out
 
 if __name__=="__main__":

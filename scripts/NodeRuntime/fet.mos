@@ -39,3 +39,13 @@ same_event_required = true
 overwrite_binary = false
 load_unbound_library = false
 preserve_both_projections = true
+
+[bypass]
+name = "GODOT"
+lower = -0.05
+upper = 0.05
+width = 0.10
+inclusive = true
+activation = "observed residual in band"
+unknown = "UNOBSERVED"
+changes_integrity_decision = false
