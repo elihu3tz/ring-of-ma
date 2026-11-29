@@ -1,8 +1,10 @@
 import {writeFileSync} from "node:fs";
-import {directions,key,uri,build,links,mask,tick,svg} from "./hive.mjs";
+import {directions,key,uri,side,wrap,build,links,mask,tick,svg} from "./hive.mjs";
 const core = [
   "const directions="+JSON.stringify(directions)+";",
   "const key="+key.toString()+";",
+  "const side="+side+";",
+  "const wrap="+wrap.toString()+";",
   "const uri="+uri.toString()+";",
   ...[build,links,mask,tick,svg].map(fn=>fn.toString())
 ].join("\n");
@@ -22,7 +24,7 @@ function render(){
     " · Active "+m.active.toString(2).padStart(6,"0");
   byId("ports").replaceChildren(...links(cells,c.q,c.r).map((l,i)=>{
     const row=document.createElement("tr");
-    for(const v of [i,l.to.split(":").slice(-2).join(","),l.mask.toString(),l.state,l.boundary?"boundary":"local"]){
+    for(const v of [i,l.to.split(":").slice(-2).join(","),l.mask.toString(),l.state,l.wrapped?"wrapped":"local"]){
       const td=document.createElement("td");td.textContent=v;row.append(td);
     }return row;
   }));
@@ -52,7 +54,7 @@ section{background:#223136;padding:16px;border:1px solid #526565;border-radius:1
 button:hover{background:#415558}button:focus-visible,select:focus-visible{outline:2px solid #e8b245}
 table{width:100%;border-collapse:collapse;margin-top:9px}td,th{text-align:left;border-bottom:1px solid #526565;padding:6px}input[type=range]{width:100%}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
-</style><main><h1>🐝 GitBee · Honeycomb laboratory</h1><p>Offline synthetic experiment · I = active · O = inactive · U = unknown. No live runtime or device connection.</p>
+</style><main><h1>🐝 GitBee · Honeycomb laboratory</h1><p>64-cell toroidal synthetic experiment · I = active · O = inactive · U = unknown. No live runtime or device connection.</p>
 <div class="grid"><section><div id="graph"></div><div id="stats" role="status"></div></section>
 <section><h2>Cell terminal</h2><label>Cell <select id="cell"></select></label><div><button id="set-I">Input I</button><button id="set-O">Input O</button><button id="set-U">Input U</button><button id="clock">Clock +1</button><button id="clear">Reset</button></div>
 <table><thead><tr><th>Port</th><th>Target</th><th>Mask</th><th>State</th><th>Scope</th></tr></thead><tbody id="ports"></tbody></table>

@@ -51,7 +51,7 @@ def compare(source, drain):
             "delta":None if d is None else str(d), "state":classify(d).value}
 
 def neighbors(q, r):
-    return [(q+dq, r+dr) for dq,dr in DIRECTIONS]
+    return [((q+dq)%8, (r+dr)%8) for dq,dr in DIRECTIONS]
 
 def nand(a,b):
     if a not in ("I","O","U") or b not in ("I","O","U"):

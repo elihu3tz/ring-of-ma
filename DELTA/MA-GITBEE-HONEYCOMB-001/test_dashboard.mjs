@@ -17,7 +17,7 @@ const document={
 document.getElementById("delta").value="50";
 runInNewContext(script,{document});
 const el=id=>elements.get(id);
-assert.equal((el("graph").innerHTML.match(/<polygon/g)||[]).length,19);
+assert.equal((el("graph").innerHTML.match(/<polygon/g)||[]).length,64);
 el("set-I").events.click();el("clock").events.click();
 assert.match(el("stats").textContent,/Active 111111/);
 el("missing").checked=true;el("missing").events.change();

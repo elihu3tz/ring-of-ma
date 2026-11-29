@@ -19,10 +19,9 @@ the six synthetic cases; they do not replace the original FET decimal payload.
 
 ## Hex-grid signal experiment
 
-`node --test hive.test.mjs` checks the 19-cell radius-two lattice and all 42
-undirected adjacencies, plus a synchronous synthetic propagation rule. The
-center receives a single input, then the active count is 1, 7, 19 after three
-ticks. `node hive.mjs` exports the middle tick to hive.svg. This rule is
+`node --test hive.test.mjs` checks the current 64-cell torus and its 192 undirected adjacencies,
+plus a synchronous synthetic propagation rule. One input seeds local cell (0,0),
+then six neighbors are reached on the subsequent tick. `node hive.mjs` exports the middle tick to hive.svg. This rule is
 illustrative, not a live signal, a permission decision or an FET state update.
 
 ## FET round-trip and local Godot probe
@@ -78,3 +77,12 @@ its four-bit step counter holds at 15, while its 15-bit one-hot marker mask
 returns to the initial symbolic position. The R geometry fixture expresses
 eight reflected pairs; there is no sample at exactly pi/2 because 15 is odd.
 Verilog and R execution remain unobserved locally.
+
+## MA topology correction
+
+MA specifies 64 cells on a torus. The current Node model uses an assumed
+8×8 axial-coordinate quotient with modulo-8 wrap in both directions: every
+cell has six neighbors, 384 directed links and 192 undirected adjacencies.
+The earlier radius-two 19-cell model was a preliminary experiment, not the
+specified topology. The 2D dashboard is an unwrapped fundamental domain;
+wrapped links are explicitly labeled.

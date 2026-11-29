@@ -31,6 +31,10 @@ class TestHoneycomb(unittest.TestCase):
     def test_geometry(self):
         n=neighbors(0,0)
         self.assertEqual(len(set(n)),6)
+        self.assertIn((7,0),n)
+        edges={(q,r,nq,nr) for q in range(8) for r in range(8) for nq,nr in neighbors(q,r)}
+        self.assertEqual(len(edges),384)
+        self.assertTrue(all((nq,nr,q,r) in edges for q,r,nq,nr in edges))
         for p in n:
             self.assertIn((0,0),neighbors(*p))
 if __name__=="__main__": unittest.main()

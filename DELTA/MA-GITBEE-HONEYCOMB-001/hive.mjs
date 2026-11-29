@@ -4,19 +4,20 @@ import { pathToFileURL } from 'node:url';
 export const directions = [[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
 export const key = (q,r) => `${q},${r}`;
 export const uri = (q,r) => `urn:ma:honeycomb:cell:${q}:${r}`;
-export function build(radius=2) {
-  if(!Number.isInteger(radius)||radius<0||radius>20) throw new RangeError("radius");
+export const side = 8;
+export const wrap = n => ((n % side) + side) % side;
+export function build() {
   const cells = new Map();
-  for(let q=-radius;q<=radius;q++) for(let r=-radius;r<=radius;r++)
-    if(Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r))<=radius)
-      cells.set(key(q,r),{q,r,state:"U"});
+  for(let q=0;q<side;q++) for(let r=0;r<side;r++)
+    cells.set(key(q,r),{q,r,state:"U"});
   return cells;
 }
 export function links(cells,q,r) {
   return directions.map(([dq,dr],i)=>{
-    const target=cells.get(key(q+dq,r+dr));
-    return {id:`urn:ma:honeycomb:link:${q}:${r}:${i}`,from:uri(q,r),to:uri(q+dq,r+dr),
-      mask:1n<<BigInt(i),state:target?.state??"U",boundary:!target};
+    const nq=wrap(q+dq),nr=wrap(r+dr),target=cells.get(key(nq,nr));
+    return {id:`urn:ma:honeycomb:link:${q}:${r}:${i}`,from:uri(q,r),to:uri(nq,nr),
+      mask:1n<<BigInt(i),state:target?.state??"U",boundary:false,
+      wrapped:nq!==q+dq||nr!==r+dr};
   });
 }
 export function mask(links) {
@@ -34,15 +35,15 @@ export function tick(cells,inputs=new Map()) {
   }));
 }
 export function svg(cells) {
-  const size=39, W=520,H=420;
+  const size=26, W=600,H=390;
   const points = (x,y)=>Array.from({length:6},(_,i)=>{
     const a=(60*i-30)*Math.PI/180;
     return `${(x+size*Math.cos(a)).toFixed(1)},${(y+size*Math.sin(a)).toFixed(1)}`;
   }).join(" ");
-  const center=({q,r})=>[W/2+Math.sqrt(3)*size*(q+r/2),H/2+1.5*size*r];
+  const center=({q,r})=>[45+Math.sqrt(3)*size*(q+r/2),52+1.5*size*r];
   const s=[`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`,
     '<rect width="100%" height="100%" fill="#182225"/>',
-    '<text x="20" y="25" fill="#f7e7b0" font-size="17" font-family="sans-serif">GitBee · Honeycomb (synthetic)</text>'];
+    '<text x="20" y="25" fill="#f7e7b0" font-size="17" font-family="sans-serif">GitBee · Honeycomb · 8×8 torus (synthetic)</text>'];
   for(const c of cells.values()){
     const [x,y]=center(c),m=mask(links(cells,c.q,c.r));
     s.push(`<polygon points="${points(x,y)}" fill="${({I:"#edb646",O:"#667c7f",U:"#263b40"})[c.state]}" stroke="#d1a34b" stroke-width="1.5"/>`,
