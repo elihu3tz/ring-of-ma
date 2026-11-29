@@ -11,4 +11,7 @@ Godot execution. The same frame uses the common model commit, not each
 engine's implementation revision. The FET residual is drain minus source.
 No FUSE, CURRENT, or access changes.
 
-`python3 -m unittest -v test_fet_api.py`: local synthetic tests passed 6/6.
+`python3 -m unittest -v test_fet_api.py`: local synthetic tests passed 7/7.
+
+The seventh test reverses the input order (Godot → R). The signed residual
+changes sign, while MATCH/RESIDUAL and missing information retain their meaning.
