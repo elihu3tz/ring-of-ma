@@ -1,6 +1,8 @@
 name: MA Node Julia embedded R
 on:
   workflow_dispatch:
+  push:
+    branches: [api/r-runtime-smoke-001]
 permissions:
   contents: read
 jobs:
