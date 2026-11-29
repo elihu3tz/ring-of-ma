@@ -1,0 +1,46 @@
+{
+  "schema": "ma/atlas-calibration/1",
+  "version": "0.3.2",
+  "semantic_origin": "GitHub / Mars center",
+  "radius_earth_seconds": 14000,
+  "epoch_utc": "2026-11-29T10:28:52.571Z",
+  "period_rad": "pi",
+  "physical_distance": false,
+  "physical_mars_projection": "azimuthal equidistant hemispheres (display only); B/H_B spherical MTM zones separately",
+  "sources": {
+    "clock": "https://github.com/elihu3tz/ring-of-ma/tree/66ab2d229a38023a575c7b0d07cf76fade069bd3/PY",
+    "year": "https://github.com/elihu3tz/ring-of-ma/blob/bc4c52cbae0dbda8306b75733bad32a15007269b/DELTA/MA-YEAR-001.json",
+    "routes": "https://agent-routes-kernel8.artful-koala-5917.chatgpt.site/"
+  },
+  "current_changed": false,
+  "fuse_changed": false,
+  "map_layer": {
+    "source": "NASA Trek WMTS / USGS MGS MOLA color hillshade",
+    "layer": "Mars_MGS_MOLA_ClrShade_merge_global_463m",
+    "tile_matrix": "default028mm / level 1, 4x2 tiles",
+    "extent_deg": [
+      -180,
+      -90,
+      180,
+      90
+    ],
+    "projection": "equirectangular; locally reprojected to hemispheric azimuthal equidistant",
+    "credit": "NASA/JPL/USGS",
+    "source_url": "https://trek.nasa.gov/tiles/apidoc/trekAPI.html?body=mars",
+    "usgs_hub": "https://astrogeology-usgs.hub.arcgis.com/pages/interactive-maps-mars"
+  },
+  "fictional_overlay": {
+    "label": "Great Vortex Ocean",
+    "location": "north lowlands (schematic marker 75N, 0E; not measured basin boundary)",
+    "vertex_streams": "fictional semantic paths, not physical drainage"
+  },
+  "site_version": 14,
+  "site_commit": "2999f028274a1e2ebd4f499619b9be4b086c44cd",
+  "site_url": "https://ma-white-space.artful-koala-5917.chatgpt.site/mars/",
+  "tests": {
+    "wmts_tiles": "8/8",
+    "deployed_assets": "6/6 exact",
+    "atlas_logic": "5 views PASS",
+    "render_preview": "aligned and polar inspected locally"
+  }
+}
