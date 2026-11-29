@@ -10,26 +10,36 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    runs-on: windows-2022
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: MA Godot volume allocation (25%)
-        run: python3 scripts/ma_godot_volume.py
-      - name: Install verified Zig 0.15.2
-        shell: bash
+        run: python scripts/ma_godot_volume.py
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: '0.15.2'
+      - name: Build both targets and test Windows natively
+        working-directory: DELTA/MA-THE-THING-GEOMETRY-001
+        shell: pwsh
         run: |
-          curl -fsSL --max-time 180 https://ziglang.org/download/0.15.2/zig-x86_64-linux-0.15.2.tar.xz -o "$RUNNER_TEMP/zig.tar.xz"
-          echo "02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239  $RUNNER_TEMP/zig.tar.xz" | sha256sum -c -
-          mkdir -p "$RUNNER_TEMP/ma-zig"
-          tar -xJf "$RUNNER_TEMP/zig.tar.xz" -C "$RUNNER_TEMP/ma-zig" --strip-components=1
-          echo "$RUNNER_TEMP/ma-zig" >> "$GITHUB_PATH"
-      - name: Build Linux and Windows and test Linux
-        run: bash DELTA/MA-THE-THING-GEOMETRY-001/build.sh
-      - name: Close Mars core geometric loop
-        run: python3 DELTA/MA-THE-THING-GEOMETRY-001/core_loop.py > DELTA/MA-THE-THING-GEOMETRY-001/out/core-result.json
+          New-Item -ItemType Directory -Force out | Out-Null
+          zig cc -target x86_64-windows-gnu -O2 main.c geometry.S -o out/the_thing.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          zig cc -target x86_64-linux-gnu -O2 main.c geometry.S -lm -o out/the_thing.exec
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & ./out/the_thing.exe --test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & ./out/the_thing.exe 3 4 0 | Set-Content -Encoding utf8 out/example.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python core_loop.py out/the_thing.exe | Set-Content -Encoding utf8 out/core-result.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-FileHash out/the_thing.exec,out/the_thing.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content -Encoding ascii out/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: ma-geometry-executables
