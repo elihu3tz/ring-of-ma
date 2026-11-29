@@ -29,3 +29,6 @@ mono_crash.*.json
 
 # MA Godot runtime volume allocation (local only)
 /LOCAL/godot/
+
+# Local billing observation only; not a GitHub billing control.
+/LOCAL/godot/billing/
