@@ -1,0 +1,18 @@
+{
+  "id": "MA-THE-THING-GEOMETRY-001",
+  "utc": "2026-11-29T16:06:03.561232+00:00",
+  "linux_test": "PASS 6/6",
+  "windows_build": "PE32+ x86-64",
+  "windows_native_test": null,
+  "github_actions_run": null,
+  "artifacts": {
+    "the_thing.exec": {
+      "sha256": "6bdea80d3600dd4bf4127603b48b6850516d02a2f373c958b491fdd0fd4f0202",
+      "bytes": 17056
+    },
+    "the_thing.exe": {
+      "sha256": "620654c6421bc210e555e6c87f37f07720f77b19bdf563a9a4136e32348458eb",
+      "bytes": 172544
+    }
+  }
+}

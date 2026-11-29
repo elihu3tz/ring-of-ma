@@ -1,0 +1,15 @@
+THE THING | Cartesian -> spherical -> geometry
+r                        5
+azimuth_rad              0.927295218001612
+inclination_rad          1.5707963267949
+sphere_area              314.159265358979
+sphere_volume            523.598775598299
+torus_area               493.480220054468
+torus_volume             616.850275068085
+cube_area                600
+cube_volume              1000
+hypercube_boundary_3d    8000
+hypercube_volume_4d      10000
+ball4_boundary_3d        2467.40110027234
+ball4_volume_4d          3084.25137534042
+status_flags=0 | replacement UTF-8=EF BF BD
