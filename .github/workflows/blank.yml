@@ -1,32 +1,18 @@
 name: CI
-
-# Review metadata: MA-DOT-REVIEW-078; observed 78, missing 80.
-# The workflow validates evidence, never changes access or declares closure for DOT.
+# Node.jl runs on a provisioned self-hosted runner; no hosted OS fallback.
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   integrity:
-    runs-on: macos-15-intel
+    runs-on: [self-hosted, node-jl]
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: MA Godot volume allocation (25%) 
-        shell: bash
-        run: |
-          python3 scripts/ma_godot_volume.pyc
-      - name: Verify pinned model and report observation
-        shell: bash
-        run: |
-          python3 scripts/ma_integrity.pyc
+      - name: Node.jl integrity
+        run: julia --startup-file=no scripts/Node.jl integrity-pyc
