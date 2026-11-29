@@ -29,5 +29,14 @@
     "reference_simulation": "PASS",
     "dotnet_native": null,
     "physical_current": null
+  },
+  "shell_cfd": {
+    "cells": 336,
+    "channels": 42,
+    "radial_layers": 8,
+    "scope": "synthetic prescribed radial flow",
+    "reference": "shell-cfd-result.json",
+    "reference_pass": true,
+    "dotnet_native": null
   }
 }
