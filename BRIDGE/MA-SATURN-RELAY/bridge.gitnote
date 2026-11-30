@@ -1,0 +1,10 @@
+schema: ma-alefbet/relay-note/1
+id: MA-SATURN-RELAY-U8-001
+blob_sha1: da7ef94d24e91f6011dee9ccee90f028f1bd8f5e
+path: BRIDGE/MA-SATURN-RELAY/bridge.gitblob
+mars_blob_commit: efdcc2c6a865484c137669bfdbf79733d51d9918
+saturn_blob_commit: 0710fa66af8e53538fec83ecfc5622003f89df6e
+source: https://github.com/elihu3tz/ring_of_alefbet/issues/18
+status: metadata-only; native refs/notes not created
+execution: U
+peer_ack: U
