@@ -1,0 +1,12 @@
+{
+        "schema": "softwrap/u8/1",
+        "indent": 8,
+        "length": 119,
+        "payload_sha256": "fa039e379a3c14051a5a830b32b93819080f4f1d296f3c6bab78b799f36d537f",
+        "required": 7,
+        "verified": 0,
+        "unknown": 7,
+        "ack": "U",
+        "status": "UNVERIFIED",
+        "roundtrip": "PASS"
+}
