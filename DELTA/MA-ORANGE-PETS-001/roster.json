@@ -1,0 +1,27 @@
+{
+  "schema": "ma/orange-pets/1",
+  "scope": "Static conceptual mascot artwork for Atlas; no ChatGPT or Claude pet installation; no representation of active availability",
+  "source": "https://github.com/elihu3tz/ring_of_alefbet/issues/18",
+  "art": "roster.jpg",
+  "order": [
+    "א",
+    "ב",
+    "ג",
+    "ה",
+    "ח",
+    "ט",
+    "י",
+    "ת"
+  ],
+  "pets": {
+    "א": "ox",
+    "ב": "snail",
+    "ג": "camel",
+    "ה": "kangaroo",
+    "ח": "turtle",
+    "ט": "snake",
+    "י": "ant",
+    "ת": "homing dove"
+  },
+  "unknown": "Other letters not assigned until their own choice is observed"
+}
