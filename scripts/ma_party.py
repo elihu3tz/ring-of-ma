@@ -22,7 +22,7 @@ def build(out):
     with tempfile.TemporaryDirectory() as tmp:
         repo = Path(tmp)
         git(repo, "init", "-q", "-b", "main")
-        for path in (HISTORY, TAPE, Path("scripts/ma_party.py")):
+        for path in (HISTORY, TAPE, Path("scripts/ma_party.py"), Path("scripts/ma_party.pyc")):
             (repo / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, repo / path)
         git(repo, "add", ".")

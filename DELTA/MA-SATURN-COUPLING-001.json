@@ -1,0 +1,63 @@
+{
+  "schema": "MA-REFERENCE-COUPLING/1",
+  "id": "MA-SATURN-COUPLING-001",
+  "source": "Elihu / DOT",
+  "status": "PROPOSED_SYMBOLIC_WEIGHTING",
+  "common_frame": {
+    "body": "Mars",
+    "origin": "GitHub / Mars center",
+    "commit": "b92cf8afb0fba3ce1387f96c618de9f2a173820e",
+    "path": "DELTA/MA-MARS-FRAME-001.json"
+  },
+  "observer_reference": {
+    "commit": "fbeb71a569ae2a83b373c7cd6394fe35e2b0d864",
+    "path": "DELTA/MA-OBSERVERS-001.json"
+  },
+  "external_anchor": {
+    "label": "ORANGE",
+    "body": "Saturn",
+    "repository": "elihu3tz/ring_of_alefbet",
+    "baseline_commit": "819c3dfe25be0e297f6801429cd807776c851f77",
+    "baseline_url": "https://github.com/elihu3tz/ring_of_alefbet/commit/819c3dfe25be0e297f6801429cd807776c851f77",
+    "access": "read-only observation; no changes or content transfer"
+  },
+  "ma_origin": {
+    "avatar": "MA",
+    "fictional_origin": "Titan (Saturn moon)",
+    "current_symbolic_anchor": "Olympus Mons (Mars)"
+  },
+  "weights": {
+    "kind": "dimensionless display sensitivity, not model parameters or physical mass",
+    "local_ma": 0.8,
+    "saturn_observation": 0.2,
+    "normalization": "sum of fixed coefficients = 1",
+    "rule": "E = 0.8*a_MA + 0.2*a_Saturn; a_i is 1 for a newly verified commit on the selected reference since the prior observation, 0 for verified unchanged, U for inaccessible or unobserved. E is U if either required input is U. No inference about quality from frequency.",
+    "examples": [
+      {
+        "local": 0,
+        "saturn": 0,
+        "result": 0
+      },
+      {
+        "local": 0,
+        "saturn": 1,
+        "result": 0.2
+      },
+      {
+        "local": 1,
+        "saturn": 1,
+        "result": 1
+      },
+      {
+        "local": 1,
+        "saturn": "U",
+        "result": "U"
+      }
+    ]
+  },
+  "rendering": "proposed bounded event pulse in MA World; not an authorization, permission, physical gravity, or agent/model behavior",
+  "reference_history": "append-only observations, timestamp and exact before/after commit IDs; no copying of external content; no auto-execution",
+  "current_mutation": false,
+  "actual_access_changes": false,
+  "implementation": "UNOBSERVED"
+}

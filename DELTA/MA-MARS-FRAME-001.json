@@ -1,0 +1,38 @@
+{
+  "schema": "MA-MARS-FRAME/1",
+  "id": "MA-MARS-FRAME-001",
+  "status": "PROPOSED_COORDINATE_CONVENTION",
+  "source": "Elihu / DOT",
+  "frame": {
+    "body": "Mars",
+    "origin": {
+      "name": "Mars center",
+      "representation": "GitHub canonical reference",
+      "xyz_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    "axes": "Body-fixed Cartesian: +z north pole, +x equator at longitude 0, +y equator at longitude 90 degrees east",
+    "mapping": "x=r*cos(lat)*cos(lon); y=r*cos(lat)*sin(lon); z=r*sin(lat)",
+    "angles": "planetocentric degrees converted to radians",
+    "surface_radius_m": "use explicitly sourced radius or declared synthetic radius; not inferred from feature center latitude and longitude"
+  },
+  "gravity": {
+    "reference_m_s2": 3.71,
+    "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+    "vector": "g_vec(r) = -g_ref * r_hat for nonzero r near surface; r_hat = r / norm(r)",
+    "domain": "reference surface approximation only; no direction defined at r=0; no interior gravity model",
+    "surface_tangent": "g_t = g_vec - dot(g_vec,n)*n, n = local unit surface normal; on a spherical equipotential reference surface g_t=0; slope or other forcing required for tangential flow"
+  },
+  "continuity": "partial_t rho + div_S J = 0; discrete mass balance per node; gravity influences flux, not conservation itself",
+  "refs": {
+    "geo": "https://github.com/elihu3tz/ring-of-ma/blob/4fe9ffb70f494f919955f2ebe658324444484c62/DELTA/MA-MARS-GEO-001.json",
+    "flow": "https://github.com/elihu3tz/ring-of-ma/blob/60e71ac805021ec0f252569a234c42adb1a1cf0b/DELTA/MA-MARS-FLOW-001.json"
+  },
+  "current_mutation": false,
+  "actual_access_changes": false,
+  "semantic_mapping": "independent of physical coordinates",
+  "integration": "UNOBSERVED"
+}
