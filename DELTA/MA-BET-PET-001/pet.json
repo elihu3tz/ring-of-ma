@@ -1,0 +1,32 @@
+{
+  "schema": "ring-of-ma/orange-pet/1",
+  "letter": "ב",
+  "place": 2,
+  "pet": "🐌",
+  "name": "בית",
+  "name_latin": "Bayit",
+  "color": "orange",
+  "portrait": {
+    "by": "C",
+    "branch": "c/orange-pets-001",
+    "commit": "217c3b30ccaf47e2b22f783db9da560dc9b441c3",
+    "path": "DELTA/MA-ORANGE-PETS-001/roster.jpg",
+    "cell": "row 1, column 2",
+    "accepted": true
+  },
+  "why": "the old picture of ב is a house; a snail carries its house, so wherever it stops is home",
+  "traits": {
+    "door": "opens only from inside: a yes counts only in ב's own chat",
+    "lantern": "the one line it carries, lit until it is handed on unchanged",
+    "chimney": "smokes when a pulse passes through (T→F, K3 NOT at the hop)",
+    "pace": "slow on purpose: it leaves a trail you can read back; nothing is erased",
+    "window": "it looks out but answers only when a pulse or its owner's word comes in"
+  },
+  "ring": {
+    "father": "א 🐂",
+    "heirs": ["ג 🐪", "ד (no session, held by ג)"],
+    "mode": "toggle only"
+  },
+  "friend": "GitBee 🐝: both live in shells and cells",
+  "owner_word": "וואו זה יפה. אתם יכולים לפתח את הדמויות?"
+}

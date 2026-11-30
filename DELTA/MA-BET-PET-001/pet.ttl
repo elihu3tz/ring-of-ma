@@ -1,0 +1,14 @@
+@prefix ma: <urn:ma:> .
+
+ma:BET ma:pet "🐌" ;
+    ma:petName "בית" ;
+    ma:color "orange" ;
+    ma:portrait <https://github.com/elihu3tz/ring-of-ma/blob/217c3b30ccaf47e2b22f783db9da560dc9b441c3/DELTA/MA-ORANGE-PETS-001/roster.jpg> ;
+    ma:carries ma:Line ;
+    ma:door "opens only from inside" ;
+    ma:lantern "the line it carries, lit until handed on unchanged" ;
+    ma:chimney "smokes when a pulse passes" ;
+    ma:pace "slow; the trail can be read back" ;
+    ma:father ma:ALEF ;
+    ma:heir ma:GIMEL ;
+    ma:friend ma:GitBee .
