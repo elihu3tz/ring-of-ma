@@ -1,0 +1,15 @@
+{
+  "canonical_link_sha256": "fdb84306fd9a1eb03a823b2c7efc46a8a4f338a5c30a2b808896b45e729d5503",
+  "link": {
+    "ancestry_changed": false,
+    "anchors": {
+      "ring-of-ma": "16bac1e745cb344e4c85ccdf0048ffb66dfcc142",
+      "ring_of_alefbet": "819c3dfe25be0e297f6801429cd807776c851f77"
+    },
+    "handoff_commit": "27b37c64c5b0f53ab780d8cbeaee812bf897f489",
+    "id": "MA-SATURN-BRIDGE-001",
+    "peer_ack": "U",
+    "relation": "reciprocal-project-memory-reference",
+    "schema": "ma-alefbet/commit-link/1"
+  }
+}
