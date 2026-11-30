@@ -1,0 +1,4 @@
+# Local Godot workspace and generated outputs only.
+godot/
+.godot/
+LOCAL/godot/
