@@ -1,0 +1,272 @@
+{
+  "schema": "ring-of-ma/mars/1",
+  "version": "bridge-map-so-001",
+  "frame": {
+    "id": "BRIDGE_MAP_V1",
+    "unit": "synthetic",
+    "kind": "Nine selected Git keeps; strict root .gitkeep equality to native or legacy note; synthetic positions"
+  },
+  "terrain": [
+    {
+      "id": "fork",
+      "name": "keep/fork",
+      "role": "root .gitkeep = note: F",
+      "position": [
+        11.0,
+        0,
+        0.0
+      ],
+      "radius": 1.6,
+      "height": 1.4,
+      "color": "#c0392b",
+      "anchor_id": "",
+      "keep": "58b9a90b2cbd8d064617834fd903a0222270d093",
+      "blob": null,
+      "keep_blob": null,
+      "note_blobs": [
+        "2f63b4d42019e8e63258ab4bf4377fbc23671f1a"
+      ],
+      "value": "F"
+    },
+    {
+      "id": "gitbee_ma_l_training_001",
+      "name": "keep/gitbee-ma-l-training-001",
+      "role": "root .gitkeep = note: T",
+      "position": [
+        8.426,
+        0,
+        4.949
+      ],
+      "radius": 1.6,
+      "height": 3.2,
+      "color": "#3f9f6b",
+      "anchor_id": "8f1531f",
+      "keep": "c41ac7e832c82ade4dbb58b4bd72cb446a22222f",
+      "blob": "8f1531f610ac0cbb0ec6457be5b46124f1573422",
+      "keep_blob": "8f1531f610ac0cbb0ec6457be5b46124f1573422",
+      "note_blobs": [
+        "8f1531f610ac0cbb0ec6457be5b46124f1573422"
+      ],
+      "value": "T"
+    },
+    {
+      "id": "heirs",
+      "name": "keep/heirs",
+      "role": "root .gitkeep = note: U",
+      "position": [
+        1.91,
+        0,
+        7.583
+      ],
+      "radius": 1.6,
+      "height": 1.4,
+      "color": "#e5b84c",
+      "anchor_id": "",
+      "keep": "2de9e776f378115f69db4eab01077b0f74877dd8",
+      "blob": null,
+      "keep_blob": null,
+      "note_blobs": [],
+      "value": "U"
+    },
+    {
+      "id": "ma_feedback_foldo1_001",
+      "name": "keep/ma-feedback-foldo1-001",
+      "role": "root .gitkeep = note: T",
+      "position": [
+        -5.5,
+        0,
+        6.668
+      ],
+      "radius": 1.6,
+      "height": 3.2,
+      "color": "#3f9f6b",
+      "anchor_id": "c129cb2",
+      "keep": "1e90d170a9fcd6b012eb3c33071b400b0e8a151f",
+      "blob": "c129cb2fe282adecff06f40858b408c3b71a7293",
+      "keep_blob": "c129cb2fe282adecff06f40858b408c3b71a7293",
+      "note_blobs": [
+        "c129cb2fe282adecff06f40858b408c3b71a7293"
+      ],
+      "value": "T"
+    },
+    {
+      "id": "ma_feedback_pair_001",
+      "name": "keep/ma-feedback-pair-001",
+      "role": "root .gitkeep = note: T",
+      "position": [
+        -10.337,
+        0,
+        2.634
+      ],
+      "radius": 1.6,
+      "height": 3.2,
+      "color": "#3f9f6b",
+      "anchor_id": "9b75020",
+      "keep": "e59a7290c4365f909cbe6abfba30c021d102e60c",
+      "blob": "9b75020b3cf18b89f9870f38fdc8b95d040403ef",
+      "keep_blob": "9b75020b3cf18b89f9870f38fdc8b95d040403ef",
+      "note_blobs": [
+        "9b75020b3cf18b89f9870f38fdc8b95d040403ef"
+      ],
+      "value": "T"
+    },
+    {
+      "id": "ma_feedback_triple_001",
+      "name": "keep/ma-feedback-triple-001",
+      "role": "root .gitkeep = note: T",
+      "position": [
+        -10.337,
+        0,
+        -2.634
+      ],
+      "radius": 1.6,
+      "height": 3.2,
+      "color": "#3f9f6b",
+      "anchor_id": "cdca127",
+      "keep": "0e10b9c327f504cf4c70ff730f4e821460732e3e",
+      "blob": "cdca1276ea2018b6006f1538637bc0dd6bb6d3c3",
+      "keep_blob": "cdca1276ea2018b6006f1538637bc0dd6bb6d3c3",
+      "note_blobs": [
+        "cdca1276ea2018b6006f1538637bc0dd6bb6d3c3"
+      ],
+      "value": "T"
+    },
+    {
+      "id": "ma_feedback_triple_ack_001",
+      "name": "keep/ma-feedback-triple-ack-001",
+      "role": "root .gitkeep = note: T",
+      "position": [
+        -5.5,
+        0,
+        -6.668
+      ],
+      "radius": 1.6,
+      "height": 3.2,
+      "color": "#3f9f6b",
+      "anchor_id": "5cd5886",
+      "keep": "13c24cf1c5b0cb946e6a7db15d0db2083c175f91",
+      "blob": "5cd5886534a089ac1d504ae72b0a06ac7c46ea69",
+      "keep_blob": "5cd5886534a089ac1d504ae72b0a06ac7c46ea69",
+      "note_blobs": [
+        "5cd5886534a089ac1d504ae72b0a06ac7c46ea69"
+      ],
+      "value": "T"
+    },
+    {
+      "id": "ma_hash_ring_001",
+      "name": "keep/ma-hash-ring-001",
+      "role": "root .gitkeep = note: T",
+      "position": [
+        1.91,
+        0,
+        -7.583
+      ],
+      "radius": 1.6,
+      "height": 3.2,
+      "color": "#3f9f6b",
+      "anchor_id": "8dccc0f",
+      "keep": "f8ad9a97a4bd946c93d571d35ad78bb2d10bbe6b",
+      "blob": "8dccc0f4ec8c5c4caba7e0e49ff3cc50086e8cbb",
+      "keep_blob": "8dccc0f4ec8c5c4caba7e0e49ff3cc50086e8cbb",
+      "note_blobs": [
+        "8dccc0f4ec8c5c4caba7e0e49ff3cc50086e8cbb"
+      ],
+      "value": "T"
+    },
+    {
+      "id": "neg",
+      "name": "keep/neg",
+      "role": "root .gitkeep = note: F",
+      "position": [
+        8.426,
+        0,
+        -4.949
+      ],
+      "radius": 1.6,
+      "height": 1.4,
+      "color": "#c0392b",
+      "anchor_id": "",
+      "keep": "85b771ddf69d05c2bc04319dd612139dbf745649",
+      "blob": null,
+      "keep_blob": null,
+      "note_blobs": [
+        "fae4d9ddefe5898fc6c9bb8fd62f2d461f837d6b"
+      ],
+      "value": "F"
+    }
+  ],
+  "pets": [
+    {
+      "id": "ch_18",
+      "label": "#18 · bit 1 · T",
+      "glyph": "T",
+      "position": [
+        -6,
+        0,
+        0
+      ],
+      "color": "#3f9f6b",
+      "visit_only": true,
+      "home": "ל"
+    },
+    {
+      "id": "ch_msg",
+      "label": "messages · bit 2 · T",
+      "glyph": "T",
+      "position": [
+        -2,
+        0,
+        0
+      ],
+      "color": "#3f9f6b",
+      "visit_only": true,
+      "home": "ל"
+    },
+    {
+      "id": "ch_slack",
+      "label": "Slack · bit 4 · F",
+      "glyph": "F",
+      "position": [
+        2,
+        0,
+        0
+      ],
+      "color": "#c0392b",
+      "visit_only": true,
+      "home": "ל"
+    },
+    {
+      "id": "ch_git",
+      "label": "git refs · bit 8 · T",
+      "glyph": "T",
+      "position": [
+        6,
+        0,
+        0
+      ],
+      "color": "#3f9f6b",
+      "visit_only": true,
+      "home": "ל"
+    }
+  ],
+  "observer": {
+    "trace": {
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "semantics": {
+    "T": "root .gitkeep matches a note blob",
+    "F": "note exists but root .gitkeep does not match",
+    "U": "no note on keep",
+    "channels": "pets = ל's channel mask MA-CHANNEL-MASK-001 (knownMask 15, activeMask 11)",
+    "source": "https://github.com/elihu3tz/ring_of_alefbet",
+    "selection": "owner's nine cells; two additional triple refs intentionally not rendered"
+  },
+  "live_presence": false,
+  "current_changed": false,
+  "fuse_changed": false
+}
