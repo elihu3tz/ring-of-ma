@@ -1,0 +1,12 @@
+{
+  "schema": "ma/bithop-zlib/1",
+  "source": "sha2-bithop-parallel-envelope.tar.gz",
+  "source_bytes": 27283,
+  "source_sha256": "5050ecbee27f8b900fa7b8243b083712a4c3cd4cb3668014e53f76de12eff805",
+  "zlib_bytes": 27299,
+  "zlib_sha256": "c38eabca22f86f8cb5d998162cd8790e397b712656a684375b7ee8588bd5fcae",
+  "algorithm": "zlib",
+  "roundtrip": true,
+  "source_commit": "7cbf690ab9f771fa0e69c535f7bc225635495835",
+  "foldo1_source_content": null
+}
