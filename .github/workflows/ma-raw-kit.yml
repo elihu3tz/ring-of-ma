@@ -1,0 +1,19 @@
+name: MA raw kit import
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - DELTA/MA-RAW-KIT-001/**
+      - .github/workflows/ma-raw-kit.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: [self-hosted, node-jl]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Import raw kit
+        run: python3 DELTA/MA-RAW-KIT-001/import_raw.py DELTA/MA-RAW-KIT-001/std.cwd LOCAL/raw-kit
