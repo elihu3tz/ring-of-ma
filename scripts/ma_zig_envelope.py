@@ -14,6 +14,21 @@ def run(args, cwd):
     return subprocess.check_output(args, cwd=cwd, stderr=subprocess.STDOUT)
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+INDENT = 8
+
+def wrap_u8(data):
+    # One u8 indent followed by an eight-byte, big-endian length and raw u8 payload.
+    return bytes([INDENT]) + len(data).to_bytes(8, "big") + data
+
+def unwrap_u8(frame):
+    if len(frame) < 9 or frame[0] != INDENT:
+        raise ValueError("invalid u8 frame")
+    size = int.from_bytes(frame[1:9], "big")
+    payload = frame[9:]
+    if len(payload) != size:
+        raise ValueError("u8 length mismatch")
+    return payload
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--source", type=Path, default=Path.cwd())
@@ -43,18 +58,20 @@ def main():
         payloads = {f: (work/f).read_bytes() for f in FILES}
         payloads.update({"zig-node": (work/"zig-node").read_bytes(), "stdout.txt": stdout,
                          "tests.txt": tests, "zig-node.json": result})
-        evidence = {"schema":"ring-of-ma/zig-envelope/1","zig":version,
+        evidence = {"schema":"ring-of-ma/zig-envelope/2","zig":version,
+                    "encoding":"u8[]","indent":INDENT,"header":"u8 indent + u64be length",
                     "scope":"build artifacts and output; no live process memory",
                     "files":{}}
         for name, data in payloads.items():
             dst = archive/name
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(data)
-            compressed = zlib.compress(data, 9)
-            assert zlib.decompress(compressed) == data
+            frame = wrap_u8(data)
+            compressed = zlib.compress(frame, 9)
+            assert unwrap_u8(zlib.decompress(compressed)) == data
             (archive/(name+".zlib")).write_bytes(compressed)
             evidence["files"][name] = {"bytes":len(data),"zlib_bytes":len(compressed),"sha256":sha(data)}
-        (archive/"manifest.json").write_text(json.dumps(evidence, indent=2)+"\n")
+        (archive/"manifest.json").write_text(json.dumps(evidence, indent=8)+"\n")
         run(["git","init","-q","-b","main"],archive)
         run(["git","add","--","."],archive)
         run(["git","-c","user.name=MA","-c","user.email=ma@example.invalid","commit","-qm","Zig evidence envelope"],archive)
@@ -66,13 +83,13 @@ def main():
         run(["git","fsck","--full"],restored)
         for name,data in payloads.items():
             assert run(["git","show","main:"+name],restored)==data
-            assert zlib.decompress(run(["git","show","main:"+name+".zlib"],restored))==data
+            assert unwrap_u8(zlib.decompress(run(["git","show","main:"+name+".zlib"],restored)))==data
         (out/"stdout.txt").write_bytes(stdout)
-        (out/"zig-node.json.zlib").write_bytes(zlib.compress(result,9))
+        (out/"zig-node.json.zlib").write_bytes(zlib.compress(wrap_u8(result),9))
         evidence["bundle_sha256"] = sha(bundle.read_bytes())
         evidence["roundtrip"] = "PASS"
-        (out/"manifest.json").write_text(json.dumps(evidence,indent=2)+"\n")
-        print(stdout.decode().strip())
-        print("ZLIB + BUNDLE | byte-exact restore | PASS")
+        (out/"manifest.json").write_text(json.dumps(evidence,indent=8)+"\n")
+        print("Zig executable and stdout captured as raw u8[]")
+        print("u8[] | indent=8 | ZLIB + BUNDLE | byte-exact restore | PASS")
 if __name__=="__main__":
     main()
