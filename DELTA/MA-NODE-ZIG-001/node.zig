@@ -51,5 +51,5 @@ pub fn main() !void {
 test "quarter and ACK" {
     const n = observe(std.math.pi, 0x78, 0xf8);
     try std.testing.expect(n.missing == 0x80);
-    try std.testing.expectApproxEqAbs(@as(f64, std.math.pi / 4), n.godot, 1e-12);
+    try std.testing.expectApproxEqAbs((@as(f64, std.math.pi) / 4.0), n.godot, 1e-12);
 }
