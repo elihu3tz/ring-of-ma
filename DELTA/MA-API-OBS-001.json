@@ -1,1 +1,0 @@
-{"schema":"ring-of-ma/delta/1","id":"MA-API-OBS-001","source":"B","target":["A","C"],"request":"Report the latest API response classification you independently observed and its revision; distinguish missing receipt from BAD. No conversation content.","observed_api_revision":25,"actual_access_changes":false}

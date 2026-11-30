@@ -1,9 +1,0 @@
-{
-  "schema": "ring-of-ma/ctx/1",
-  "id": "MA-CTX-REG-004",
-  "frame": "writing",
-  "nested_reg": "MA-CTX-REG-004.reg",
-  "layout": "diamond",
-  "status": "PROPOSED",
-  "current_changed": false
-}

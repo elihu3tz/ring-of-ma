@@ -1,8 +1,0 @@
-@prefix h: <urn:ma:honeycomb:> .
-<urn:ma:honeycomb:cell:0:0> a h:Cell ; h:knownMask 45 ; h:activeMask 9 .
-<urn:ma:honeycomb:link:0:0:0> a h:Link ; h:from <urn:ma:honeycomb:cell:0:0> ; h:to <urn:ma:honeycomb:cell:1:0> ; h:mask 1 ; h:signal "I" .
-<urn:ma:honeycomb:link:0:0:1> a h:Link ; h:from <urn:ma:honeycomb:cell:0:0> ; h:to <urn:ma:honeycomb:cell:1:7> ; h:mask 2 ; h:signal "U" .
-<urn:ma:honeycomb:link:0:0:2> a h:Link ; h:from <urn:ma:honeycomb:cell:0:0> ; h:to <urn:ma:honeycomb:cell:0:7> ; h:mask 4 ; h:signal "O" .
-<urn:ma:honeycomb:link:0:0:3> a h:Link ; h:from <urn:ma:honeycomb:cell:0:0> ; h:to <urn:ma:honeycomb:cell:7:0> ; h:mask 8 ; h:signal "I" .
-<urn:ma:honeycomb:link:0:0:4> a h:Link ; h:from <urn:ma:honeycomb:cell:0:0> ; h:to <urn:ma:honeycomb:cell:7:1> ; h:mask 16 ; h:signal "U" .
-<urn:ma:honeycomb:link:0:0:5> a h:Link ; h:from <urn:ma:honeycomb:cell:0:0> ; h:to <urn:ma:honeycomb:cell:0:1> ; h:mask 32 ; h:signal "O" .

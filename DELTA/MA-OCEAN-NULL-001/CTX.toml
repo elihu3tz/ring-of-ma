@@ -1,9 +1,0 @@
-epoch_utc = "2026-11-29T10:28:52.571Z"
-cycle_earth_s = 14000
-mars_sol_earth_s = 88775.244
-gravity_m_s2 = 3.71
-duration_earth_s = 2000
-dt_earth_s = 2
-grid_sizes = [2, 4, 8, 64]
-basin_area_m2 = 1000000
-initial_total_volume_m3 = 5000000
