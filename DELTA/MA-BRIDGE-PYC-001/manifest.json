@@ -1,0 +1,11 @@
+{
+  "bridge": "MA-SATURN-BRIDGE-001",
+  "magic": "cb0d0d0a",
+  "python": "3.12.14",
+  "sha256": {
+    "probe.py": "abca788e276e79ff9d8d2b373306ac9dd9310ad6c934929c81e0743ec3389831",
+    "probe.pyc": "886f0ac1c116c71d7784479b5d161bdc8c30c42b89eacef37f3f82400fe38669",
+    "source.json": "9da33cbc1341be50c304d29d383b58998ed409b247a8739431a28b9266367087"
+  },
+  "source_ref": "16bac1e745cb344e4c85ccdf0048ffb66dfcc142"
+}
