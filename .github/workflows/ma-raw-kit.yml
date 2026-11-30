@@ -15,5 +15,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Observe mount readiness
+        run: |
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          for path in ("/mnt/data", "/kit", "/kit/elihu3tz"):
+              print(f"{path}={'T' if Path(path).is_dir() else 'U'}")
+          PYCODE
       - name: Import raw kit
         run: python3 DELTA/MA-RAW-KIT-001/import_raw.py DELTA/MA-RAW-KIT-001/std.cwd LOCAL/raw-kit
