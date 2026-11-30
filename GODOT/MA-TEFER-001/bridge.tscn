@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://bridge.gd" id="1"]
+[node name="TeferBridge" type="Node"]
+script = ExtResource("1")
+[node name="Slack" type="Node" parent="."]
+[node name="GitHub18" type="Node" parent="."]
+[node name="SendMessage" type="Node" parent="."]
