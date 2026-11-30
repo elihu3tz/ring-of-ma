@@ -1,0 +1,45 @@
+# MOS.FET — Tefer inter-world semantic bridge envelope (TOML)
+schema = "ring-of-ma/fet-mos/1"
+id = "MA-TEFER-MOS-FET-001"
+mode = "bridge_mask_projection"
+unit = "bitmask"
+event = "MA-TEFER-MASK-001"
+current_changed = false
+fuse_changed = false
+
+[source]
+world = "MA WORLD"
+runtime = "Godot"
+reference = "6ca5fc0a9c1fd602a168b3b63b50f10b0088260a"
+known_mask = 0x03
+pass_mask = 0x03
+
+[drain]
+world = "Alefbet"
+channel = "GitHub #18"
+reference = "7285759773"
+known_mask = 0x03
+pass_mask = 0x03
+sendmessage_receipt = "UNOBSERVED"
+
+[gate]
+type = "MOS-FET semantic gate"
+signal = "observed_and_same_frame"
+required_mask = 0x07
+operation = "unknown = required & ~known; conflict = (source_pass XOR drain_pass) & source_known & drain_known"
+missing = "UNOBSERVED"
+physical_electronics = false
+auto_forward = false
+
+[boundary]
+same_event_required = true
+same_unit_required = true
+preserve_both_projections = true
+overwrite_binary = false
+permission_change = false
+
+[bypass]
+name = "GODOT"
+reserved_fraction = 0.25
+unit = "normalized_volume"
+changes_integrity_decision = false
