@@ -1,0 +1,26 @@
+{
+  "link": {
+    "schema": "ring-of-ma/boolean-git-loop/1",
+    "id": "MA-RUST-GO-LOOP-001",
+    "endpoints": {
+      "rust": "b50fb9896592a33af437e947134f0511826ce054",
+      "go": "d1a7dd6cb37cba3cfebcf6bc86d484d74a7038e2",
+      "godot": "6ca5fc0a9c1fd602a168b3b63b50f10b0088260a"
+    },
+    "edges": [
+      [
+        "b50fb9896592a33af437e947134f0511826ce054",
+        "d1a7dd6cb37cba3cfebcf6bc86d484d74a7038e2"
+      ],
+      [
+        "d1a7dd6cb37cba3cfebcf6bc86d484d74a7038e2",
+        "b50fb9896592a33af437e947134f0511826ce054"
+      ]
+    ],
+    "godot_note_ref": "ea9fa246615314462d6e8ea15878573a125a8199",
+    "gate": "same_blob AND anchors_exist",
+    "runtime_receipt": "U",
+    "fuse_changed": false
+  },
+  "sha256": "e3656700f9b5d039eed6beba3fe2fcfabbc999f1d136263d405d45eb95df412e"
+}
