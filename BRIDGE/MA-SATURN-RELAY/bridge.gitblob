@@ -1,0 +1,47 @@
+{
+  "schema": "ma-alefbet/relay-link/1",
+  "id": "MA-SATURN-RELAY-U8-001",
+  "bridge_blob": "8f1531f610ac0cbb0ec6457be5b46124f1573422",
+  "mars_commit": "739ba5bb263f8626c0a3eec968e160eb192e3d99",
+  "saturn_commit": "375c36b4c37a7d5353ede841749d773e2ad164b2",
+  "mars_pr": "https://github.com/elihu3tz/ring-of-ma/pull/20",
+  "saturn_pr": "https://github.com/elihu3tz/ring_of_alefbet/pull/42",
+  "dialogue": "https://github.com/elihu3tz/ring_of_alefbet/issues/18",
+  "recipient": "tel:///supervisor",
+  "direction": [
+    "CW",
+    "CCW"
+  ],
+  "byte_representation": "u8[]",
+  "indent": 8,
+  "codec_objects": [
+    {
+      "path": "BRIDGE/MA-SATURN-RELAY/codec.go",
+      "blob_sha1": "afccf8ea08a54709b3ab2a5d4550a1f54b513304"
+    },
+    {
+      "path": "BRIDGE/MA-SATURN-RELAY/codec.jl",
+      "blob_sha1": "d31cce39322484041573e8185570d2b6fc42851d"
+    },
+    {
+      "path": "BRIDGE/MA-SATURN-RELAY/codec_test.go",
+      "blob_sha1": "e80f69d8fd6cb4ec5f450fe147b1d8d164b21623"
+    },
+    {
+      "path": "BRIDGE/MA-SATURN-RELAY/test_codec.jl",
+      "blob_sha1": "2c6e14bb0d84a8a8cc0a9e5fb5dbceea586933d6"
+    },
+    {
+      "path": "BRIDGE/MA-SATURN-RELAY/.gitignore",
+      "blob_sha1": "6e6470e8ab9ba99420728c9a40f8dc7b4e3c2efc"
+    },
+    {
+      "path": "BRIDGE/MA-SATURN-RELAY/go.mod",
+      "blob_sha1": "d20b42e6b05bb99406e8682961790eac2ab56f6f"
+    }
+  ],
+  "late_verification_seconds": 100,
+  "actual_execution": "U",
+  "actual_peer_ack": "U",
+  "native_notes_ref_created": false
+}
