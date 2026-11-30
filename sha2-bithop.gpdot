@@ -1,0 +1,35 @@
+digraph SHA2_BitHop {
+  graph [label="WRITING FRAME · SHA2 BitHop", labelloc=t, rankdir=LR];
+  node [shape=box, style=filled, fillcolor="#BEBBDE", fontname="monospace"];
+  edge [color="#BEBBDE"];
+  SHA2 [label="SHA2 · integrity"];
+  SHA1 [label="SHA1 · 001"];
+  SHA3 [label="SHA3 · 010"];
+  MD5 [label="MD5 · 100"];
+  DIFFS [label="DIFFS · observed / delta / shared / unknown"];
+  GATE [label="🚦 T / F / U 🚥"];
+  SHA2 -> {SHA1 SHA3 MD5};
+  {SHA1 SHA3 MD5} -> DIFFS;
+  DIFFS -> GATE;
+  // WRITING FRAME: TypeScript
+  // const HIGHLIGHT = "#BEBBDE" as const;
+  // const CHANNEL = { SHA1: 0b001, SHA3: 0b010, MD5: 0b100 } as const;
+  // type Truth = "T" | "F" | "U";
+  // interface Frame { known: number; active: number; sha2: string; }
+  // function diffs(previous: Frame, current: Frame) {
+  //   const observed = previous.known & current.known & 0b111;
+  //   return {
+  //     delta: (previous.active ^ current.active) & observed,
+  //     shared: previous.active & current.active & observed,
+  //     unknown: (~observed) & 0b111,
+  //     integrity: previous.sha2 === current.sha2
+  //   };
+  // }
+  // function trafficLight(previous: Frame, current: Frame) {
+  //   const d = diffs(previous, current);
+  //   const state: Truth = !d.integrity || d.delta !== 0 ? "F" :
+  //     d.shared !== 0 ? "T" : d.unknown !== 0 ? "U" : "F";
+  //   return { light: { T: "🟢", F: "🔴", U: "🟠" }[state],
+  //     state, highlight: HIGHLIGHT, diffs: d };
+  // }
+}
