@@ -1,0 +1,13 @@
+fet.mos      sha256 ece5df7a71ca9d1c | highlight #BEBBDE | channels SHA1=001 SHA3=010 MD5=100
+bithop.go    sha256 c58c803fcd502402 | hop sha2 1775f250602750cd required 111
+trafficlight sha256 2eb9bea412fdd78d | highlight #BEBBDE | light 🟢 T
+same highlight on both sides of the link: 1
+
+hop, nothing seen, twice           000 → 000 | 🔴 F | delta 000 shared 000 unknown 000 integrity 1
+hop: Slack seen, twice             001 → 001 | 🟢 T | delta 000 shared 001 unknown 000 integrity 1
+hop: 001 then 011 (GitHub joins)   001 → 011 | 🔴 F | delta 010 shared 001 unknown 000 integrity 1
+hop: all three, twice              111 → 111 | 🟢 T | delta 000 shared 111 unknown 000 integrity 1
+hop: all three, body changed       111 → 111 | 🔴 F | delta 000 shared 111 unknown 000 integrity 0
+only Slack known, seen twice       001 → 001 | 🟢 T | delta 000 shared 001 unknown 110 integrity 1
+only Slack known, never seen       000 → 000 | 🟠 U | delta 000 shared 000 unknown 110 integrity 1
+bithop ↔ rso (two different files) 111 → 111 | 🔴 F | delta 000 shared 111 unknown 000 integrity 0

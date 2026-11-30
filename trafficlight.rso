@@ -1,0 +1,151 @@
+RSO/1
+frame=writing
+highlight=#BEBBDE
+words=if,else,true,false,return,not
+source=trafficlight.ts
+sha256=ec65a0374b0ee3a47785e76e852dbbaf98d177a9e0969f7b09cee4f28eeea7a4
+lines=140
+diff=+20 -0 files=1 readable=1
+light=🟢 T
+connect=1
+---
+0001||// trafficlight.ts
+0002||// 🚦 The traffic light reads a diff and decides whether to connect.
+0003||//
+0004||//   🟢 T  lines were added and none was removed   -> connect
+0005||//   🔴 F  a line was removed                      -> do not connect
+0006||//   🟡 U  no diff, or a diff that cannot be read  -> hold
+0007||//
+0008||// The code is exported inside a writing frame as .rso, with one highlight colour only.
+0009||//
+0010||// Run (Node 22.6 or newer):
+0011||//   node --experimental-strip-types trafficlight.ts [diff-file] [out.rso]
+0012||import { createHash } from "node:crypto";
+0013||import { readFileSync, writeFileSync } from "node:fs";
+0014||
+0015||type TFU = "T" | "F" | "U";
+0016||type Light = "🟢" | "🔴" | "🟡";
+0017||
+0018||const HIGHLIGHT = "#BEBBDE"; // the only colour of the frame
+0019|16-18,22-26,30-34,38-43,47-53,57-60|const WORDS = ["if", "else", "true", "false", "return", "not"]; // what the frame highlights
+0020||
+0021|6-9|const not = (v: TFU): TFU => {
+0022|2-4,19-25|  if (v === "T") { return "F"; }
+0023|2-6,7-9,24-30|  else if (v === "F") { return "T"; }
+0024|2-6,9-15|  else { return "U"; }
+0025||};
+0026||
+0027||// ---------- the diff ----------
+0028||type Count = { added: number; removed: number; files: number; readable: boolean };
+0029||
+0030||const count = (diff: string): Count => {
+0031|63-68|  const c: Count = { added: 0, removed: 0, files: 0, readable: false };
+0032||  for (const line of diff.split("\n")) {
+0033|4-6,119-123|    if (line.startsWith("+++ ") || line.startsWith("--- ")) { c.files += line.startsWith("+++ ") ? 1 : 0; c.readable = true; }
+0034|4-8,9-11,51-55|    else if (line.startsWith("@@")) { c.readable = true; }
+0035|4-8,9-11|    else if (line.startsWith("+")) { c.added += 1; }
+0036|4-8,9-11|    else if (line.startsWith("-")) { c.removed += 1; }
+0037||  }
+0038|2-8|  return c;
+0039||};
+0040||
+0041||// ---------- the light ----------
+0042||const decide = (c: Count): TFU => {
+0043|2-4,6-9,45-51|  if (not(c.readable ? "T" : "F") === "T") { return "U"; }
+0044|2-6,7-9,28-34|  else if (c.removed > 0) { return "F"; }
+0045|2-6,7-9,26-32|  else if (c.added > 0) { return "T"; }
+0046|2-6,9-15|  else { return "U"; }
+0047||};
+0048||
+0049||const light = (v: TFU): Light => {
+0050|2-4,19-25|  if (v === "T") { return "🟢"; }
+0051|2-6,7-9,24-30|  else if (v === "F") { return "🔴"; }
+0052|2-6,9-15|  else { return "🟡"; }
+0053||};
+0054||
+0055||// 1 connect, 0 do not connect, null hold
+0056||const connect = (v: TFU): 1 | 0 | null => {
+0057|2-4,19-25|  if (v === "T") { return 1; }
+0058|2-6,7-9,24-30|  else if (v === "F") { return 0; }
+0059|2-6,9-15|  else { return null; }
+0060||};
+0061||
+0062||// ---------- the writing frame ----------
+0063||// spans are [start,end) in UTF-16 units of the line; every span has the one colour
+0064||const spans = (line: string): [number, number][] => {
+0065||  const out: [number, number][] = [];
+0066||  const re = new RegExp("\\b(" + WORDS.join("|") + ")\\b", "g");
+0067||  const code = line.split("//")[0];
+0068||  for (const m of code.matchAll(re)) { out.push([m.index, m.index + m[0].length]); }
+0069|2-8|  return out;
+0070||};
+0071||
+0072||const sha256 = (s: string): string => createHash("sha256").update(s, "utf8").digest("hex");
+0073||
+0074||// .rso — one header block, one line per source line:  NNNN|start-end,start-end|text
+0075||const toRSO = (name: string, source: string, diff: string): string => {
+0076||  const c = count(diff);
+0077||  const v = decide(c);
+0078||  const lines = source.split("\n");
+0079||  const head = [
+0080||    "RSO/1",
+0081||    "frame=writing",
+0082||    "highlight=" + HIGHLIGHT,
+0083||    "words=" + WORDS.join(","),
+0084||    "source=" + name,
+0085||    "sha256=" + sha256(source),
+0086||    "lines=" + lines.length,
+0087||    "diff=+" + c.added + " -" + c.removed + " files=" + c.files + " readable=" + (c.readable ? 1 : 0),
+0088||    "light=" + light(v) + " " + v,
+0089||    "connect=" + String(connect(v)),
+0090||    "---",
+0091||  ];
+0092||  const body = lines.map((text, i) =>
+0093||    String(i + 1).padStart(4, "0") + "|" + spans(text).map(([a, b]) => a + "-" + b).join(",") + "|" + text);
+0094|2-8|  return head.concat(body).join("\n") + "\n";
+0095||};
+0096||
+0097||// reading it back: the header as a map, the source rebuilt from the lines
+0098||const fromRSO = (rso: string): { head: Record<string, string>; source: string; marks: number } => {
+0099||  const all = rso.replace(/\n$/, "").split("\n");
+0100||  const cut = all.indexOf("---");
+0101||  const head: Record<string, string> = {};
+0102||  for (const h of all.slice(1, cut)) { const i = h.indexOf("="); head[h.slice(0, i)] = h.slice(i + 1); }
+0103||  let marks = 0;
+0104||  const source = all.slice(cut + 1).map(l => {
+0105||    const a = l.indexOf("|"), b = l.indexOf("|", a + 1);
+0106||    marks += l.slice(a + 1, b) === "" ? 0 : l.slice(a + 1, b).split(",").length;
+0107|4-10|    return l.slice(b + 1);
+0108||  }).join("\n");
+0109|2-8|  return { head, source, marks };
+0110||};
+0111||
+0112||// ---------- self-test, then the export ----------
+0113|55-57,59-62|const assert = (ok: boolean, label: string): void => { if (not(ok ? "T" : "F") === "T") { throw new Error(label); } };
+0114||
+0115||const ADD = "--- a/f\n+++ b/f\n@@ -1 +1,2 @@\n one\n+two\n";
+0116||const DEL = "--- a/f\n+++ b/f\n@@ -1,2 +1 @@\n one\n-two\n";
+0117||const BOTH = "--- a/f\n+++ b/f\n@@ -1 +1 @@\n-one\n+uno\n";
+0118||assert(decide(count(ADD)) === "T" && connect("T") === 1, "ADD");
+0119||assert(decide(count(DEL)) === "F" && connect("F") === 0, "DEL");
+0120||assert(decide(count(BOTH)) === "F", "BOTH");
+0121||assert(decide(count("")) === "U" && connect("U") === null, "EMPTY");
+0122|21-24|assert(decide(count("not a diff\n")) === "U", "UNREADABLE");
+0123|7-10,27-30,47-50|assert(not("T") === "F" && not("F") === "T" && not("U") === "U", "NOT");
+0124||console.log("01 ADD  ", light("T"), "T connect=1");
+0125||console.log("02 DEL  ", light("F"), "F connect=0");
+0126||console.log("03 BOTH ", light("F"), "F connect=0   (a changed line is a removed line)");
+0127||console.log("04 EMPTY", light("U"), "U connect=null");
+0128||
+0129||const self = readFileSync(process.argv[1], "utf8");
+0130||const diff = process.argv[2] ? readFileSync(process.argv[2], "utf8") : "";
+0131||const out = process.argv[3] ?? "trafficlight.rso";
+0132||const rso = toRSO("trafficlight.ts", self, diff);
+0133||writeFileSync(out, rso);
+0134||
+0135||const back = fromRSO(rso);
+0136||assert(back.source === self && sha256(back.source) === back.head.sha256, "ROUNDTRIP");
+0137||assert(back.head.highlight === HIGHLIGHT, "ONE_COLOUR");
+0138||console.log("05 RSO  ", out, "|", back.head.lines, "lines |", back.marks, "marks, all", back.head.highlight);
+0139||console.log("06 LIGHT", back.head.light, "| diff", back.head.diff, "| connect=" + back.head.connect);
+0140||
