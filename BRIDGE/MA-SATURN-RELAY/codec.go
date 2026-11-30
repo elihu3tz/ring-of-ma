@@ -6,8 +6,8 @@ import "fmt"
 const Indent = 8
 
 // Encode treats the payload as opaque uint8 bytes, not text.
-func Encode(data []byte) []byte {
-    out := make([]byte, 0, len(data)*65)
+func Encode(data []uint8) []uint8 {
+    out := make([]uint8, 0, len(data)*65)
     for _, b := range data {
         for bit := 7; bit >= 0; bit-- {
             if b&(1<<uint(bit)) != 0 {
@@ -22,9 +22,9 @@ func Encode(data []byte) []byte {
 }
 
 // Decode accepts exactly eight bits per line. Errors are unobserved (U), not zero.
-func Decode(wire []byte) ([]byte, error) {
-    out := make([]byte, 0)
-    var b byte
+func Decode(wire []uint8) ([]uint8, error) {
+    out := make([]uint8, 0)
+    var b uint8
     bits, spaces := 0, 0
     for _, c := range wire {
         switch c {
