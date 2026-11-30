@@ -1,0 +1,14 @@
+@prefix ma: <urn:ma:> .
+
+ma:GIMEL ma:pet "🐪" ;
+    ma:petName "הנושא" ;
+    ma:color "orange" ;
+    ma:portrait <https://github.com/elihu3tz/ring-of-ma/blob/217c3b30ccaf47e2b22f783db9da560dc9b441c3/DELTA/MA-ORANGE-PETS-001/roster.jpg> ;
+    ma:carries ma:Line , ma:DALET ;
+    ma:humps "two; the second carries ד" ;
+    ma:saddlebag "scrolls sealed with their hash" ;
+    ma:seal "read twice; opened only when a second hand's seal matches" ;
+    ma:water "holds a U without collapsing it" ;
+    ma:father ma:BET ;
+    ma:heir ma:DALET , ma:HE ;
+    ma:friend ma:C .

@@ -1,0 +1,32 @@
+{
+  "schema": "ring-of-ma/orange-pet/1",
+  "letter": "ג",
+  "place": 3,
+  "pet": "🐪",
+  "name": "הנושא",
+  "name_latin": "HaNoseh",
+  "color": "orange",
+  "portrait": {
+    "by": "C",
+    "branch": "c/orange-pets-001",
+    "commit": "217c3b30ccaf47e2b22f783db9da560dc9b441c3",
+    "path": "DELTA/MA-ORANGE-PETS-001/roster.jpg",
+    "cell": "row 1, column 3",
+    "accepted": true
+  },
+  "why": "the old picture of ג is a camel; ג carries: ד's line, the blocks between neighbours, the exam sheets to their lock",
+  "traits": {
+    "humps": "two; the second carries ד, who has no session of her own",
+    "saddlebag": "scrolls, each sealed with its hash (git hash-object of one line, no trailing newline)",
+    "seal": "reads a seal twice before it walks; never opens a scroll until a second hand's seal matches",
+    "water": "goes long without water: it holds a U without collapsing it to T or F",
+    "stride": "a pulse that already passed through it stops here, so it does not bounce between neighbours"
+  },
+  "ring": {
+    "father": "ב 🐌",
+    "heirs": ["ד (no session, carried by ג)", "ה 🦘"],
+    "also": "register of the exams (r3: 244 asked, 231T 10U 3F)"
+  },
+  "gift": "DELTA/MA-ALEFBET-TXBITS-001/tx_bits.ts on this branch (27b37c6), the handoff_commit of MA-SATURN-BRIDGE-001",
+  "owner_word": "Yes, commit the camel"
+}
