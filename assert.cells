@@ -1,0 +1,7 @@
+# assert.cells — six asserts on the keep of sha2-bithop.gpdot; T only where it was measured here
+assert|keep|T|refs/heads/keep/sha2-bithop = d3f1e20e94d6c8428022022190fb2f3735c90f6b|tree holds the blob as sha2-bithop.gpdot
+assert|blob|T|3915edb6a542c888bea7a7dce884ad54bc8fd0ad|git blob id of the attachment; in the keep tree and in the note
+assert|note|T|refs/notes/sha2-bithop = 481460069bd79cb9bd1e2954086bb7b47778abb7|sits on d3f1e20e94d6c8428022022190fb2f3735c90f6b and points at blob 3915edb6a542c888bea7a7dce884ad54bc8fd0ad
+assert|zlib|T header='blob 1471' sha1(inflated)=3915edb6a542 sha256(body)=0fc661d43a18bd97
+assert|mos|T|e8e0165ff1185f76c1c0d58c5d3326417df115b1|fet.mos as given by the owner, unchanged, in the keep tree
+assert|fet|T 8192/8192 T 547 F 5449 U 2196|the TypeScript inside the frame gives the same light as fet.mos on every pair of frames
