@@ -1,0 +1,111 @@
+name: ELS Union
+on:
+  workflow_dispatch:
+    inputs:
+      entry:
+        description: ELS entry
+        required: true
+        default: "-l"
+        type: string
+permissions:
+  contents: read
+env:
+  ROOT: elihu3tz
+  ENVIRONMENT: zig
+  KERNEL: LC.bin
+  ENTRY: ${{ inputs.entry }}
+  LEFT: git-lib
+  RIGHT: foldo1
+  MEMBER_0: git
+  MEMBER_1: kit
+  NUMBER: mos
+  BETWEEN: fet
+  STRUCTURE: padding
+  MOVEMENT: paddling
+  MERGE: "false"
+jobs:
+  els:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+      - name: Initialize ELS
+        shell: bash
+        run: |
+          mkdir -p .els/{git,kit,mos,fet,padding,paddling}
+          test -f "$KERNEL"
+          cp "$KERNEL" .els/LC.bin
+          cmp "$KERNEL" .els/LC.bin
+      - name: UNION = NOT(MERGE)
+        shell: bash
+        run: |
+          if [[ "$MERGE" == "false" ]]; then
+            echo "UNION=true" >> "$GITHUB_ENV"
+          else
+            echo "UNION=false" >> "$GITHUB_ENV"
+          fi
+      - name: Git
+        shell: bash
+        run: |
+          git clone --bare \
+            "https://github.com/${ROOT}/${LEFT}.git" \
+            .els/git/git-lib.git
+      - name: Kit
+        shell: bash
+        run: |
+          git clone --bare \
+            "https://github.com/${ROOT}/${RIGHT}.git" \
+            .els/kit/foldo1.git
+      - name: MOS
+        shell: bash
+        run: |
+          git --git-dir=.els/git/git-lib.git rev-parse HEAD > .els/mos/git
+          git --git-dir=.els/kit/foldo1.git rev-parse HEAD > .els/mos/kit
+      - name: FET
+        shell: bash
+        run: |
+          printf '%s\n' "$(cat .els/mos/git)" "fet" "$(cat .els/mos/kit)" > .els/fet/mos.fet.mos
+      - name: Padding
+        shell: bash
+        run: |
+          printf '%s\n' git kit > .els/padding/members
+      - name: Paddling
+        shell: bash
+        run: |
+          printf '%s\n' git mos fet mos kit > .els/paddling/forward
+          printf '%s\n' kit mos fet mos git > .els/paddling/reverse
+      - name: ELS entry
+        shell: bash
+        run: |
+          test "$ENTRY" = "-l"
+          test "$UNION" = "true"
+          zig version
+          sha256sum .els/LC.bin
+          if [[ -f env.zig ]]; then
+            zig run env.zig -- "$ENTRY"
+          else
+            echo "EXECUTION=U"
+            exit 1
+          fi
+      - name: Preserve LC
+        if: always()
+        shell: bash
+        run: |
+          cmp "$KERNEL" .els/LC.bin
+      - name: Export ELS
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: els-union
+          path: |
+            .els/LC.bin
+            .els/mos/
+            .els/fet/
+            .els/padding/
+            .els/paddling/
+          include-hidden-files: true
+          if-no-files-found: warn
