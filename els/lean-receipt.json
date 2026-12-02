@@ -1,0 +1,80 @@
+{
+  "schema": "els-lean-receipt/1",
+  "scope": "local bytewise integrity and observed Lean job conclusions; not execution of opaque content or proof of PDE",
+  "els_commit": "26f34ba962dd7a89eb9593517bef6576da2601eb",
+  "source_run": 46322963876,
+  "attempt": 5,
+  "files": [
+    {
+      "path": "payload/RadixMount_EXPORT_ALL_v4.clipy.els",
+      "size": 2021946,
+      "sha256": "5c6a9b9b0fa4926a9f21d1d6bf3e8675f40ffc53ff34a24f0991b088f91cf0e0",
+      "verified_local": true
+    },
+    {
+      "path": "payload/walk.js.txt",
+      "size": 25423,
+      "sha256": "a7a7b0df174d7810050b2a0c7e99252de8f1c1f2256ea159d66d3099cc912600",
+      "verified_local": true
+    },
+    {
+      "path": "payload/channel.els",
+      "size": 13,
+      "sha256": "ac1e2a36402a4f733ee39266fa9bf42811bc4d5a392294299ca40e0d3e6a44de",
+      "verified_local": true
+    },
+    {
+      "path": "payload/KERNEL8_dialogue_hard_soft_identity.els",
+      "size": 4400,
+      "sha256": "9be68ed2037268549021fb7ee1e33a60bed100c79c6351aebd63837f321b017a",
+      "verified_local": true
+    }
+  ],
+  "lanes": [
+    {
+      "name": "flow (4, reverse)",
+      "id": 142326978812,
+      "success": true
+    },
+    {
+      "name": "flow (3, forward)",
+      "id": 142326979094,
+      "success": true
+    },
+    {
+      "name": "sat (4, reverse)",
+      "id": 142326979111,
+      "success": true
+    },
+    {
+      "name": "flow (3, reverse)",
+      "id": 142326979135,
+      "success": true
+    },
+    {
+      "name": "sat (4, forward)",
+      "id": 142326979157,
+      "success": true
+    },
+    {
+      "name": "sat (3, forward)",
+      "id": 142326979214,
+      "success": true
+    },
+    {
+      "name": "flow (4, forward)",
+      "id": 142326979248,
+      "success": true
+    },
+    {
+      "name": "sat (3, reverse)",
+      "id": 142326979329,
+      "success": true
+    }
+  ],
+  "file_mask": 15,
+  "lean_mask": 255,
+  "payload_execution": false,
+  "foldo1_binding": "U",
+  "git_lib_binding": "U"
+}
