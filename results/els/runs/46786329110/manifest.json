@@ -1,0 +1,20 @@
+{
+  "schema": "els-lean-publication/1",
+  "source_run": 46786329110,
+  "source_commit": "fd3f5de7b159e11ae2c2858462abb8b8807aa1a7",
+  "scope": "finite receipt verification only; no opaque payload executed, no PDE proof",
+  "certificates": [
+    {
+      "lean": 3,
+      "file": "Certificate-lean3.lean",
+      "sha256": "698884a66593462ebc22b43048282a7ee18425310d055dce05abb6106d953de2",
+      "archive_sha256": "f6a6d3ac0362fe2e3b31cf88654b781763edbab53c506cd09b05d95ffdc0ff48"
+    },
+    {
+      "lean": 4,
+      "file": "Certificate-lean4.lean",
+      "sha256": "b92690eec20b44e3f4050f2530fbda040fd59cfb76b33e197197da62f592a068",
+      "archive_sha256": "426f13d3f18389aa9238701ef779ea3c27a7567986e40f5a05bd69203b918c67"
+    }
+  ]
+}
