@@ -1,0 +1,61 @@
+name: ELS Lean 3 and 4 receipt
+on:
+  push:
+    branches: [gitbee/els-union-001]
+    paths: [.github/workflows/els-lean.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: ['3', '4']
+    env:
+      ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/lean"
+          if [ "$ENGINE" = 3 ]; then
+            curl -fL --retry 2 https://github.com/leanprover-community/lean/releases/download/v3.51.1/lean-3.51.1-linux.tar.gz | tar -xz -C "$RUNNER_TEMP/lean"
+            echo "$RUNNER_TEMP/lean/lean-3.51.1-linux/bin" >> "$GITHUB_PATH"
+          else
+            curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/lean"
+            echo "$RUNNER_TEMP/lean/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Generate and check finite receipt certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          python3 - <<'PY'
+          import json,os,pathlib
+          r=json.loads(pathlib.Path('els/lean-receipt.json').read_text())
+          files=r['files']; lanes=r['lanes']
+          assert len(files)==4 and len(lanes)==8 and not r['payload_execution']
+          f=sum(1<<i for i,x in enumerate(files) if x['verified_local'])
+          l=sum(1<<i for i,x in enumerate(lanes) if x['success'])
+          n='nat' if os.environ['ENGINE']=='3' else 'Nat'
+          proof='dec_trivial' if os.environ['ENGINE']=='3' else 'by decide'
+          pathlib.Path('Certificate.lean').write_text(
+              '-- Finite receipt verification only; no opaque payload executed.\n'
+              f'example : ({f} : {n}) = 15 := {proof}\n'
+              f'example : ({l} : {n}) = 255 := {proof}\n'
+              f'example : ({len(files)} : {n}) = 4 := {proof}\n'
+              f'example : ({len(lanes)} : {n}) = 8 := {proof}\n')
+          PY
+          lean Certificate.lean
+          echo "ELS_RECEIPT=T; PAYLOAD_EXEC=F"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: els-lean-${{ matrix.engine }}
+          path: Certificate.lean
