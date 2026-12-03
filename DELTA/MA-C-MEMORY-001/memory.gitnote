@@ -1,0 +1,206 @@
+{
+  "schema": "beeos/hash-graph/1",
+  "scope": "C memory citation edges only; no Git ancestry or remote execution",
+  "records": [
+    {
+      "schema": "beeos/md5-template/1",
+      "md5": "9d359b92ee2b1a22a182b681ced01de0",
+      "sha3": {
+        "schema": "beeos/sha3-envelope/1",
+        "sha3_256": "e9e1f7fd06276719fbcc7adc1f4f299294a63e298375deb82b9d4d77435eab7b",
+        "tag": {
+          "schema": "beeos/sha1-tag/1",
+          "sha1": "d7a572a896e2a3ef4aac85ffc3f23108ca048e79"
+        }
+      },
+      "repositories": [
+        "elihu3tz/ring-of-ma"
+      ],
+      "status": "EXTERNAL_REFERENCE"
+    },
+    {
+      "schema": "beeos/md5-template/1",
+      "md5": "b8d76db6dcb42900698782f5d342bc34",
+      "sha3": {
+        "schema": "beeos/sha3-envelope/1",
+        "sha3_256": "74d8f04648d0d3844b430dce40767e9c3b3c81db43220dfe091bbfbf2630e322",
+        "tag": {
+          "schema": "beeos/sha1-tag/1",
+          "sha1": "66ab2d229a38023a575c7b0d07cf76fade069bd3"
+        }
+      },
+      "repositories": [
+        "elihu3tz/ring-of-ma"
+      ],
+      "status": "EXTERNAL_REFERENCE"
+    },
+    {
+      "schema": "beeos/md5-template/1",
+      "md5": "4b1cf406ee92c2b0204e03ff46d898fb",
+      "sha3": {
+        "schema": "beeos/sha3-envelope/1",
+        "sha3_256": "f4f7b0c3cee7cf9316203c7a5359fd869c5bb3304dae2b848dfa0a87c986c363",
+        "tag": {
+          "schema": "beeos/sha1-tag/1",
+          "sha1": "47ff09e715744c47254a4cee515e766d08e90198"
+        }
+      },
+      "repositories": [
+        "elihu3tz/ring-of-ma"
+      ],
+      "status": "EXTERNAL_REFERENCE"
+    },
+    {
+      "schema": "beeos/md5-template/1",
+      "md5": "9f1b11bbc8d2d003652964646e0c7e8a",
+      "sha3": {
+        "schema": "beeos/sha3-envelope/1",
+        "sha3_256": "b1582cabc56291b2b89f42f9cb8d1f8530724a168ceada9708ca7b328f4861ed",
+        "tag": {
+          "schema": "beeos/sha1-tag/1",
+          "sha1": "9c2fc96bea71848c0ab6d36e4ad5f0b8416daa85"
+        }
+      },
+      "repositories": [
+        "elihu3tz/ring-of-ma"
+      ],
+      "status": "EXTERNAL_REFERENCE"
+    },
+    {
+      "schema": "beeos/md5-template/1",
+      "md5": "2faf6f9ab5804cd714ad2d4f8fd322ef",
+      "sha3": {
+        "schema": "beeos/sha3-envelope/1",
+        "sha3_256": "4a66a3c0d71008d0fe47372dc74c62f3bb9afee5435e77819f5d2356a2434602",
+        "tag": {
+          "schema": "beeos/sha1-tag/1",
+          "sha1": "840d2e090273f2bee59db18600bbfabd7c7abbf2"
+        }
+      },
+      "repositories": [
+        "elihu3tz/ring-of-ma"
+      ],
+      "status": "EXTERNAL_REFERENCE"
+    },
+    {
+      "schema": "beeos/md5-template/1",
+      "md5": "aed7b87493b5834e41d81c3ce76e3a61",
+      "sha3": {
+        "schema": "beeos/sha3-envelope/1",
+        "sha3_256": "e8b7f248738be99fd88bb1dc0128f08fd5f68ee5885a10cbe6541f3611f88848",
+        "tag": {
+          "schema": "beeos/sha1-tag/1",
+          "sha1": "bf458432ed1fa5e623f4a00cd171f3787ad4b406"
+        }
+      },
+      "repositories": [
+        "elihu3tz/ring-of-ma"
+      ],
+      "status": "EXTERNAL_REFERENCE"
+    }
+  ],
+  "links": [
+    {
+      "schema": "beeos/sha2-link/1",
+      "kind": "memory-reference",
+      "endpoints": [
+        {
+          "md5": "9d359b92ee2b1a22a182b681ced01de0",
+          "sha3_256": "e9e1f7fd06276719fbcc7adc1f4f299294a63e298375deb82b9d4d77435eab7b"
+        },
+        {
+          "md5": "b8d76db6dcb42900698782f5d342bc34",
+          "sha3_256": "74d8f04648d0d3844b430dce40767e9c3b3c81db43220dfe091bbfbf2630e322"
+        }
+      ],
+      "sha256": "77f2a380c88058cff0e19472a2037d3dcccfa530405649c6c5fbb6f93596ccc9"
+    },
+    {
+      "schema": "beeos/sha2-link/1",
+      "kind": "memory-reference",
+      "endpoints": [
+        {
+          "md5": "9d359b92ee2b1a22a182b681ced01de0",
+          "sha3_256": "e9e1f7fd06276719fbcc7adc1f4f299294a63e298375deb82b9d4d77435eab7b"
+        },
+        {
+          "md5": "4b1cf406ee92c2b0204e03ff46d898fb",
+          "sha3_256": "f4f7b0c3cee7cf9316203c7a5359fd869c5bb3304dae2b848dfa0a87c986c363"
+        }
+      ],
+      "sha256": "9d641ce776f13c77f8b3760764380a4d8e5da10db9aa807e76d4bcb7c150e245"
+    },
+    {
+      "schema": "beeos/sha2-link/1",
+      "kind": "memory-reference",
+      "endpoints": [
+        {
+          "md5": "9d359b92ee2b1a22a182b681ced01de0",
+          "sha3_256": "e9e1f7fd06276719fbcc7adc1f4f299294a63e298375deb82b9d4d77435eab7b"
+        },
+        {
+          "md5": "9f1b11bbc8d2d003652964646e0c7e8a",
+          "sha3_256": "b1582cabc56291b2b89f42f9cb8d1f8530724a168ceada9708ca7b328f4861ed"
+        }
+      ],
+      "sha256": "3b63c3d92004563f85a817bb58ad4a0996fe7c7235efa649f04b6f16378d4fb1"
+    },
+    {
+      "schema": "beeos/sha2-link/1",
+      "kind": "memory-reference",
+      "endpoints": [
+        {
+          "md5": "9d359b92ee2b1a22a182b681ced01de0",
+          "sha3_256": "e9e1f7fd06276719fbcc7adc1f4f299294a63e298375deb82b9d4d77435eab7b"
+        },
+        {
+          "md5": "2faf6f9ab5804cd714ad2d4f8fd322ef",
+          "sha3_256": "4a66a3c0d71008d0fe47372dc74c62f3bb9afee5435e77819f5d2356a2434602"
+        }
+      ],
+      "sha256": "342bbcdf3d18141e5e1290a7925fe3bbbe45dd94e6e70289d2f7b5e41092b70a"
+    },
+    {
+      "schema": "beeos/sha2-link/1",
+      "kind": "memory-reference",
+      "endpoints": [
+        {
+          "md5": "9d359b92ee2b1a22a182b681ced01de0",
+          "sha3_256": "e9e1f7fd06276719fbcc7adc1f4f299294a63e298375deb82b9d4d77435eab7b"
+        },
+        {
+          "md5": "aed7b87493b5834e41d81c3ce76e3a61",
+          "sha3_256": "e8b7f248738be99fd88bb1dc0128f08fd5f68ee5885a10cbe6541f3611f88848"
+        }
+      ],
+      "sha256": "2639120a6173670b73932741911eb46ade2612d253a79c9d7605f4c231bffd09"
+    }
+  ],
+  "nodes": {
+    "C": "d7a572a896e2a3ef4aac85ffc3f23108ca048e79",
+    "B": "66ab2d229a38023a575c7b0d07cf76fade069bd3",
+    "NULL": "47ff09e715744c47254a4cee515e766d08e90198",
+    "API": "9c2fc96bea71848c0ab6d36e4ad5f0b8416daa85",
+    "DOT": "840d2e090273f2bee59db18600bbfabd7c7abbf2",
+    "GitBee": "bf458432ed1fa5e623f4a00cd171f3787ad4b406"
+  },
+  "paths": {
+    "d7a572a896e2a3ef4aac85ffc3f23108ca048e79": [
+      "DELTA/MA-MARS-MOLA-004.json"
+    ],
+    "47ff09e715744c47254a4cee515e766d08e90198": [
+      "clock.json"
+    ],
+    "9c2fc96bea71848c0ab6d36e4ad5f0b8416daa85": [
+      "DELTA/MA-LC-REVIEW-001/review.json"
+    ],
+    "bf458432ed1fa5e623f4a00cd171f3787ad4b406": [
+      "hash_links.py",
+      "commit-hash-links.json"
+    ]
+  },
+  "convention_ref": "bf458432ed1fa5e623f4a00cd171f3787ad4b406",
+  "node_color": "amber",
+  "sha1_rgb": "#d7a572",
+  "peer_ack": null
+}
