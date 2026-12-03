@@ -1,5 +1,5 @@
 name: CI
-# Node.jl integrity contract, independently implemented and executed in Zig only.
+# Node.jl integrity contract, independently implemented and executed in Zig only. 
 on:
   push:
     branches: [main]
